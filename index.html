@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abizera Choir - ADEPR Shara</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#0f0a1e;color:white;min-height:100vh}
+  .hero{
+    background:linear-gradient(180deg, rgba(15,10,30,.2), rgba(15,10,30,.92)), url('https://images.unsplash.com/photo-1507692049790-de58290a4334?w=900') center/cover;
+    padding:28px 18px 22px;text-align:center;border-radius:0 0 28px 28px;
+  }
+  .badge{background:#FFC107;color:#111;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;letter-spacing:1px;display:inline-block}
+  h1{font-size:44px;line-height:1;margin:14px 0 6px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+  h1 span{color:#FFC107}
+  .church{font-size:17px;opacity:.95;font-weight:600}
+  .verse{margin:16px auto 0;max-width:420px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);padding:12px 14px;border-radius:16px;font-style:italic;font-size:14px;line-height:1.5}
+  .verse b{color:#FFC107;font-style:normal}
+  .wrap{padding:20px 16px 30px;max-width:480px;margin:0 auto}
+  .label{font-size:13px;letter-spacing:1px;opacity:.7;margin:4px 0 12px;text-transform:uppercase;font-weight:700}
+  .card{background:white;color:#1a1a1a;border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:14px;box-shadow:0 10px 25px rgba(0,0,0,.25);cursor:pointer}
+  .card:active{transform:scale(.98)}
+  .icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+  .admin .icon{background:#6A1B9A;color:white}
+  .groups .icon{background:#FF8F00;color:white}
+  .card h2{font-size:19px;margin-bottom:3px}
+  .card p{font-size:13px;color:#666;line-height:1.4}
+  .arrow{margin-left:auto;font-size:22px;color:#999}
+  .stats{display:flex;gap:10px;margin-top:6px}
+  .stat{flex:1;background:#1e1540;border:1px solid #2d2160;border-radius:16px;padding:14px;text-align:center}
+  .stat b{font-size:22px;color:#FFC107;display:block}
+  .stat span{font-size:11px;opacity:.8}
+  .footer{text-align:center;opacity:.6;font-size:12px;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">✦ ADEPR • SHARA ✦</div>
+  <h1>Abizera<br><span>Choir</span></h1>
+  <div class="church">ADEPR Shara (Hindurwa)</div>
+  <div class="verse">
+    “Witondereho ubwawe n'inyigisho zawe...”<br>
+    <b>1 Timoteyo 4:16</b>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="label">Karibu • Welcome</div>
+
+  <!-- ADMINISTRATION -->
+  <div class="card admin" onclick="goAdmin()">
+    <div class="icon">⚙️</div>
+    <div>
+      <h2>Administration</h2>
+      <p>Abayobozi, abanyamuryango, amatangazo & raporo</p>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <!-- GROUPS / AMASIBO -->
+  <div class="card groups" onclick="goGroups()">
+    <div class="icon">🎵</div>
+    <div>
+      <h2>Groups (Amasibo)</h2>
+      <p>Amasibo yose ya choir • Soprano, Alto, Tenor, Bass</p>
+    </div>
+    <div class="arrow">›</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="totalMembers">--</b><span>Abanyamuryango</span></div>
+    <div class="stat"><b id="totalGroups">4</b><span>Amasibo</span></div>
+    <div class="stat"><b>Shara</b><span>Paruwasi</span></div>
+  </div>
+
+  <div class="footer">
+    Abizera Choir © 2026<br>
+    ADEPR Shara - Hindurwa<br>
+    <span id="status">Connecting...</span>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+    authDomain: "abizera-choir.firebaseapp.com",
+    projectId: "abizera-choir",
+    storageBucket: "abizera-choir.firebasestorage.app",
+    messagingSenderId: "688496691738",
+    appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
+    measurementId: "G-E5G5RR89RV"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function loadCount(){
+    try{
+      const snap = await getDocs(collection(db, "members"));
+      document.getElementById('totalMembers').textContent = snap.size;
+      document.getElementById('status').textContent = "✅ Connected to Firebase";
+    }catch(e){
+      document.getElementById('totalMembers').textContent = "0";
+      document.getElementById('status').textContent = "⚠️ Not connected yet";
+    }
+  }
+  loadCount();
+
+  window.goAdmin = () => { alert("Next step: We will build Administration page"); }
+  window.goGroups = () => { alert("Next step: We will build Groups (Amasibo) page"); }
+</script>
+
+</body>
+</html>

@@ -10,15 +10,19 @@
   .hero{
     background:linear-gradient(180deg,#1e0a3a 0%, rgba(30,10,58,.35) 28%, rgba(0,0,0,.10) 60%, rgba(0,0,0,.55)), url('choir.jpg') center/cover;
     min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;
-    padding:44px 16px 22px;text-align:center;
+    padding:44px 14px 22px;text-align:center;
   }
   .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:10px 22px;border-radius:30px;font-size:18px;font-weight:800;display:inline-block;margin:0 auto}
-  h1{font-size:42px;line-height:1.1;margin-top:26px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-  h1 span{color:#f5c542;font-size:38px}
-  .church{font-size:20px;font-weight:700;margin-top:12px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-  .bottom-card{background:white;color:#222;border-radius:20px;display:flex;align-items:center;justify-content:space-around;padding:20px 10px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  .bottom-card div{font-size:21px;font-weight:800;cursor:pointer}
-  .divider{width:1px;height:36px;background:#ddd}
+  h1{font-size:30px;line-height:1.2;margin-top:26px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+  h1 span{color:#f5c542;font-size:34px}
+  .church{font-size:20px;font-weight:700;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .cards{display:flex;gap:12px}
+  .card{flex:1;padding:18px 8px;border-radius:18px;font-size:22px;font-weight:800;cursor:pointer;text-align:center;
+    box-shadow:0 8px 0 rgba(0,0,0,.25), 0 12px 25px rgba(0,0,0,.4);
+    transform:translateY(0);transition:.1s}
+  .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+  .admin{background:linear-gradient(180deg,#ffe27a,#f5c542 60%,#d4a017);color:#222}
+  .amasibo{background:linear-gradient(180deg,#a78bfa,#7c3aed 60%,#5b21b6);color:white}
 </style>
 </head>
 <body>
@@ -28,15 +32,15 @@
     <h1>Abizera<br><span>Choir</span></h1>
     <div class="church">ADEPR Shara (Hindurwa)</div>
   </div>
-  <div class="bottom-card">
-    <div onclick="goCommittee()">👥 Committee</div>
-    <div class="divider"></div>
-    <div onclick="goGroups()">🎵 Amasibo</div>
+
+  <div class="cards">
+    <div class="card admin" onclick="goAdmin()">👥 Admin</div>
+    <div class="card amasibo" onclick="goGroups()">🎵 Amasibo</div>
   </div>
 </div>
 <script>
-  function goCommittee(){ alert("Next: Committee page"); }
-  function goGroups(){ alert("Next: Amasibo page"); }
+  function goAdmin(){ alert("Next: Admin page - we will link it next"); }
+  function goGroups(){ alert("Next: Amasibo page - we will link it next"); }
 </script>
 </body>
 </html>

@@ -14,7 +14,6 @@
     min-height:100vh;min-height:100dvh;
     position:relative;
   }
-  /* Title - SAME position, only 3D style changed */
   .title{
     position:absolute;
     left:50%;transform:translateX(-50%);
@@ -25,22 +24,22 @@
     white-space:nowrap;
   }
   .title span{
-    font-size:44px;
+    font-size:58px;
     font-weight:900;
-    color:#FFE97A;
+    color:#FF5FA8;
     letter-spacing:-1px;
-    -webkit-text-stroke:2px #7a4a00;
+    -webkit-text-stroke:2px #FFF0F5;
     text-shadow:
       0 1px 0 #FFF3B0,
-      0 2px 0 #FFD93B,
-      0 3px 0 #F5B800,
-      0 4px 0 #D99600,
-      0 5px 0 #B57A00,
-      0 6px 0 #8F5E00,
-      0 7px 0 #6B4300,
-      0 9px 15px rgba(0,0,0,.55);
+      0 2px 0 #FFE97A,
+      0 3px 0 #FFD93B,
+      0 4px 0 #F5B800,
+      0 5px 0 #D99600,
+      0 6px 0 #B57A00,
+      0 7px 0 #8F5E00,
+      0 8px 0 #6B4300,
+      0 12px 20px rgba(0,0,0,.55);
   }
-  /* Links - left side */
   .links{
     position:absolute;
     left:6%;top:32%;
@@ -57,15 +56,12 @@
 </style>
 </head>
 <body>
-
   <div class="title"><span>Abizera Choir</span></div>
-
   <div class="links">
     <button class="link" onclick="goAdmin()">♻️ Admin</button>
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
     <button class="link" onclick="goSongs()">☘️ Songs</button>
   </div>
-
 <script>
   function goAdmin(){ alert("Next: Admin page"); }
   function goGroups(){ alert("Next: Amasibo page"); }

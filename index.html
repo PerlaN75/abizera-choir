@@ -11,19 +11,16 @@
     background:#ffffff;
     min-height:100vh;min-height:100dvh;
     display:flex;justify-content:center;align-items:center;
-    padding:20px 0;
   }
 
-  /* Background - horizontal and centered, empty white space above and below */
+  /* As it is - horizontal, centered, NOT full screen vertically */
   .stage{
-    width:100%;max-width:420px;
-    aspect-ratio:3/4;
+    width:100%;max-width:430px;
     position:relative;
-    background-image:url('orange.jpg');
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    overflow:hidden;
+    margin:0 auto;
+  }
+  .stage img{
+    width:100%;height:auto;display:block;
   }
 
   /* Buttons - BELOW front side of bottom part of podium */
@@ -49,6 +46,7 @@
 <body>
 
 <div class="stage">
+  <img src="orange.jpg" alt="">
   <div class="buttons">
     <button class="btn admin" onclick="goAdmin()">♻️ Admin</button>
     <button class="btn amasibo" onclick="goGroups()">📚 Amasibo</button>

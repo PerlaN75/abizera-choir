@@ -50,22 +50,19 @@
 
   h1{font-size:28px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:3px;text-align:center}
 
-  /* PODIUM - BOTTOM UNTOUCHED, ONLY TOP WALL PART FIXED */
-  .podium-wrap{margin-top:auto;width:84%;margin-left:auto;margin-right:auto}
+  /* PODIUM ONLY - COPIED FROM YOUR SCREENSHOT */
+  .podium-wrap{margin-top:auto;width:100%;margin-left:0;margin-right:0}
   .podium-top{
-    /* ONLY THIS PART CHANGED - narrower, edges at your blue lines */
-    width:72%;margin-left:auto;margin-right:auto;
-    height:26px;
-    background:linear-gradient(180deg,#ffd9a0 0%, #ffc07a 55%, #ffb066 100%);
-    clip-path:polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-    box-shadow:0 -2px 8px rgba(255,255,255,.4);
+    width:100%;margin:0;
+    height:32px;
+    background:linear-gradient(180deg,#ffe2b3 0%, #ffcf8e 45%, #ffab5e 100%);
+    clip-path:polygon(10% 0, 90% 0, 100% 100%, 0 100%);
   }
-  /* BOTTOM PART - DO NOT TOUCH, SAME AS BEFORE */
   .podium-front{
-    height:22px;
-    background:linear-gradient(180deg,#f26500 0%, #e84d00 60%, #c63d00 100%);
-    border-radius:0 0 2px 2px;
-    box-shadow:0 10px 22px rgba(0,0,0,.35), 0 4px 0 rgba(255,255,255,.15) inset;
+    height:28px;
+    background:linear-gradient(180deg,#f26500 0%, #e84d00 55%, #c63d00 100%);
+    border-radius:0;
+    box-shadow:0 12px 24px rgba(0,0,0,.30);
   }
 
   .cards{display:flex;gap:8px;width:100%;margin:12px auto 0;justify-content:center}

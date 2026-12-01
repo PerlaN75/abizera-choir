@@ -40,6 +40,15 @@
       0 8px 0 #6B4300,
       0 12px 20px rgba(0,0,0,.55);
   }
+  .divider{
+    position:absolute;
+    left:6%;right:6%;top:27%;
+    height:3px;
+    background:linear-gradient(90deg, transparent, #FFE97A 20%, #FFFFFF 50%, #FFE97A 80%, transparent);
+    border-radius:3px;
+    box-shadow:0 1px 6px rgba(0,0,0,.35);
+    z-index:2;
+  }
   .links{
     position:absolute;
     left:6%;top:32%;
@@ -57,6 +66,7 @@
 </head>
 <body>
   <div class="title"><span>Abizera Choir</span></div>
+  <div class="divider"></div>
   <div class="links">
     <button class="link" onclick="goAdmin()">♻️ Admin</button>
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
@@ -66,7 +76,6 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
   const firebaseConfig = {
     apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
     authDomain: "abizera-choir.firebaseapp.com",
@@ -76,15 +85,11 @@
     appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
     measurementId: "G-E5G5RR89RV"
   };
-
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-
-  // Firebase works in background, no text shown to user
   window.db = db;
   window.getDocs = getDocs;
   window.collection = collection;
-
   window.goAdmin = () => { alert("Next step: We will build Administration page"); }
   window.goGroups = () => { alert("Next step: We will build Groups (Amasibo) page"); }
   window.goSongs = () => { alert("Next step: We will build Songs page"); }

@@ -28,11 +28,14 @@
   .top{font-size:10px;font-weight:900;letter-spacing:1.8px;text-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center}
   .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:7px 18px;border-radius:30px;font-size:14px;font-weight:900;display:inline-block;margin:10px auto 0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 
-  /* X AREA ONLY - NO LINE, NO SHADOW AT TOP */
+  /* 1. VERTICAL LINES ONLY - VISIBLE UP TO TOP, NO TOP LINE */
   .stage{
     width:76%;margin:12px auto 0;min-height:170px;
     background:linear-gradient(180deg, rgba(255,122,0,0) 0%, rgba(255,122,0,0) 30%, rgba(255,190,90,.9) 48%, rgba(255,140,20,.5) 68%, rgba(255,120,0,.1) 100%);
     border-radius:0 0 12px 12px;
+    border-left:2px solid rgba(255,220,150,.65);
+    border-right:2px solid rgba(255,220,150,.65);
+    border-top:none;
     box-shadow:none;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     position:relative;overflow:visible;
@@ -47,7 +50,6 @@
 
   h1{font-size:28px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:3px;text-align:center}
 
-  /* PODIUM - WIDTH UNTOUCHED, SAME AS GOOD VERSION */
   .podium-wrap{
     margin-top:auto;
     width:135%;margin-left:-17.5%;margin-right:-17.5%;
@@ -58,11 +60,13 @@
     background:linear-gradient(180deg,#ffe2b3 0%, #ffcf8e 45%, #ffab5e 100%);
     clip-path:polygon(10% 0, 90% 0, 100% 100%, 0 100%);
   }
+  /* 2. BOTTOM PART ONLY - WHITE TRUSHED CORNERS CUT OFF, NOTHING ELSE */
   .podium-front{
-    width:100%;
+    width:92%;margin:0 auto;
     height:26px;
     background:linear-gradient(180deg,#f26500 0%, #e84d00 55%, #c63d00 100%);
     border-radius:0;
+    clip-path:polygon(0 0, 100% 0, 92% 100%, 8% 100%);
     box-shadow:0 12px 24px rgba(0,0,0,.30);
   }
 

@@ -20,38 +20,40 @@
   .stage img{
     width:100%;height:auto;display:block;
   }
-  .buttons{
+
+  /* Texts without cards - up left side, clickable */
+  .links{
     position:absolute;
-    left:50%;transform:translateX(-50%);
-    bottom:6%;
-    display:flex;gap:10px;
-    width:82%;
+    left:5%;
+    top:9%;
+    display:flex;flex-direction:column;gap:18px;
     z-index:2;
   }
-  .btn{
-    flex:1;padding:13px 6px;border-radius:14px;
-    font-size:17px;font-weight:900;text-align:center;white-space:nowrap;
-    cursor:pointer;border:none;
-    box-shadow:0 5px 0 rgba(0,0,0,.22), 0 10px 20px rgba(0,0,0,.30);
+  .link{
+    background:none;border:none;
+    font-size:26px;font-weight:900;color:#fff;
+    text-align:left;cursor:pointer;
+    text-shadow:0 2px 8px rgba(0,0,0,.35);
+    padding:0;
   }
-  .btn:active{transform:translateY(4px)}
-  .admin{background:linear-gradient(180deg,#ffe27a,#f5c542 60%,#d4a017);color:#222}
-  .amasibo{background:linear-gradient(180deg,#ffd1dc,#ffb6c1 60%,#ff9eb5);color:#3d0a1e}
+  .link:active{opacity:.7}
 </style>
 </head>
 <body>
 
 <div class="stage">
-  <img src="bground.jpg" alt="">
-  <div class="buttons">
-    <button class="btn admin" onclick="goAdmin()">♻️ Admin</button>
-    <button class="btn amasibo" onclick="goGroups()">📚 Amasibo</button>
+  <img src="orange.jpg" alt="">
+  <div class="links">
+    <button class="link" onclick="goAdmin()">♻️ Admin</button>
+    <button class="link" onclick="goGroups()">📚 Amasibo</button>
+    <button class="link" onclick="goSongs()">🎼 Songs</button>
   </div>
 </div>
 
 <script>
   function goAdmin(){ alert("Next: Admin page"); }
   function goGroups(){ alert("Next: Amasibo page"); }
+  function goSongs(){ alert("Next: Songs page"); }
 </script>
 </body>
 </html>

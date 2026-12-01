@@ -7,48 +7,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  html,body{height:100%;overflow:hidden}
   body{
-    background:#ffffff;
+    /* orange.jpg fills full screen - no white */
+    background:url('orange.jpg') center center / cover no-repeat;
+    background-color:#ff6a00; /* fallback if image loads slow */
     min-height:100vh;min-height:100dvh;
-    display:flex;justify-content:center;align-items:center;
-  }
-  .stage{
-    width:100%;max-width:430px;
     position:relative;
-    margin:0 auto;
-  }
-  .stage img{
-    width:100%;height:auto;display:block;
   }
 
   /* Texts without cards - up left side, clickable */
   .links{
     position:absolute;
-    left:5%;
-    top:9%;
-    display:flex;flex-direction:column;gap:18px;
+    left:6%;
+    top:11%;
+    display:flex;flex-direction:column;gap:22px;
     z-index:2;
   }
   .link{
     background:none;border:none;
-    font-size:26px;font-weight:900;color:#fff;
+    font-size:30px;font-weight:900;color:#fff;
     text-align:left;cursor:pointer;
-    text-shadow:0 2px 8px rgba(0,0,0,.35);
+    text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
-  .link:active{opacity:.7}
+  .link:active{opacity:.7;transform:scale(.97)}
 </style>
 </head>
 <body>
 
-<div class="stage">
-  <img src="orange.jpg" alt="">
   <div class="links">
     <button class="link" onclick="goAdmin()">♻️ Admin</button>
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
     <button class="link" onclick="goSongs()">🎼 Songs</button>
   </div>
-</div>
 
 <script>
   function goAdmin(){ alert("Next: Admin page"); }

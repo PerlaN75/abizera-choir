@@ -26,9 +26,9 @@
   .title span{
     font-size:58px;
     font-weight:900;
-    color:#FF5FA8;
+    color:#0A2A7A;
     letter-spacing:-1px;
-    -webkit-text-stroke:2px #FFF0F5;
+    -webkit-text-stroke:2px #FFFFFF;
     text-shadow:
       0 1px 0 #FFF3B0,
       0 2px 0 #FFE97A,
@@ -53,11 +53,6 @@
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
-  #status{
-    position:absolute;bottom:10px;left:0;width:100%;
-    text-align:center;font-size:12px;color:#fff;opacity:.8;z-index:2;
-    text-shadow:0 1px 4px rgba(0,0,0,.5);
-  }
 </style>
 </head>
 <body>
@@ -67,7 +62,6 @@
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
     <button class="link" onclick="goSongs()">☘️ Songs</button>
   </div>
-  <div id="status">Connecting...</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -86,15 +80,10 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  async function loadCount(){
-    try{
-      const snap = await getDocs(collection(db, "members"));
-      document.getElementById('status').textContent = "✅ Connected to Firebase - Members: " + snap.size;
-    }catch(e){
-      document.getElementById('status').textContent = "⚠️ Not connected yet";
-    }
-  }
-  loadCount();
+  // Firebase works in background, no text shown to user
+  window.db = db;
+  window.getDocs = getDocs;
+  window.collection = collection;
 
   window.goAdmin = () => { alert("Next step: We will build Administration page"); }
   window.goGroups = () => { alert("Next step: We will build Groups (Amasibo) page"); }

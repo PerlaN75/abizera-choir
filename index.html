@@ -8,54 +8,58 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
 
-  /* SPACE ABOVE / BELOW = WHITE */
+  /* WHITE SPACE ABOVE / BELOW */
   html,body{background:#ffffff;width:100%;min-height:100%}
   body{
     min-height:100vh;min-height:100dvh;
-    display:flex;justify-content:center;align-items:flex-start;
+    /* CENTERED BOTH WAYS = EQUAL WHITE SPACE TOP + BOTTOM */
+    display:flex;justify-content:center;align-items:center;
     color:white;overflow-x:hidden;
+    padding:16px 0;
   }
 
-  /* MIDDLE CONTENT = ORANGE - BACKGROUND NEVER CHANGED */
+  /* SMALLER - FITS TO CENTER */
   .page{
-    width:100%;max-width:900px;
-    margin:24px auto;
+    width:92%;max-width:520px;
+    margin:auto;
     display:flex;flex-direction:column;align-items:center;
-    padding:24px 14px 24px;text-align:center;
+    padding:18px 12px 16px;text-align:center;
     background:radial-gradient(ellipse at 50% 15%, #ff9a2a 0%, #ff7a00 45%, #f26500 100%);
     border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
   }
 
-  .top{font-size:13px;font-weight:900;letter-spacing:2.5px;text-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center}
-  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:11px 24px;border-radius:30px;font-size:18px;font-weight:900;display:inline-block;margin:16px auto 0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .top{font-size:11px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center}
+  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:9px 20px;border-radius:30px;font-size:15px;font-weight:900;display:inline-block;margin:12px auto 0;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 
+  /* SMALLER STAGE */
   .stage{
-    width:100%;margin:20px auto 0;min-height:260px;
+    width:100%;margin:14px auto 0;min-height:200px;
     background:linear-gradient(180deg, rgba(255,190,90,.9), rgba(255,140,20,.5) 55%, rgba(255,120,0,.1));
-    border-radius:18px;padding:22px 12px 0;
-    box-shadow:inset 0 0 70px rgba(255,255,255,.30);
+    border-radius:14px;padding:16px 10px 0;
+    box-shadow:inset 0 0 60px rgba(255,255,255,.30);
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   }
-  .bible{font-size:62px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .bible{font-size:48px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 
-  h1{font-size:clamp(36px, 8vw, 64px);line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:6px;text-align:center}
+  h1{font-size:32px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:4px;text-align:center}
 
-  .podium-wrap{margin-top:auto;width:calc(100% + 24px)}
+  .podium-wrap{margin-top:auto;width:calc(100% + 20px)}
   .podium-top{
-    height:52px;
+    height:38px;
     background:linear-gradient(180deg,#ffd9a0,#ffb066);
     clip-path:polygon(6% 0, 94% 0, 100% 100%, 0 100%);
   }
   .podium-front{
-    height:70px;
+    height:52px;
     background:linear-gradient(180deg,#e84d00,#c63d00);
-    border-radius:0 0 18px 18px;
+    border-radius:0 0 14px 14px;
     box-shadow:0 18px 30px rgba(0,0,0,.25);
   }
 
-  .cards{display:flex;gap:12px;width:100%;max-width:620px;margin:18px auto 0;justify-content:center}
-  .card{flex:1;max-width:300px;padding:18px 8px;border-radius:18px;font-size:24px;font-weight:900;cursor:pointer;text-align:center;white-space:nowrap;
-    box-shadow:0 8px 0 rgba(0,0,0,.22), 0 12px 25px rgba(0,0,0,.30);
+  .cards{display:flex;gap:10px;width:100%;max-width:520px;margin:14px auto 0;justify-content:center}
+  .card{flex:1;padding:14px 6px;border-radius:14px;font-size:19px;font-weight:900;cursor:pointer;text-align:center;white-space:nowrap;
+    box-shadow:0 6px 0 rgba(0,0,0,.22), 0 10px 20px rgba(0,0,0,.30);
     transition:.1s}
   .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.22)}
   .admin{background:linear-gradient(180deg,#ffe27a,#f5c542 60%,#d4a017);color:#222}

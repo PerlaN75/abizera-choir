@@ -12,8 +12,6 @@
     min-height:100vh;min-height:100dvh;
     display:flex;justify-content:center;align-items:center;
   }
-
-  /* As it is - horizontal, centered, NOT full screen vertically */
   .stage{
     width:100%;max-width:430px;
     position:relative;
@@ -22,8 +20,6 @@
   .stage img{
     width:100%;height:auto;display:block;
   }
-
-  /* Buttons - BELOW front side of bottom part of podium */
   .buttons{
     position:absolute;
     left:50%;transform:translateX(-50%);
@@ -46,7 +42,7 @@
 <body>
 
 <div class="stage">
-  <img src="orange.jpg" alt="">
+  <img src="bground.jpg" alt="">
   <div class="buttons">
     <button class="btn admin" onclick="goAdmin()">♻️ Admin</button>
     <button class="btn amasibo" onclick="goGroups()">📚 Amasibo</button>

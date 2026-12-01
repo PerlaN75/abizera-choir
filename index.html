@@ -53,6 +53,11 @@
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
+  #status{
+    position:absolute;bottom:10px;left:0;width:100%;
+    text-align:center;font-size:12px;color:#fff;opacity:.8;z-index:2;
+    text-shadow:0 1px 4px rgba(0,0,0,.5);
+  }
 </style>
 </head>
 <body>
@@ -62,10 +67,38 @@
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
     <button class="link" onclick="goSongs()">☘️ Songs</button>
   </div>
-<script>
-  function goAdmin(){ alert("Next: Admin page"); }
-  function goGroups(){ alert("Next: Amasibo page"); }
-  function goSongs(){ alert("Next: Songs page"); }
+  <div id="status">Connecting...</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+    authDomain: "abizera-choir.firebaseapp.com",
+    projectId: "abizera-choir",
+    storageBucket: "abizera-choir.firebasestorage.app",
+    messagingSenderId: "688496691738",
+    appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
+    measurementId: "G-E5G5RR89RV"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function loadCount(){
+    try{
+      const snap = await getDocs(collection(db, "members"));
+      document.getElementById('status').textContent = "✅ Connected to Firebase - Members: " + snap.size;
+    }catch(e){
+      document.getElementById('status').textContent = "⚠️ Not connected yet";
+    }
+  }
+  loadCount();
+
+  window.goAdmin = () => { alert("Next step: We will build Administration page"); }
+  window.goGroups = () => { alert("Next step: We will build Groups (Amasibo) page"); }
+  window.goSongs = () => { alert("Next step: We will build Songs page"); }
 </script>
 </body>
 </html>

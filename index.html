@@ -13,7 +13,6 @@
     min-height:100vh;min-height:100dvh;
     display:flex;justify-content:center;align-items:flex-start;
     color:white;overflow-x:hidden;
-    /* BRING DOWN A LITTLE BIT - WAS 90px, NOW 140px */
     padding:140px 0 16px;
   }
 
@@ -36,7 +35,10 @@
     box-shadow:inset 0 0 60px rgba(255,255,255,.30);
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
   }
-  .bible{font-size:40px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+
+  /* ONLY BIBLE CHANGED - GOLDEN GLOWING OPEN BIBLE */
+  .bible{width:72px;height:52px;filter:drop-shadow(0 0 18px rgba(255,240,150,.95)) drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .bible svg{width:100%;height:100%;display:block}
 
   h1{font-size:28px;line-height:1;font-weight:900;white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:3px;text-align:center}
 
@@ -69,7 +71,19 @@
   <div class="badge">1 Timoteyo 4:16</div>
 
   <div class="stage">
-    <div class="bible">📖</div>
+    <!-- ONLY BIBLE CHANGED -->
+    <div class="bible">
+      <svg viewBox="0 0 100 70" fill="none">
+        <path d="M50 12 L8 22 L8 58 L50 48 L92 58 L92 22 L50 12 Z" fill="#8a5a00"/>
+        <path d="M50 12 L8 22 L8 58 L50 48 Z" fill="#d4a017"/>
+        <path d="M50 12 L92 22 L92 58 L50 48 Z" fill="#b8860b"/>
+        <path d="M50 14 L12 23 L12 54 L50 45 Z" fill="#fff8dc"/>
+        <path d="M50 14 L88 23 L88 54 L50 45 Z" fill="#ffedb0"/>
+        <path d="M50 14 L50 45" stroke="#d4a017" stroke-width="2"/>
+        <path d="M20 28 L42 24 M20 34 L42 30 M20 40 L42 36 M58 24 L80 28 M58 30 L80 34 M58 36 L80 40" stroke="#c9a227" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M50 12 L50 48" stroke="#ffdf6b" stroke-width="1"/>
+      </svg>
+    </div>
     <h1>Abizera Choir</h1>
 
     <div class="podium-wrap">

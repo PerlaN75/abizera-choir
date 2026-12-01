@@ -14,24 +14,11 @@
     min-height:100vh;min-height:100dvh;
     position:relative;
   }
-  .links{
-    position:absolute;
-    left:6%;top:11%;
-    display:flex;flex-direction:column;gap:22px;
-    z-index:2;
-  }
-  .link{
-    background:none;border:none;
-    font-size:30px;font-weight:900;color:#fff;
-    text-align:left;cursor:pointer;
-    text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
-    padding:0;
-  }
-  /* 3D - one line, new style */
+  /* Title - SAME 3D style as before, only moved above + down a little */
   .title{
     position:absolute;
     left:50%;transform:translateX(-50%);
-    bottom:18%;
+    top:15%;
     width:100%;
     text-align:center;
     z-index:1;
@@ -50,17 +37,31 @@
       0 8px 0 #bf360c,
       0 12px 18px rgba(0,0,0,.50);
   }
+  /* Links - left side */
+  .links{
+    position:absolute;
+    left:6%;top:32%;
+    display:flex;flex-direction:column;gap:22px;
+    z-index:2;
+  }
+  .link{
+    background:none;border:none;
+    font-size:30px;font-weight:900;color:#fff;
+    text-align:left;cursor:pointer;
+    text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
+    padding:0;
+  }
 </style>
 </head>
 <body>
 
+  <div class="title"><span>Abizera Choir</span></div>
+
   <div class="links">
     <button class="link" onclick="goAdmin()">♻️ Admin</button>
     <button class="link" onclick="goGroups()">📚 Amasibo</button>
-    <button class="link" onclick="goSongs()">🎼 Songs</button>
+    <button class="link" onclick="goSongs()">☘️ Songs</button>
   </div>
-
-  <div class="title"><span>Abizera Choir</span></div>
 
 <script>
   function goAdmin(){ alert("Next: Admin page"); }

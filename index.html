@@ -10,43 +10,55 @@
   body{
     background:radial-gradient(ellipse at 50% 20%, #ff9a2a 0%, #ff7a00 45%, #f26500 100%);
     min-height:100vh;min-height:100dvh;
-    display:flex;flex-direction:column;align-items:center;
-    padding:36px 14px 28px;text-align:center;color:white;overflow-x:hidden
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:20px 10px;text-align:center;color:white;overflow-x:hidden
   }
 
-  .top{font-size:13px;font-weight:900;letter-spacing:2.5px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:11px 24px;border-radius:30px;font-size:18px;font-weight:900;display:inline-block;margin-top:18px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .top{font-size:11px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:10px 20px;border-radius:30px;font-size:16px;font-weight:900;display:inline-block;margin-top:12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 
-  /* PODIUM AREA - CSS ONLY, NO IMAGE */
+  /* HORIZONTAL - ALWAYS, EVEN ON PHONE */
+  .horizontal{
+    width:100%;max-width:980px;
+    display:flex;flex-direction:row !important;align-items:center;gap:10px;
+    margin-top:18px;
+  }
+  /* LEFT - TEXT */
+  .left{flex:1;text-align:left;padding-left:4px}
+  .bible{font-size:48px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  h1{font-size:38px;line-height:.95;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:4px}
+
+  /* RIGHT - PODIUM - CSS ONLY, NO IMAGE */
   .stage{
-    width:100%;max-width:620px;
-    margin-top:28px;position:relative;
+    flex:1.2;position:relative;
     background:linear-gradient(180deg, rgba(255,180,80,.85), rgba(255,140,20,.55) 60%, rgba(255,120,0,.15));
-    border-radius:18px;padding:28px 12px 0;
+    border-radius:16px;padding:16px 8px 0;
     box-shadow:inset 0 0 60px rgba(255,255,255,.25);
+    min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;
   }
-  .bible{font-size:58px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-  h1{font-size:52px;line-height:.95;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.35);margin-top:4px}
+  .stage-label{font-size:12px;font-weight:900;opacity:.9;margin-bottom:16px}
   .podium-top{
-    height:48px;margin:28px -12px 0;
+    height:36px;margin:0 -8px;
     background:linear-gradient(180deg,#ffd9a0,#ffb066);
-    clip-path:polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+    clip-path:polygon(10% 0, 90% 0, 100% 100%, 0 100%);
   }
   .podium-front{
-    height:62px;margin:0 -12px;
+    height:48px;margin:0 -8px;
     background:linear-gradient(180deg,#e84d00,#c63d00);
-    border-radius:0 0 18px 18px;
+    border-radius:0 0 16px 16px;
     box-shadow:0 18px 30px rgba(0,0,0,.25);
   }
 
-  /* BUTTONS BELOW PODIUM - WITH CLEAR GAP */
-  .cards{display:flex;gap:8px;width:100%;max-width:520px;margin-top:22px}
-  .card{flex:1;padding:18px 8px;border-radius:18px;font-size:24px;font-weight:900;cursor:pointer;text-align:center;
+  /* BUTTONS BELOW - FULL WIDTH, SMALL GAP */
+  .cards{display:flex;gap:8px;width:100%;max-width:980px;margin-top:18px}
+  .card{flex:1;padding:16px 6px;border-radius:16px;font-size:20px;font-weight:900;cursor:pointer;text-align:center;white-space:nowrap;
     box-shadow:0 8px 0 rgba(0,0,0,.22), 0 12px 25px rgba(0,0,0,.30);
     transition:.1s}
   .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.22)}
   .admin{background:linear-gradient(180deg,#ffe27a,#f5c542 60%,#d4a017);color:#222}
   .amasibo{background:linear-gradient(180deg,#ffd1dc,#ffb6c1 60%,#ff9eb5);color:#3d0a1e}
+
+  /* NO media query that turns it vertical - stays horizontal */
 </style>
 </head>
 <body>
@@ -54,11 +66,17 @@
   <div class="top">ADEPR - SHARA HINDURWA</div>
   <div class="badge">1 Timoteyo 4:16</div>
 
-  <div class="stage">
-    <div class="bible">📖</div>
-    <h1>Abizera<br>Choir</h1>
-    <div class="podium-top"></div>
-    <div class="podium-front"></div>
+  <div class="horizontal">
+    <div class="left">
+      <div class="bible">📖</div>
+      <h1>Abizera<br>Choir</h1>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">✨ Welcome ✨</div>
+      <div class="podium-top"></div>
+      <div class="podium-front"></div>
+    </div>
   </div>
 
   <div class="cards">

@@ -4,44 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abizera Choir - ADEPR Shara</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
-  body{background:#1e0a3a;color:white}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  body{background:#ff7a00;color:white}
+
+  /* TOP PART - IMAGE WITH PODIUM - NOTHING COVERS IT */
   .hero{
-    background-color:#1e0a3a;
-    background-image:linear-gradient(180deg,#1e0a3a 0%, rgba(30,10,58,.35) 28%, rgba(0,0,0,.10) 60%, rgba(0,0,0,.55)), url('abizera.jpg');
+    background-color:#ff7a00;
+    background-image:url('abizera.jpg');
     background-repeat:no-repeat;
     background-size:cover;
     background-position:center 20%;
-    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;
-    padding:44px 14px 22px;text-align:center;
+    height:72vh;min-height:480px;
+    display:flex;flex-direction:column;align-items:center;
+    padding:38px 14px 10px;text-align:center;
+    position:relative;
   }
-  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:10px 22px;border-radius:30px;font-size:18px;font-weight:800;display:inline-block;margin:0 auto}
-  h1{font-size:30px;line-height:1.2;margin-top:26px;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-  h1 span{color:#f5c542;font-size:34px}
-  .church{font-size:20px;font-weight:700;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-  .cards{display:flex;gap:12px}
-  .card{flex:1;padding:18px 8px;border-radius:18px;font-size:22px;font-weight:800;cursor:pointer;text-align:center;
-    box-shadow:0 8px 0 rgba(0,0,0,.25), 0 12px 25px rgba(0,0,0,.4);
+  .top{font-size:13px;font-weight:900;letter-spacing:2px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .badge{background:linear-gradient(180deg,#f5c542,#d4a017);color:#2a0a4a;padding:10px 22px;border-radius:30px;font-size:18px;font-weight:900;display:inline-block;margin-top:14px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .bible{font-size:54px;margin-top:22px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+  h1{font-size:52px;line-height:0.95;margin-top:6px;text-shadow:0 4px 20px rgba(0,0,0,.5);font-weight:900}
+  h1 span{color:#fff;font-size:52px}
+  .church{font-size:18px;font-weight:800;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+
+  /* BOTTOM PART - BUTTONS BELOW PODIUM, WITH GAP */
+  .buttons-wrap{
+    background:#ff7a00;
+    padding:22px 14px 28px;
+    display:flex;justify-content:center;
+  }
+  .cards{display:flex;gap:8px;width:100%;max-width:520px}
+  .card{flex:1;padding:18px 8px;border-radius:18px;font-size:24px;font-weight:900;cursor:pointer;text-align:center;
+    box-shadow:0 8px 0 rgba(0,0,0,.25), 0 12px 25px rgba(0,0,0,.35);
     transform:translateY(0);transition:.1s}
   .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
   .admin{background:linear-gradient(180deg,#ffe27a,#f5c542 60%,#d4a017);color:#222}
-  .amasibo{background:linear-gradient(180deg,#a78bfa,#7c3aed 60%,#5b21b6);color:white}
+  .amasibo{background:linear-gradient(180deg,#ffd1dc,#ffb6c1 60%,#ff9eb5);color:#3d0a1e}
 </style>
 </head>
 <body>
-<div class="hero">
-  <div>
-    <div class="badge">👑 1 Timoteyo 4:16</div>
-    <h1>Abizera<br><span>Choir</span></h1>
-    <div class="church">ADEPR Shara (Hindurwa)</div>
-  </div>
 
+<div class="hero">
+  <div class="top">ADEPR - SHARA HINDURWA</div>
+  <div class="badge">1 Timoteyo 4:16</div>
+  <div class="bible">📖</div>
+  <h1>Abizera<br><span>Choir</span></h1>
+</div>
+
+<div class="buttons-wrap">
   <div class="cards">
-    <div class="card admin" onclick="goAdmin()">👥 Admin</div>
-    <div class="card amasibo" onclick="goGroups()">🎵 Amasibo</div>
+    <div class="card admin" onclick="goAdmin()">♻️ Admin</div>
+    <div class="card amasibo" onclick="goGroups()">📚 Amasibo</div>
   </div>
 </div>
+
 <script>
   function goAdmin(){ alert("Next: Admin page - we will link it next"); }
   function goGroups(){ alert("Next: Amasibo page - we will link it next"); }

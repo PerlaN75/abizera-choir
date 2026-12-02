@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songs - Abizera Choir</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+  body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;padding-bottom:30px}
+  .home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
+  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:58px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .top-banner h1{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:16px}
+  .search-box{margin:18px 16px 10px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 16px rgba(0,0,0,.15);display:flex;gap:8px;align-items:center}
+  .search-box input{flex:1;border:none;outline:none;font-size:18px;font-weight:800}
+  .count{text-align:center;color:#7A3A00;font-weight:800;margin:6px 0 10px}
+  .song-list{margin:0 16px;display:flex;flex-direction:column;gap:10px}
+  .song-item{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 10px rgba(0,0,0,.12);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .song-item b{font-size:18px;color:#0A2A7A}
+  .song-item span{font-size:18px;color:#E67E00}
+  .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .detail h2{font-size:24px;color:#0A2A7A;margin-bottom:12px}
+  .detail pre{white-space:pre-wrap;font-family:'Nunito',sans-serif;font-size:18px;line-height:1.65;color:#222}
+  .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
+  .copy-btn{background:#0A2A7A;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-top:14px;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+  <a class="home-btn" href="index.html">🏠 Home</a>
+  <div class="top-banner"><h1>🎤 Indirimbo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
+
+  <div id="listView">
+    <div class="search-box">🔍 <input id="search" placeholder="Shaka indirimbo..." oninput="filterSongs()"></div>
+    <div class="count" id="count">Loading songs...</div>
+    <div class="song-list" id="songList"></div>
+  </div>
+
+  <div class="detail" id="detailView">
+    <button class="back-btn" onclick="goBack()">⬅️ Subira ku rutonde</button>
+    <h2 id="detailTitle"></h2>
+    <pre id="detailLyrics"></pre>
+    <button class="copy-btn" onclick="copySong()">📋 Copy Indirimbo</button>
+  </div>
+
+<script>
+let allSongs = [];
+async function loadSongs(){
+  try{
+    const res = await fetch('songs.json');
+    allSongs = await res.json();
+  }catch(e){
+    // Fallback if opened without server - will use embedded sample
+    allSongs = [];
+  }
+  renderSongs(allSongs);
+  document.getElementById('count').textContent = allSongs.length + ' Indirimbo zose';
+}
+function renderSongs(list){
+  const el = document.getElementById('songList');
+  el.innerHTML = list.map((s,i)=>`<div class="song-item" onclick="openSong(${allSongs.indexOf(s)})"><b>${s.id}. ${s.title}</b><span>›</span></div>`).join('');
+  if(list.length===0) el.innerHTML='<p style="text-align:center;padding:20px;background:#fff;border-radius:14px">Nta ndirimbo ibonetse</p>';
+}
+function filterSongs(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const filtered = allSongs.filter(s=> (s.title+' '+s.lyrics).toLowerCase().includes(q));
+  renderSongs(filtered);
+  document.getElementById('count').textContent = filtered.length + ' Indirimbo zibonetse';
+}
+function openSong(idx){
+  const s = allSongs[idx];
+  document.getElementById('listView').style.display='none';
+  document.getElementById('detailView').style.display='block';
+  document.getElementById('detailTitle').textContent = s.id+'. '+s.title;
+  document.getElementById('detailLyrics').textContent = s.lyrics;
+  window.scrollTo(0,0);
+  window.currentSong = s;
+}
+function goBack(){
+  document.getElementById('detailView').style.display='none';
+  document.getElementById('listView').style.display='block';
+}
+function copySong(){
+  if(window.currentSong) navigator.clipboard.writeText(window.currentSong.title+'\n\n'+window.currentSong.lyrics).then(()=>alert('Copied! ✅'));
+}
+loadSongs();
+</script>
+</body>
+</html>

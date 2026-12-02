@@ -14,7 +14,6 @@
     min-height:100vh;min-height:100dvh;
     position:relative;
   }
-  /* TOP HEADER BAR - VERSE - NEW FONT */
   .verse-bar{
     position:absolute;
     top:0;left:0;right:0;
@@ -81,7 +80,6 @@
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
-  /* BOTTOM - NEW COLOR */
   .footer{
     position:absolute;
     left:50%;transform:translateX(-50%);
@@ -131,7 +129,7 @@
   window.collection = collection;
   window.goAdmin = () => { alert("Next step: We will build Administration page"); }
   window.goGroups = () => { alert("Next step: We will build Groups (Amasibo) page"); }
-  window.goSongs = () => { alert("Next step: We will build Songs page"); }
+  window.goSongs = () => { window.location.href = "songs.html"; }
   window.goActivities = () => { alert("Next step: We will build Activities page"); }
   window.goChannel = () => { window.location.href = "channel.html"; }
 </script>

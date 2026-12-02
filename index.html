@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abizera Choir - ADEPR Shara</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
   html,body{height:100%;overflow:hidden}
@@ -14,26 +14,30 @@
     min-height:100vh;min-height:100dvh;
     position:relative;
   }
-  /* TOP - VERSE */
-  .verse{
+  /* TOP HEADER BAR - VERSE */
+  .verse-bar{
     position:absolute;
-    left:50%;transform:translateX(-50%);
-    top:4%;
-    width:100%;
+    top:0;left:0;right:0;
+    padding:12px 10px 11px;
+    background:#FFF8D6;
+    background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);
+    box-shadow:0 2px 8px rgba(0,0,0,.35);
     text-align:center;
-    font-size:20px;
-    font-weight:400;
-    letter-spacing:1px;
-    font-family:Georgia, 'Times New Roman', serif;
-    color:#fff;
-    text-shadow:0 1px 4px rgba(0,0,0,.45);
-    z-index:2;
-    white-space:nowrap;
+    z-index:3;
   }
+  .verse{
+    font-family:'Playfair Display', Georgia, serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:1px;
+    color:#0A2A7A;
+  }
+  /* MOVED UP */
   .title{
     position:absolute;
     left:50%;transform:translateX(-50%);
-    top:19%;
+    top:15%;
     width:100%;
     text-align:center;
     z-index:1;
@@ -58,7 +62,7 @@
   }
   .divider{
     position:absolute;
-    left:6%;right:6%;top:31%;
+    left:6%;right:6%;top:27%;
     height:3px;
     background:linear-gradient(90deg, transparent, #FFE97A 20%, #FFFFFF 50%, #FFE97A 80%, transparent);
     border-radius:3px;
@@ -67,7 +71,7 @@
   }
   .links{
     position:absolute;
-    left:6%;top:36%;
+    left:6%;top:32%;
     display:flex;flex-direction:column;gap:22px;
     z-index:2;
   }
@@ -78,7 +82,7 @@
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
-  /* BOTTOM - BELOW PODIUM */
+  /* BOTTOM - SAME POSITION, DARK BLUE */
   .footer{
     position:absolute;
     left:50%;transform:translateX(-50%);
@@ -86,18 +90,18 @@
     width:100%;
     text-align:center;
     font-size:20px;
-    font-weight:400;
+    font-weight:700;
     letter-spacing:1px;
     font-family:Georgia, 'Times New Roman', serif;
-    color:#fff;
-    text-shadow:0 1px 4px rgba(0,0,0,.6);
+    color:#0A2A7A;
+    text-shadow:0 1px 0 #fff, 0 1px 4px rgba(255,255,255,.6);
     z-index:2;
     white-space:nowrap;
   }
 </style>
 </head>
 <body>
-  <div class="verse">1 Timoteyo 4:12</div>
+  <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
   <div class="title"><span>Abizera Choir</span></div>
   <div class="divider"></div>
   <div class="links">

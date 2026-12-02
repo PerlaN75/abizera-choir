@@ -35,7 +35,7 @@
     <div class="song-list" id="songList"></div>
   </div>
   <div class="detail" id="detailView">
-    <button class="back-btn" onclick="goBack()">⬅️ Subira ku rutonde</button>
+    <button class="back-btn" onclick="goBack()">⬅️ Back to List</button>
     <h2 id="detailTitle"></h2>
     <div id="detailLyrics"></div>
   </div>
@@ -44,7 +44,7 @@ let allSongs = [];
 async function loadSongs(){
   try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e){ allSongs = []; }
   renderSongs(allSongs);
-  document.getElementById('count').textContent = allSongs.length + ' Indirimbo zose';
+  document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
 }
 function songText(s){
   if(s.lines) return s.lines.map(l=>l.text).join('\n');
@@ -59,7 +59,7 @@ function filterSongs(){
   const q = document.getElementById('search').value.toLowerCase();
   const filtered = allSongs.filter(s=> (s.title+' '+songText(s)).toLowerCase().includes(q));
   renderSongs(filtered);
-  document.getElementById('count').textContent = filtered.length + ' Indirimbo zibonetse';
+  document.getElementById('count').textContent = 'Indirimbo: ' + filtered.length;
 }
 function openSong(idx){
   const s = allSongs[idx];

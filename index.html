@@ -14,28 +14,20 @@
     min-height:100vh;min-height:100dvh;
     position:relative;
   }
-  .logo{
+  .header{
     position:absolute;
     left:50%;transform:translateX(-50%);
-    top:2%;
-    width:60px;
-    height:66px;
-    z-index:2;
-    filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));
-  }
-  .adepr{
-    position:absolute;
-    left:50%;transform:translateX(-50%);
-    top:13%;
+    top:4%;
     width:100%;
     text-align:center;
-    font-size:15px;
+    font-size:20px;
     font-weight:400;
-    letter-spacing:3px;
+    letter-spacing:1px;
     font-family:Georgia, 'Times New Roman', serif;
     color:#fff;
     text-shadow:0 1px 4px rgba(0,0,0,.45);
     z-index:2;
+    white-space:nowrap;
   }
   .title{
     position:absolute;
@@ -88,37 +80,7 @@
 </style>
 </head>
 <body>
-
-  <!-- ADEPR LOGO - DRAWN IN CODE, NO IMAGE NEEDED -->
-  <svg class="logo" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
-    <!-- Outer triangle -->
-    <polygon points="100,5 196,190 4,190" fill="#8ED3FF" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
-    <!-- Yellow base -->
-    <polygon points="28,190 172,190 185,215 15,215" fill="#FFD93B" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
-    <!-- Dove - white -->
-    <g fill="#fff" stroke="#000" stroke-width="1.5">
-      <ellipse cx="100" cy="52" rx="22" ry="12" transform="rotate(-15 100 52)"/>
-      <circle cx="122" cy="40" r="8"/>
-      <path d="M128 36 L142 30 L130 44 Z"/>
-      <path d="M85 48 L60 38 L78 58 Z"/>
-      <path d="M92 60 L78 78 L104 62 Z"/>
-    </g>
-    <!-- Yellow Cross -->
-    <g fill="#FFD93B" stroke="#000" stroke-width="2">
-      <rect x="92" y="72" width="16" height="58" rx="2"/>
-      <rect x="72" y="88" width="56" height="16" rx="2"/>
-    </g>
-    <!-- Open Bible -->
-    <g>
-      <path d="M45 155 Q75 140 100 155 Q125 140 155 155 L155 182 Q125 167 100 182 Q75 167 45 182 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
-      <path d="M100 155 L100 182" stroke="#000" stroke-width="2"/>
-      <path d="M55 160 Q75 152 92 160 M55 168 Q75 160 92 168" stroke="#E53935" stroke-width="2" fill="none"/>
-      <path d="M108 160 Q125 152 145 160 M108 168 Q125 160 145 168" stroke="#E53935" stroke-width="2" fill="none"/>
-      <rect x="45" y="182" width="110" height="6" fill="#E53935" stroke="#000" stroke-width="1.5"/>
-    </g>
-  </svg>
-
-  <div class="adepr">ADEPR</div>
+  <div class="header">ADEPR Shara (Hindurwa)</div>
   <div class="title"><span>Abizera Choir</span></div>
   <div class="divider"></div>
   <div class="links">

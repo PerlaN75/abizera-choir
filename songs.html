@@ -31,7 +31,7 @@
   <div class="top-banner"><h1>🎤 Indirimbo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
   <div id="listView">
     <div class="search-box">🔍 <input id="search" placeholder="Shaka indirimbo..." oninput="filterSongs()"></div>
-    <div class="count" id="count">Loading songs...</div>
+    <div class="count" id="count">Loading songs... <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span></div>
     <div class="song-list" id="songList"></div>
   </div>
   <div class="detail" id="detailView">
@@ -39,13 +39,59 @@
     <h2 id="detailTitle"></h2>
     <div id="detailLyrics"></div>
   </div>
-<script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, setDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// --- SAME FIREBASE CONFIG AS index.html / groups.html ---
+const firebaseConfig = {
+  apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+  authDomain: "abizera-choir.firebaseapp.com",
+  projectId: "abizera-choir",
+  storageBucket: "abizera-choir.firebasestorage.app",
+  messagingSenderId: "688496691738",
+  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
+  measurementId: "G-E5G5RR89RV"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 let allSongs = [];
+
 async function loadSongs(){
-  try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e){ allSongs = []; }
-  renderSongs(allSongs);
-  document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
+  // 1. Try Firebase first - so everyone sees same songs anywhere
+  try{
+    const snap = await getDocs(collection(db, "songs"));
+    if(!snap.empty){
+      allSongs = snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+      renderSongs(allSongs);
+      document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span>';
+      // Live updates
+      onSnapshot(collection(db, "songs"), (s)=>{
+        allSongs = s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+        renderSongs(allSongs);
+        document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span>';
+      });
+      return;
+    }
+    // 2. Firebase empty -> upload songs.json once to Firebase
+    const res = await fetch('songs.json');
+    const local = await res.json();
+    for(const s of local){
+      await setDoc(doc(db, "songs", String(s.id)), s);
+    }
+    allSongs = local;
+    renderSongs(allSongs);
+    document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Uploaded to Firebase</span>';
+  }catch(e){
+    // 3. Offline / Firebase fails -> fallback to songs.json
+    try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e2){ allSongs = []; }
+    renderSongs(allSongs);
+    document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length + ' (Offline - songs.json)';
+  }
 }
+
 function songText(s){
   if(s.lines) return s.lines.map(l=>l.text).join('\n');
   return s.lyrics||'';
@@ -55,13 +101,13 @@ function renderSongs(list){
   el.innerHTML = list.map(s=>`<div class="song-item" onclick="openSong(${allSongs.indexOf(s)})"><b>${s.id}. ${s.title}</b><span>›</span></div>`).join('');
   if(list.length===0) el.innerHTML='<p style="text-align:center;padding:20px;background:#fff;border-radius:14px">Nta ndirimbo ibonetse</p>';
 }
-function filterSongs(){
+window.filterSongs = ()=>{
   const q = document.getElementById('search').value.toLowerCase();
   const filtered = allSongs.filter(s=> (s.title+' '+songText(s)).toLowerCase().includes(q));
   renderSongs(filtered);
   document.getElementById('count').textContent = 'Indirimbo: ' + filtered.length;
-}
-function openSong(idx){
+};
+window.openSong = (idx)=>{
   const s = allSongs[idx];
   document.getElementById('listView').style.display='none';
   document.getElementById('detailView').style.display='block';
@@ -76,13 +122,12 @@ function openSong(idx){
     box.innerHTML = `<div class="line">${escapeHtml(s.lyrics||'')}</div>`;
   }
   window.scrollTo(0,0);
-  window.currentSong = s;
-}
+};
 function escapeHtml(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function goBack(){
+window.goBack = ()=>{
   document.getElementById('detailView').style.display='none';
   document.getElementById('listView').style.display='block';
-}
+};
 loadSongs();
 </script>
 </body>

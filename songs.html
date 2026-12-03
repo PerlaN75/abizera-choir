@@ -31,7 +31,7 @@
   <div class="top-banner"><h1>🎤 Indirimbo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
   <div id="listView">
     <div class="search-box">🔍 <input id="search" placeholder="Shaka indirimbo..." oninput="filterSongs()"></div>
-    <div class="count" id="count">Loading songs... <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span></div>
+    <div class="count" id="count">Loading songs...</div>
     <div class="song-list" id="songList"></div>
   </div>
   <div class="detail" id="detailView">
@@ -44,7 +44,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, collection, getDocs, setDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- SAME FIREBASE CONFIG AS index.html / groups.html ---
+// Firebase linked - invisible, no text
 const firebaseConfig = {
   apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
@@ -60,22 +60,19 @@ const db = getFirestore(app);
 let allSongs = [];
 
 async function loadSongs(){
-  // 1. Try Firebase first - so everyone sees same songs anywhere
   try{
     const snap = await getDocs(collection(db, "songs"));
     if(!snap.empty){
       allSongs = snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
       renderSongs(allSongs);
-      document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span>';
-      // Live updates
+      document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
       onSnapshot(collection(db, "songs"), (s)=>{
         allSongs = s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
         renderSongs(allSongs);
-        document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Live from Firebase</span>';
+        document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
       });
       return;
     }
-    // 2. Firebase empty -> upload songs.json once to Firebase
     const res = await fetch('songs.json');
     const local = await res.json();
     for(const s of local){
@@ -83,12 +80,11 @@ async function loadSongs(){
     }
     allSongs = local;
     renderSongs(allSongs);
-    document.getElementById('count').innerHTML = 'Indirimbo: ' + allSongs.length + ' <span style="color:#2E9E5B;font-size:12px">● Uploaded to Firebase</span>';
+    document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
   }catch(e){
-    // 3. Offline / Firebase fails -> fallback to songs.json
     try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e2){ allSongs = []; }
     renderSongs(allSongs);
-    document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length + ' (Offline - songs.json)';
+    document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
   }
 }
 

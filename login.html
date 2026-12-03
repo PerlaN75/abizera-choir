@@ -31,7 +31,11 @@
   .col-name{min-width:150px;text-align:left}
   .cell{cursor:pointer;font-weight:900;font-size:16px}
   .cell-locked{cursor:not-allowed;opacity:.85}
-  .cell-input{width:90px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent}
+  /* FIX 1 ACTIVITIES: wrap, show whole content */
+  .act-table th,.act-table td{white-space:normal !important;word-break:break-word;overflow-wrap:break-word;vertical-align:top}
+  .act-table th{min-width:140px}
+  .act-table td{min-width:140px}
+  .act-input{width:100%;min-width:130px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.4;padding:4px 2px;font-family:'Nunito',system-ui,sans-serif}
   .del{color:#E53935;cursor:pointer;font-size:12px;display:block;margin-top:4px}
   .count{font-size:12px;color:#888;font-weight:800}
   .row-add{display:flex;gap:8px}
@@ -87,7 +91,7 @@
     </div>
     <div id="viewActs" class="hidden">
       <p style="text-align:center;color:#555;margin-bottom:10px">Leader writes Activity + Date, then writes what each person did.</p>
-      <input id="newActName" placeholder="Activity - ex: Cleaning">
+      <input id="newActName" placeholder="Activity">
       <input type="date" id="newActDate">
       <button class="btn" onclick="addActivityCol()">+ Add Activity</button>
       <div class="scroll" id="actTable"></div>
@@ -343,10 +347,7 @@ window.deleteCallDate = async (idx)=>{
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
-  // Locked = silent, no message, no disturbance
-  if(data.callDates[dateIdx] && data.callDates[dateIdx].locked){
-    return;
-  }
+  if(data.callDates[dateIdx] && data.callDates[dateIdx].locked){ return; }
   const st = data.callDates[dateIdx].status;
   const cur = st[memberId] || "";
   const next = CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
@@ -371,6 +372,13 @@ window.deleteActCol = async (id)=>{
 window.editActCell = (actId, memberId, el)=>{
   const a=data.activities.find(x=>x.id===actId);
   a.values[memberId]=el.value;
+  // Auto-grow to show whole content
+  el.style.height="auto";
+  el.style.height=(el.scrollHeight)+"px";
+};
+window.autoGrowAct = (el)=>{
+  el.style.height="auto";
+  el.style.height=(el.scrollHeight)+"px";
 };
 function renderMembers(){
   document.getElementById("memberList").innerHTML = data.members.map((m,idx)=>`
@@ -429,12 +437,17 @@ function renderCall(){
 }
 function renderActs(){
   if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No activity yet. Add an Activity.</p>"; return; }
-  let h=`<table><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
+  let h=`<table class="act-table"><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
   h+= data.members.map((m,idx)=>{
-    return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.activities.map(a=>`<td><input class="cell-input" value="${a.values[m.id]||""}" oninput="editActCell(${a.id},${m.id},this)" placeholder="..."></td>`).join("")}</tr>`;
+    return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.activities.map(a=>{
+      const val = (a.values[m.id]||"").replace(/"/g,'&quot;');
+      return `<td><textarea class="act-input" rows="2" oninput="editActCell(${a.id},${m.id},this)" onfocus="autoGrowAct(this)" placeholder="...">${val}</textarea></td>`;
+    }).join("")}</tr>`;
   }).join("");
   h+=`</table>`;
   document.getElementById("actTable").innerHTML=h;
+  // Grow all textareas to show whole content on load
+  setTimeout(()=>{ document.querySelectorAll(".act-input").forEach(el=>{ el.style.height="auto"; el.style.height=(el.scrollHeight)+"px"; }); },50);
 }
 function renderAll(){ renderMembers(); renderCall(); renderActs(); }
 </script>

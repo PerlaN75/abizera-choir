@@ -146,7 +146,7 @@ function showEditMember(name, phone){
         <input id="editPhoneInput" value="${(phone||'').replace(/"/g,'&quot;')}" placeholder="Phone...">
         <div class="modal-row">
           <button class="m-cancel" onclick="closeEditResolve(null)">Cancel</button>
-          <button class="m-ok" onclick="saveEditResolve()">Save ✅</button>
+          <button class="m-ok" onclick="saveEditResolve()">Save</button>
         </div>
       </div>
     </div>`;
@@ -285,8 +285,8 @@ function renderMembers(){
     <div onclick="toggleMember(${m.id})" style="display:flex;gap:12px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer">
     <b style="flex:1">${idx+1}. ${m.name}<br><span style="font-size:13px;color:#888">${m.phone||""}</span></b>
     ${selectedMemberId===m.id ? `
-    <span onclick="event.stopPropagation();editMember(${m.id})" style="cursor:pointer;font-size:22px;display:inline-block;transform:scaleX(-1)">✏️</span>
-    <span onclick="event.stopPropagation();deleteMember(${m.id})" style="cursor:pointer;font-size:22px">🗑️</span>` : `<span style="color:#ccc;font-size:12px">›</span>`}
+    <span onclick="event.stopPropagation();editMember(${m.id})" style="cursor:pointer;font-size:16px;display:inline-block;transform:scaleX(-1)">✏️</span>
+    <span onclick="event.stopPropagation();deleteMember(${m.id})" style="cursor:pointer;font-size:16px">🗑️</span>` : `<span style="color:#ccc;font-size:12px">›</span>`}
     </div>`).join("")
     || "<p style='text-align:center;color:#888'>No members yet.</p>";
 }

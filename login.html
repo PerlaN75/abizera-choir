@@ -93,6 +93,8 @@ const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
 let isLoggedIn = sessionStorage.getItem("login_"+isibo) === "yes";
+let selectedMemberId = null;
+let hideTimer = null;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
 async function load(){
@@ -167,6 +169,8 @@ window.editMember = async (id)=>{
   if(newPhone === null) return;
   m.name = newName.trim() || m.name;
   m.phone = newPhone.trim();
+  selectedMemberId = null;
+  if(hideTimer) clearTimeout(hideTimer);
   await saveAll(); renderAll();
 };
 window.deleteMember = async (id)=>{
@@ -174,6 +178,8 @@ window.deleteMember = async (id)=>{
   data.members=data.members.filter(m=>m.id!==id);
   data.callDates.forEach(c=>{ delete c.status[id]; });
   data.activities.forEach(a=>{ delete a.values[id]; });
+  selectedMemberId = null;
+  if(hideTimer) clearTimeout(hideTimer);
   await saveAll(); renderAll();
 };
 window.addCallDate = async ()=>{
@@ -215,12 +221,29 @@ window.editActCell = (actId, memberId, el)=>{
 };
 function renderMembers(){
   document.getElementById("memberList").innerHTML = data.members.map((m,idx)=>`
-    <div style="display:flex;gap:12px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px">
+    <div onclick="toggleMember(${m.id})" style="display:flex;gap:12px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer">
     <b style="flex:1">${idx+1}. ${m.name}<br><span style="font-size:13px;color:#888">${m.phone||""}</span></b>
-    <span onclick="editMember(${m.id})" style="cursor:pointer;font-size:22px;display:inline-block;transform:scaleX(-1)">✏️</span>
-    <span onclick="deleteMember(${m.id})" style="cursor:pointer;font-size:22px">🗑️</span></div>`).join("")
+    ${selectedMemberId===m.id ? `
+    <span onclick="event.stopPropagation();editMember(${m.id})" style="cursor:pointer;font-size:22px;display:inline-block;transform:scaleX(-1)">✏️</span>
+    <span onclick="event.stopPropagation();deleteMember(${m.id})" style="cursor:pointer;font-size:22px">🗑️</span>` : `<span style="color:#ccc;font-size:12px">›</span>`}
+    </div>`).join("")
     || "<p style='text-align:center;color:#888'>Nta muririmbyi.</p>";
 }
+window.toggleMember = (id)=>{
+  if(selectedMemberId===id){
+    selectedMemberId = null;
+    if(hideTimer) clearTimeout(hideTimer);
+    renderMembers();
+    return;
+  }
+  selectedMemberId = id;
+  renderMembers();
+  if(hideTimer) clearTimeout(hideTimer);
+  hideTimer = setTimeout(()=>{
+    selectedMemberId = null;
+    renderMembers();
+  }, 5000);
+};
 function renderCall(){
   if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>Nta Call. Add Itariki.</p>"; return; }
   let h=`<table><tr><th>Amazina</th>${data.callDates.map((c,i)=>`<th>${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Siba</span></th>`).join("")}<th>Total</th></tr>`;

@@ -88,7 +88,7 @@
       <div class="scroll" id="actTable"></div>
       <button class="btn btn-green" onclick="saveAll(true)">💾 Save Activities</button>
     </div>
-    <button class="btn btn-grey" onclick="doLogout()">🚪 Logout</button>
+    <!-- Logout removed - Fix 3: auto-lock on leave -->
   </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -107,11 +107,34 @@ const db = getFirestore(app);
 const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
-let isLoggedIn = sessionStorage.getItem("login_"+isibo) === "yes";
+// FIX 3: No sessionStorage - login lives ONLY in memory, dies when page leaves
+let isLoggedIn = false;
 let selectedMemberId = null;
 let hideTimer = null;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
+
+// FIX 3: Lock immediately when leader leaves / presses Back / switches app
+function lockNow(){
+  if(!isLoggedIn) return;
+  isLoggedIn = false;
+  selectedMemberId = null;
+  if(hideTimer) clearTimeout(hideTimer);
+  closePopup();
+  document.getElementById("password").value = "";
+  document.getElementById("err").style.display = "none";
+  checkLoginUI();
+  window.scrollTo(0,0);
+}
+// Hide tab / switch app / minimize -> lock
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) lockNow(); });
+// Back button / navigate away / close tab -> lock
+window.addEventListener("pagehide", ()=>{ lockNow(); });
+// Browser Back/Forward restores page from cache -> lock again
+window.addEventListener("pageshow", (e)=>{ if(e.persisted) lockNow(); });
+// Window loses focus (switch app) -> lock
+window.addEventListener("blur", ()=>{ lockNow(); });
+
 let toastTimer=null;
 function showToast(msg, isErr=false){
   const t=document.getElementById("toast");
@@ -187,7 +210,6 @@ window.doLogin = async ()=>{
   const correct = pwSnap.data()[isibo];
   if(pass === correct){
     isLoggedIn = true;
-    sessionStorage.setItem("login_"+isibo, "yes");
     document.getElementById("err").style.display="none";
     checkLoginUI();
   } else {
@@ -195,7 +217,6 @@ window.doLogin = async ()=>{
     document.getElementById("err").textContent = "Wrong password for " + isibo;
   }
 };
-window.doLogout = ()=>{ sessionStorage.removeItem("login_"+isibo); location.reload(); };
 async function saveAll(showMsg=false){
   if(!isLoggedIn) { showToast("Login first", true); return; }
   await setDoc(docRef, data);

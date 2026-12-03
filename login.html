@@ -35,7 +35,7 @@
   .row-add{display:flex;gap:8px}
   .row-add input{flex:1}
   .month-sep{border-left:4px solid #0A2A7A !important}
-  .month-label{font-size:12px;font-weight:900;letter-spacing:.5px;color:#0A2A7A;padding:8px 4px}
+  .month-label{font-size:13px;font-weight:900;letter-spacing:.5px;color:#0A2A7A;padding:10px 4px}
   #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#2E9E5B;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:9999;transition:transform .35s;max-width:90%;text-align:center}
   #toast.show{transform:translate(-50%,0)}
   #toast.errToast{background:#E53935}
@@ -77,7 +77,6 @@
       <div id="memberList"></div>
     </div>
     <div id="viewCall" class="hidden">
-      <!-- Instruction text REMOVED - Fix Calls -->
       <div class="row-add"><input type="date" id="newCallDate"><button class="btn btn-green" style="width:auto;padding:12px 16px" onclick="addCallDate()">+ Add Date</button></div>
       <div class="scroll" id="callTable"></div>
       <button class="btn btn-green" onclick="saveAll(true)">💾 Save Attendance</button>
@@ -187,7 +186,6 @@ function showEditMember(name, phone){
     setTimeout(()=>document.getElementById("editNameInput").focus(),100);
   });
 }
-// MONTH COLORS + SEPARATOR - Calls Fix
 const MONTHS = [
   {name:"JANUARY", color:"#EDE7F6"},
   {name:"FEBRUARY", color:"#FFE0B3"},
@@ -203,16 +201,34 @@ const MONTHS = [
   {name:"DECEMBER", color:"#CFD8DC"}
 ];
 function getMonthInfo(dateStr){
-  // dateStr is DD/MM/YYYY
   const parts = (dateStr||"").split("/");
   const m = parseInt(parts[1]||"1") - 1;
   return MONTHS[m] || MONTHS[0];
+}
+function getYear(dateStr){
+  const parts = (dateStr||"").split("/");
+  return parts[2] || "";
 }
 function isMonthStart(idx){
   if(idx===0) return false;
   const prev = getMonthInfo(data.callDates[idx-1].date);
   const cur = getMonthInfo(data.callDates[idx].date);
-  return prev.name !== cur.name;
+  const prevY = getYear(data.callDates[idx-1].date);
+  const curY = getYear(data.callDates[idx].date);
+  return prev.name !== cur.name || prevY !== curY;
+}
+// Group consecutive dates by Month + Year for merged title
+function getMonthGroups(){
+  const groups = [];
+  data.callDates.forEach((c,i)=>{
+    const mi = getMonthInfo(c.date);
+    const y = getYear(c.date);
+    const key = mi.name + "_" + y;
+    const last = groups[groups.length-1];
+    if(last && last.key === key){ last.count++; }
+    else { groups.push({key:key, name:mi.name, color:mi.color, count:1, start:i}); }
+  });
+  return groups;
 }
 async function load(){
   const snap = await getDoc(docRef);
@@ -303,7 +319,6 @@ window.addCallDate = async ()=>{
   const fmt = d.split("-").reverse().join("/");
   if(data.callDates.find(c=>c.date===fmt)){ showToast("This date already exists", true); return; }
   data.callDates.push({date:fmt, status:{}});
-  // Keep dates sorted so months stay together
   data.callDates.sort((a,b)=>{
     const pa=a.date.split("/").reverse().join("-");
     const pb=b.date.split("/").reverse().join("-");
@@ -370,14 +385,14 @@ window.toggleMember = (id)=>{
 };
 function renderCall(){
   if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No Attendance yet. Add a Date.</p>"; return; }
-  // Month label row on top
+  const groups = getMonthGroups();
   let h=`<table>`;
-  h+=`<tr><th style="background:#0A2A7A">Names</th>${data.callDates.map((c,i)=>{
-    const mi = getMonthInfo(c.date);
-    const sep = isMonthStart(i) ? "month-sep" : "";
-    return `<th class="month-label ${sep}" style="background:${mi.color}">${mi.name}</th>`;
+  // Row 1: Months - MERGED, one title per month
+  h+=`<tr><th style="background:#0A2A7A">Months</th>${groups.map((g,gi)=>{
+    const sep = gi===0 ? "" : "month-sep";
+    return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name}</th>`;
   }).join("")}<th style="background:#0A2A7A">Total</th></tr>`;
-  // Date row
+  // Row 2: Dates
   h+=`<tr><th>Names</th>${data.callDates.map((c,i)=>{
     const mi = getMonthInfo(c.date);
     const sep = isMonthStart(i) ? "month-sep" : "";

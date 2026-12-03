@@ -14,16 +14,27 @@
   .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:16px}
   .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px}
   .group-list{margin:0 16px;display:flex;flex-direction:column;gap:10px}
-  .group-item{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,.12);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .group-item{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,.12);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
   .group-item b{font-size:18px;color:#0A2A7A}
-  .group-item span{font-size:16px;color:#E67E00}
-  .group-item small{display:block;color:#666;font-size:13px;margin-top:3px}
+  .group-item span{font-size:18px;color:#E67E00}
   .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px}
-  .detail h3{font-size:16px;color:#E67E00;margin:16px 0 8px}
-  .detail p, .detail li{font-size:16px;line-height:1.6;color:#333}
-  .detail ul{padding-left:20px}
+  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
+  .section{border:2px solid #FFE0B3;border-radius:14px;padding:14px;margin-bottom:14px}
+  .section h3{font-size:17px;color:#E67E00;margin-bottom:10px}
   .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
+  input,select{width:100%;padding:11px;border:2px solid #FFD194;border-radius:10px;font-size:15px;font-weight:700;outline:none;margin-bottom:8px}
+  input[readonly]{background:#FFF3D6;color:#7A3A00}
+  .btn{background:#0A2A7A;color:#fff;border:none;padding:11px 14px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;width:100%}
+  .btn-green{background:#1E9E4A}
+  .btn-red{background:#D32F2F}
+  .btn-small{padding:7px 10px;font-size:13px;width:auto}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th,td{border:1px solid #FFE0B3;padding:8px 6px;text-align:left}
+  th{background:#FFF3D6;color:#7A3A00}
+  .present{color:#1E9E4A;font-weight:900}
+  .absent{color:#D32F2F;font-weight:900}
+  .row{display:flex;gap:8px}
+  label{font-size:13px;font-weight:800;color:#666;display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -31,53 +42,152 @@
   <div class="top-banner"><h1>📚 Amasibo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
 
   <div id="listView">
-    <div class="count" id="count">Amasibo: 6</div>
+    <div class="count">Amasibo: 6</div>
     <div class="group-list" id="groupList"></div>
   </div>
 
   <div class="detail" id="detailView">
     <button class="back-btn" onclick="goBack()">⬅️ Back to List</button>
     <h2 id="detailTitle"></h2>
-    <div id="detailBody"></div>
+
+    <div class="section">
+      <h3>🎤 Abaririmbyi (Ubwitabire, Ibikorwa)</h3>
+      <p style="font-size:13px;color:#666;margin-bottom:8px">Kureba gusa - nta guhindura hano.</p>
+      <div id="publicView"></div>
+    </div>
+
+    <div class="section">
+      <h3>🔐 Login - Umuyobozi w'Isibo</h3>
+      <div id="loginBox">
+        <label>Username</label>
+        <input id="usernameInput" readonly>
+        <label>Password</label>
+        <input type="password" id="pinInput" placeholder="Injiza password">
+        <button class="btn" onclick="doLogin()">Login</button>
+        <p style="font-size:12px;color:#888;margin-top:6px">Password ya mbere kuri bose: Abizera25</p>
+      </div>
+
+      <div id="editorBox" style="display:none">
+        <p style="font-size:13px;color:#1E9E4A;font-weight:800;margin-bottom:8px">✅ Winjiye nk'Umuyobozi - <span id="loggedAs"></span></p>
+        <div class="row">
+          <input id="newName" placeholder="Izina ry'umuririmbyi">
+          <input id="newWork" placeholder="Ibikorwa">
+        </div>
+        <button class="btn btn-green" onclick="addMember()">+ Ongeramo</button>
+        <div id="editorView"></div>
+        <button class="btn" style="margin-top:12px" onclick="saveAll()">💾 Save</button>
+
+        <hr style="margin:16px 0;border:1px solid #FFE0B3">
+        <label>Hindura Password</label>
+        <input type="password" id="newPin" placeholder="Password nshya">
+        <button class="btn" onclick="changePin()">Hindura Password</button>
+
+        <button class="btn btn-red" style="margin-top:8px" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
   </div>
 
 <script>
-const groups = [
-  {id:1, name:"Isibo 1", leader:"-", members:[]},
-  {id:2, name:"Isibo 2", leader:"-", members:[]},
-  {id:3, name:"Isibo 3", leader:"-", members:[]},
-  {id:4, name:"Isibo 4", leader:"-", members:[]},
-  {id:5, name:"Isibo 5", leader:"-", members:[]},
-  {id:6, name:"Isibo 6", leader:"-", members:[]},
-];
+const GROUP_NAMES = ["Isibo 1","Isibo 2","Isibo 3","Isibo 4","Isibo 5","Isibo 6"];
+let current = null;
+let loggedIn = false;
 
-function render(){
-  document.getElementById('groupList').innerHTML = groups.map((g,i)=>`
-    <div class="group-item" onclick="openGroup(${i})">
-      <div><b>${g.name}</b><small>Umuyobozi: ${g.leader} • Abanyamuryango: ${g.members.length}</small></div>
-      <span>›</span>
+function getData(){
+  try{ return JSON.parse(localStorage.getItem('abizera_groups_v1')) || {}; }catch(e){ return {}; }
+}
+function setData(d){ localStorage.setItem('abizera_groups_v1', JSON.stringify(d)); }
+function getGroup(name){
+  const d = getData();
+  if(!d[name]) d[name] = { pin:"Abizera25", members:[] };
+  return d[name];
+}
+
+function renderList(){
+  document.getElementById('groupList').innerHTML = GROUP_NAMES.map(n=>`
+    <div class="group-item" onclick="openGroup('${n}')">
+      <b>${n}</b><span>›</span>
     </div>`).join('');
 }
 
-function openGroup(i){
-  const g = groups[i];
+function openGroup(name){
+  current = name; loggedIn = false;
   document.getElementById('listView').style.display='none';
   document.getElementById('detailView').style.display='block';
-  document.getElementById('detailTitle').textContent = g.name;
-  document.getElementById('detailBody').innerHTML = `
-    <p><b>Umuyobozi:</b> ${g.leader}</p>
-    <h3>Abanyamuryango</h3>
-    ${g.members.length ? '<ul>'+g.members.map(m=>`<li>${m}</li>`).join('')+'</ul>' : '<p>Abanyamuryango ntibarashyirwaho.</p>'}
-  `;
+  document.getElementById('detailTitle').textContent = name;
+  document.getElementById('usernameInput').value = name;
+  document.getElementById('loggedAs').textContent = name;
+  document.getElementById('loginBox').style.display='block';
+  document.getElementById('editorBox').style.display='none';
+  document.getElementById('pinInput').value='';
+  document.getElementById('newPin').value='';
+  renderAll();
   window.scrollTo(0,0);
 }
 
+function renderAll(){
+  const g = getGroup(current);
+  const pub = document.getElementById('publicView');
+  if(g.members.length===0) pub.innerHTML = '<p>Nta muririmbyi urashyirwaho.</p>';
+  else pub.innerHTML = `<table><tr><th>Izina</th><th>Ubwitabire</th><th>Ibikorwa</th></tr>` + g.members.map(m=>`<tr><td>${m.name}</td><td class="${m.presence==='Hariho'?'present':'absent'}">${m.presence}</td><td>${m.work||'-'}</td></tr>`).join('') + `</table>`;
+
+  const ed = document.getElementById('editorView');
+  if(g.members.length===0) ed.innerHTML = '<p style="margin-top:10px">Nta muririmbyi.</p>';
+  else ed.innerHTML = `<table><tr><th>Izina</th><th>Ubwitabire</th><th>Ibikorwa</th><th></th></tr>` + g.members.map((m,i)=>`
+    <tr>
+      <td><input value="${m.name}" onchange="editField(${i},'name',this.value)"></td>
+      <td><select onchange="editField(${i},'presence',this.value)"><option ${m.presence==='Hariho'?'selected':''}>Hariho</option><option ${m.presence==='Ntabwo yaje'?'selected':''}>Ntabwo yaje</option></select></td>
+      <td><input value="${m.work||''}" onchange="editField(${i},'work',this.value)"></td>
+      <td><button class="btn btn-red btn-small" onclick="deleteMember(${i})">Delete</button></td>
+    </tr>`).join('') + `</table>`;
+}
+
+function doLogin(){
+  const g = getGroup(current);
+  const pin = document.getElementById('pinInput').value;
+  if(pin === g.pin){
+    loggedIn = true;
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('editorBox').style.display='block';
+    renderAll();
+  } else alert("Password siyo. Gerageza nanone.");
+}
+function doLogout(){ loggedIn=false; document.getElementById('loginBox').style.display='block'; document.getElementById('editorBox').style.display='none'; }
+function changePin(){
+  const np = document.getElementById('newPin').value.trim();
+  if(np.length < 4) return alert("Password igomba kuba nibura inyuguti 4");
+  const d = getData(); const g = getGroup(current);
+  g.pin = np; d[current]=g; setData(d);
+  document.getElementById('newPin').value='';
+  alert("Password yahindutse! ✅");
+}
+function addMember(){
+  const name = document.getElementById('newName').value.trim();
+  const work = document.getElementById('newWork').value.trim();
+  if(!name) return alert("Andika izina");
+  const d = getData(); const g = getGroup(current);
+  g.members.push({name, presence:'Hariho', work});
+  d[current]=g; setData(d);
+  document.getElementById('newName').value=''; document.getElementById('newWork').value='';
+  renderAll();
+}
+function editField(i,field,val){
+  const d = getData(); const g = getGroup(current);
+  g.members[i][field]=val; d[current]=g; setData(d); renderAll();
+}
+function deleteMember(i){
+  if(!confirm("Urabisiba rwose?")) return;
+  const d = getData(); const g = getGroup(current);
+  g.members.splice(i,1); d[current]=g; setData(d); renderAll();
+}
+function saveAll(){
+  renderAll();
+  alert("Byabitswe! ✅ Abaririmbyi barabibona ubu.");
+}
 function goBack(){
   document.getElementById('detailView').style.display='none';
   document.getElementById('listView').style.display='block';
 }
-
-render();
+renderList();
 </script>
 </body>
 </html>

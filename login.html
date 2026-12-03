@@ -49,7 +49,6 @@
 
   <div class="box hidden" id="dashBox">
     <h2 id="dashTitle">Leader</h2>
-    <p style="text-align:center;color:#2E9E5B;font-size:13px;margin-bottom:10px">✅ Logged in as Leader - Abizera Choir</p>
     <div class="tabs">
       <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Abaririmbyi</div>
       <div class="tab" id="tabCall" onclick="showTab('call')">✅<br>Call<br>(Guhamagara)</div>
@@ -80,7 +79,6 @@
       <button class="btn btn-green" onclick="saveAll()">💾 Save Activities (Ibikorwa)</button>
     </div>
     <button class="btn btn-grey" onclick="doLogout()">🚪 Logout</button>
-    <p id="sync" style="text-align:center;color:#2E9E5B;font-size:13px">● Synced with Firebase</p>
   </div>
 
 <script type="module">
@@ -88,20 +86,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebas
 import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+// CORRECT CONFIG - copied from your screenshot
 const firebaseConfig = {
-  apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+  apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
   projectId: "abizera-choir",
   storageBucket: "abizera-choir.firebasestorage.app",
   messagingSenderId: "688496691738",
   appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
-  measurementId: "G-E5G5RR89RV"
+  measurementId: "G-E5C5RR89RV"
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-// ONE EMAIL FOR WHOLE CHOIR - Leader sees only Password
 const CHOIR_EMAIL = "abizerachoir25@gmail.com";
 
 const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
@@ -149,8 +147,7 @@ onAuthStateChanged(auth, (user)=>{
 async function saveAll(){
   if(!auth.currentUser) return alert("Login first");
   await setDoc(docRef, data);
-  document.getElementById("sync").textContent = "● Saved to Firebase ✓ - " + new Date().toLocaleTimeString();
-  alert("Saved to Firebase! Everyone can see it anywhere.");
+  alert("Saved! Everyone can see it anywhere.");
 }
 window.saveAll = saveAll;
 window.showTab = (t)=>{

@@ -4,31 +4,184 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login - Abizera Choir</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
   body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;padding-bottom:30px}
   .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:28px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
   .top-banner h1{font-size:26px;font-weight:900;color:#fff}
-  .box{margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
-  .box h2{font-size:20px;color:#0A2A7A;margin-bottom:14px}
-  .box p{color:#888;font-size:15px}
+  .box{margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .box h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
   .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin:0 16px;cursor:pointer;text-decoration:none;display:inline-block}
+  input,select,textarea{width:100%;padding:12px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
+  .btn{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
+  .btn-green{background:#2E9E5B}.btn-grey{background:#888}.btn-red{background:#E53935}
+  .tabs{display:flex;gap:10px;margin-bottom:14px}
+  .tab{flex:1;padding:12px 6px;border-radius:12px;border:2px solid #FFE0B3;background:#FFFBF0;font-weight:900;cursor:pointer;text-align:center;font-size:13px;line-height:1.3}
+  .tab.active{background:#FF6A00;color:#fff;border-color:#FF6A00}
+  .row{display:flex;gap:10px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px}
+  .row b{flex:1}
+  .small{font-size:13px;color:#888}
+  .pill{padding:6px 10px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;border:none}
+  .present{background:#2E9E5B;color:#fff}.absent{background:#E53935;color:#fff}.neutral{background:#EEE;color:#555}
+  .err{color:#E53935;text-align:center;font-weight:800;margin-top:10px;display:none}
+  .check{display:flex;gap:8px;align-items:center;background:#FFFBF0;padding:10px;border-radius:10px;margin-bottom:6px}
+  .check input{width:auto;margin:0}
+  .logout{margin-top:14px}
+  .hidden{display:none}
+  .section-title{text-align:center;color:#0A2A7A;font-size:17px;margin-bottom:12px}
 </style>
 </head>
 <body>
-  <div class="top-banner"><h1>🔐 Login</h1></div>
+  <div class="top-banner"><h1>🔐 Login - Leader</h1></div>
   <br>
   <a class="back-btn" href="groups.html">⬅️ Back</a>
-  <div class="box">
-    <h2 id="title">Login</h2>
-    <p>Tuzubaka Login hano.</p>
-    <!-- BUILD LOGIN HERE -->
+
+  <!-- LOGIN FORM -->
+  <div class="box" id="loginBox">
+    <h2 id="loginTitle">Login</h2>
+    <p style="text-align:center;color:#888;margin-bottom:12px">Only Isibo Leader</p>
+    <input type="password" id="password" placeholder="Password ya Leader">
+    <button class="btn" onclick="doLogin()">Injira →</button>
+    <div class="err" id="err">Password ntabwo ari yo. Gerageza nanone.</div>
+    <p style="text-align:center;color:#AAA;font-size:12px;margin-top:12px">Demo: Isibo 1 = 1111, Isibo 2 = 2222, Isibo 3 = 3333...</p>
+  </div>
+
+  <!-- LEADER DASHBOARD -->
+  <div class="box hidden" id="dashBox">
+    <h2 id="dashTitle">Leader</h2>
+    <div class="tabs">
+      <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Abaririmbyi</div>
+      <div class="tab" id="tabCall" onclick="showTab('call')">✅<br>Call<br>(Guhamagara)</div>
+      <div class="tab" id="tabActs" onclick="showTab('acts')">📋<br>Activities<br>(Ibikorwa)</div>
+    </div>
+
+    <!-- MEMBERS -->
+    <div id="viewMembers">
+      <div class="section-title">👥 Abaririmbyi</div>
+      <input id="newName" placeholder="Izina ry'umuririmbyi...">
+      <input id="newPhone" placeholder="Telefone (optional)...">
+      <button class="btn" onclick="addMember()">+ Add Umuririmbyi</button>
+      <div id="memberList" style="margin-top:14px"></div>
+    </div>
+
+    <!-- CALL -->
+    <div id="viewCall" class="hidden">
+      <div class="section-title">✅ Call (Guhamagara)</div>
+      <p style="text-align:center;margin-bottom:12px">Kanda Present / Absent kuri buri muntu, hanyuma Save.</p>
+      <div id="callList"></div>
+      <button class="btn btn-green" onclick="saveCall()">💾 Save Call (Guhamagara)</button>
+      <p id="lastCall" style="text-align:center;color:#888;margin-top:10px;font-size:14px"></p>
+    </div>
+
+    <!-- ACTIVITIES -->
+    <div id="viewActs" class="hidden">
+      <div class="section-title">📋 Activities (Ibikorwa)</div>
+      <input id="actTitle" placeholder="Igikorwa - ex: Gusura, Gucukura, Gukora isuku...">
+      <input type="date" id="actDate">
+      <textarea id="actDesc" placeholder="Ibisobanuro..."></textarea>
+      <p><b>Ninde wagize uruhare?</b></p>
+      <div id="actMembers"></div>
+      <button class="btn" onclick="addActivity()">+ Add Igikorwa</button>
+      <div id="actList" style="margin-top:14px"></div>
+    </div>
+
+    <button class="btn btn-grey logout" onclick="doLogout()">🚪 Logout</button>
   </div>
 
 <script>
-const isibo = new URLSearchParams(location.search).get("isibo") || "";
-document.getElementById("title").textContent = isibo ? isibo + " - Login" : "Login";
+const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
+const PASSWORDS = {"Isibo 1":"1111","Isibo 2":"2222","Isibo 3":"3333","Isibo 4":"4444","Isibo 5":"5555","Isibo 6":"6666"};
+const KEY = "abizera_" + isibo;
+let data = JSON.parse(localStorage.getItem(KEY) || '{"members":[],"calls":[],"activities":[]}');
+let tab = "members";
+let callDraft = {};
+
+document.getElementById("loginTitle").textContent = isibo + " - Login";
+document.getElementById("dashTitle").textContent = isibo + " - Leader";
+if(sessionStorage.getItem("leader_"+isibo)==="yes") showDash();
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(data)); }
+function doLogin(){
+  if(document.getElementById("password").value === PASSWORDS[isibo]){
+    sessionStorage.setItem("leader_"+isibo,"yes"); showDash();
+  } else document.getElementById("err").style.display="block";
+}
+function doLogout(){ sessionStorage.removeItem("leader_"+isibo); location.reload(); }
+function showDash(){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashBox").classList.remove("hidden");
+  renderAll();
+}
+function showTab(t){
+  tab=t;
+  ["Members","Call","Acts"].forEach(x=>document.getElementById("tab"+x).classList.remove("active"));
+  document.getElementById("tab"+(t==="members"?"Members":t==="call"?"Call":"Acts")).classList.add("active");
+  document.getElementById("viewMembers").classList.toggle("hidden",t!=="members");
+  document.getElementById("viewCall").classList.toggle("hidden",t!=="call");
+  document.getElementById("viewActs").classList.toggle("hidden",t!=="acts");
+  renderAll();
+}
+function addMember(){
+  const n=document.getElementById("newName").value.trim();
+  const p=document.getElementById("newPhone").value.trim();
+  if(!n) return alert("Andika izina");
+  data.members.push({id:Date.now(),name:n,phone:p});
+  document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
+  save(); renderAll();
+}
+function editMember(id){
+  const m=data.members.find(x=>x.id===id);
+  const n=prompt("Hindura izina:",m.name); if(n===null) return;
+  m.name=n.trim()||m.name; save(); renderAll();
+}
+function deleteMember(id){
+  if(!confirm("Ushaka gusiba uyu muririmbyi?")) return;
+  data.members=data.members.filter(x=>x.id!==id);
+  data.activities.forEach(a=>a.participants=a.participants.filter(p=>p!==id));
+  save(); renderAll();
+}
+function renderMembers(){
+  document.getElementById("memberList").innerHTML = data.members.length? data.members.map(m=>`
+    <div class="row"><b>${m.name}<br><span class="small">${m.phone||""}</span></b>
+    <button class="pill neutral" onclick="editMember(${m.id})">✏️ Edit</button>
+    <button class="pill absent" onclick="deleteMember(${m.id})">🗑️</button></div>`).join("")
+    : "<p style='text-align:center;color:#888'>Nta muririmbyi urimo. Add umwe.</p>";
+}
+function renderCall(){
+  callDraft={};
+  const last=data.calls[data.calls.length-1];
+  if(last) Object.assign(callDraft,last.status);
+  document.getElementById("callList").innerHTML = data.members.map(m=>{
+    const s=callDraft[m.id]||"";
+    return `<div class="row"><b>${m.name}</b>
+    <button class="pill ${s==="present"?"present":"neutral"}" onclick="setCall(${m.id},'present')">✅ Present</button>
+    <button class="pill ${s==="absent"?"absent":"neutral"}" onclick="setCall(${m.id},'absent')">❌ Absent</button></div>`;
+  }).join("") || "<p style='text-align:center;color:#888'>Banza add abaririmbyi.</p>";
+  document.getElementById("lastCall").textContent = last ? "Last Call (Guhamagara): "+last.date+" - Present: "+Object.values(last.status).filter(v=>v==="present").length+" / "+data.members.length : "";
+}
+function setCall(id,status){ callDraft[id]=status; renderCall(); }
+function saveCall(){
+  data.calls.push({date:new Date().toLocaleDateString(),status:{...callDraft}});
+  save(); renderCall(); alert("Call (Guhamagara) saved! Abaririmbyi bazabibona.");
+}
+function renderActs(){
+  document.getElementById("actMembers").innerHTML = data.members.map(m=>`
+    <label class="check"><input type="checkbox" value="${m.id}" class="actCheck"> ${m.name}</label>`).join("");
+  document.getElementById("actList").innerHTML = data.activities.slice().reverse().map(a=>`
+    <div class="row"><b>${a.title}<br><span class="small">${a.date} - ${a.desc}<br>Participants: ${a.participants.length}/${data.members.length}</span></b>
+    <button class="pill absent" onclick="deleteAct(${a.id})">🗑️</button></div>`).join("") || "<p style='text-align:center;color:#888'>Nta gikorwa.</p>";
+}
+function addActivity(){
+  const t=document.getElementById("actTitle").value.trim();
+  if(!t) return alert("Andika igikorwa");
+  const parts=[...document.querySelectorAll(".actCheck:checked")].map(c=>Number(c.value));
+  data.activities.push({id:Date.now(),title:t,date:document.getElementById("actDate").value||new Date().toLocaleDateString(),desc:document.getElementById("actDesc").value,participants:parts});
+  document.getElementById("actTitle").value=""; document.getElementById("actDesc").value="";
+  save(); renderAll(); alert("Activities (Ibikorwa) saved!");
+}
+function deleteAct(id){ if(!confirm("Siba igikorwa?")) return; data.activities=data.activities.filter(a=>a.id!==id); save(); renderAll(); }
+function renderAll(){ renderMembers(); renderCall(); renderActs(); }
 </script>
 </body>
 </html>

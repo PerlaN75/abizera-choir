@@ -26,11 +26,11 @@
   table{border-collapse:collapse;min-width:100%;font-size:14px}
   th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
   th{background:#0A2A7A;color:#fff}
-  /* FIX 2: ONLY No. column is sticky, Names scrolls with dates */
   .col-num{position:sticky;left:0;z-index:5;min-width:48px !important;width:48px;max-width:48px;text-align:center !important;background:#FFFBF0 !important;font-weight:900}
   th.col-num{background:#0A2A7A !important;color:#fff !important}
   .col-name{min-width:150px;text-align:left}
   .cell{cursor:pointer;font-weight:900;font-size:16px}
+  .cell-locked{cursor:not-allowed;opacity:.85}
   .cell-input{width:90px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent}
   .del{color:#E53935;cursor:pointer;font-size:12px;display:block;margin-top:4px}
   .count{font-size:12px;color:#888;font-weight:800}
@@ -38,6 +38,7 @@
   .row-add input{flex:1}
   .month-sep{border-left:4px solid #0A2A7A !important}
   .month-label{font-size:13px;font-weight:900;letter-spacing:.5px;color:#0A2A7A;padding:10px 4px}
+  .locked-tag{font-size:11px;display:block;color:#555}
   #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#2E9E5B;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:9999;transition:transform .35s;max-width:90%;text-align:center}
   #toast.show{transform:translate(-50%,0)}
   #toast.errToast{background:#E53935}
@@ -69,7 +70,7 @@
     <h2 id="dashTitle">Leader</h2>
     <div class="tabs">
       <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Members</div>
-      <div class="tab" id="tabCall" onclick="showTab('call')">✅<br>Call<br>(Attendance)</div>
+      <div class="tab" id="tabCall" onclick="showTab('call')">📅<br>Attendance</div>
       <div class="tab" id="tabActs" onclick="showTab('acts')">📋<br>Activities</div>
     </div>
     <div id="viewMembers">
@@ -81,7 +82,7 @@
     <div id="viewCall" class="hidden">
       <div class="row-add"><input type="date" id="newCallDate"><button class="btn btn-green" style="width:auto;padding:12px 16px" onclick="addCallDate()">+ Add Date</button></div>
       <div class="scroll" id="callTable"></div>
-      <button class="btn btn-green" onclick="saveAll(true)">💾 Save Attendance</button>
+      <button class="btn btn-green" onclick="saveAttendance()">💾 Save Attendance</button>
       <p style="text-align:center;color:#888;font-size:13px">x=Present, o=Absent, i=Sick, u=Permission</p>
     </div>
     <div id="viewActs" class="hidden">
@@ -237,8 +238,10 @@ async function load(){
   if(!data.members) data.members=[];
   if(!data.callDates) data.callDates=[];
   if(!data.activities) data.activities=[];
+  // Old dates without locked field: keep them editable until next Save, do NOT force-lock old data
+  data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; });
   renderAll();
-  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); renderAll(); }});
+  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); renderAll(); }});
   checkLoginUI();
 }
 load();
@@ -276,6 +279,13 @@ async function saveAll(showMsg=false){
   if(showMsg) showToast("✅ Saved! Everyone can see it.");
 }
 window.saveAll = saveAll;
+// FIX 3: Save Attendance = LOCK all dates
+window.saveAttendance = async ()=>{
+  if(!isLoggedIn) { showToast("Login first", true); return; }
+  data.callDates.forEach(c=>{ c.locked = true; });
+  await saveAll(true);
+  renderAll();
+};
 window.showTab = (t)=>{
   ["Members","Call","Acts"].forEach(x=>document.getElementById("tab"+x).classList.remove("active"));
   document.getElementById("tab"+(t==="members"?"Members":t==="call"?"Call":"Acts")).classList.add("active");
@@ -319,21 +329,28 @@ window.addCallDate = async ()=>{
   if(!d){ showToast("Please choose a date", true); return; }
   const fmt = d.split("-").reverse().join("/");
   if(data.callDates.find(c=>c.date===fmt)){ showToast("This date already exists", true); return; }
-  data.callDates.push({date:fmt, status:{}});
+  data.callDates.push({date:fmt, status:{}, locked:false});
   data.callDates.sort((a,b)=>{
     const pa=a.date.split("/").reverse().join("-");
     const pb=b.date.split("/").reverse().join("-");
     return pa.localeCompare(pb);
   });
-  await saveAll(); renderAll(); showToast("✅ Date added");
+  await saveAll(); renderAll(); showToast("✅ Date added - not saved yet, you can still edit it");
 };
 window.deleteCallDate = async (idx)=>{
-  const ok = await showConfirm("🗑️ Delete this date?", data.callDates[idx].date);
+  // FIX 3: Delete ONLY last date allowed
+  if(idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
+  const ok = await showConfirm("🗑️ Delete this date?", data.callDates[idx].date + "<br>Only this last date will be deleted. Older dates stay locked.");
   if(!ok) return;
-  data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted");
+  data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted - call again to fix it");
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
+  // FIX 3: Locked date = unchangeable for leader, only Admin can correct
+  if(data.callDates[dateIdx] && data.callDates[dateIdx].locked){
+    showToast("🔒 Saved - cannot change. Only Admin can correct.", true);
+    return;
+  }
   const st = data.callDates[dateIdx].status;
   const cur = st[memberId] || "";
   const next = CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
@@ -387,23 +404,30 @@ window.toggleMember = (id)=>{
 function renderCall(){
   if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No Attendance yet. Add a Date.</p>"; return; }
   const groups = getMonthGroups();
+  const lastIdx = data.callDates.length - 1;
   let h=`<table>`;
+  // Row 1: Months - last cell EMPTY (Total removed above)
   h+=`<tr><th class="col-num">#</th><th>Months</th>${groups.map((g,gi)=>{
     const sep = gi===0 ? "" : "month-sep";
     return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name}</th>`;
-  }).join("")}<th style="background:#0A2A7A">Total</th></tr>`;
+  }).join("")}<th style="background:#fff"></th></tr>`;
+  // Row 2: Dates - last cell = Summary
   h+=`<tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.callDates.map((c,i)=>{
     const mi = getMonthInfo(c.date);
     const sep = isMonthStart(i) ? "month-sep" : "";
-    return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span></th>`;
-  }).join("")}<th>Total</th></tr>`;
+    const isLast = i === lastIdx;
+    const lockTag = c.locked ? `<span class="locked-tag">🔒 Saved</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
+    const delBtn = isLast ? `<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span>` : ``;
+    return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}${lockTag}${delBtn}</th>`;
+  }).join("")}<th>Summary</th></tr>`;
   h+= data.members.map((m,idx)=>{
     let x=0,o=0,i2=0,u=0;
     data.callDates.forEach(c=>{ const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++; });
     return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.callDates.map((c,ci)=>{
       const mi = getMonthInfo(c.date);
       const sep = isMonthStart(ci) ? "month-sep" : "";
-      return `<td class="cell ${sep}" style="background:${mi.color}" onclick="tapCall(${ci},${m.id})">${c.status[m.id]||""}</td>`;
+      const lockedCls = c.locked ? "cell-locked" : "";
+      return `<td class="cell ${sep} ${lockedCls}" style="background:${mi.color}" onclick="tapCall(${ci},${m.id})">${c.status[m.id]||""}</td>`;
     }).join("")}<td><span class="count">x:${x} o:${o} i:${i2} u:${u}</span></td></tr>`;
   }).join("");
   h+=`</table>`;

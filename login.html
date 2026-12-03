@@ -53,7 +53,7 @@
   <div id="toast"></div>
   <div id="popupRoot"></div>
   <div class="top-banner"><h1>🔐 Login - Leader</h1></div><br>
-  <a class="back-btn" href="groups.html">⬅️ Back</a>
+  <a class="back-btn" href="groups.html" onclick="lockImmediate()">⬅️ Back</a>
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
     <p style="text-align:center;color:#888;margin-bottom:12px">Only Leader of this Group</p>
@@ -107,50 +107,42 @@ const db = getFirestore(app);
 const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
-let isLoggedIn = sessionStorage.getItem("login_"+isibo) === "yes";
+// FIX 3 CORRECTED: login ONLY in memory, never stays open after Back
+let isLoggedIn = false;
 let selectedMemberId = null;
 let hideTimer = null;
 let graceTimer = null;
-const GRACE_MS = 60 * 1000;
+const GRACE_MS = 60 * 1000; // 1 min grace ONLY for app-switch, NOT for Back
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
 function lockNow(){
-  if(!isLoggedIn && sessionStorage.getItem("login_"+isibo)!=="yes") return;
   isLoggedIn = false;
-  sessionStorage.removeItem("login_"+isibo);
-  sessionStorage.removeItem("left_at_"+isibo);
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
   if(graceTimer) clearTimeout(graceTimer);
   closePopup();
-  document.getElementById("password").value = "";
-  document.getElementById("err").style.display = "none";
+  const pw = document.getElementById("password");
+  if(pw) pw.value = "";
+  const err = document.getElementById("err");
+  if(err) err.style.display = "none";
   checkLoginUI();
   window.scrollTo(0,0);
 }
+// Back button / leaving page -> lock IMMEDIATELY, no grace
+window.lockImmediate = ()=>{ lockNow(); };
+window.addEventListener("pagehide", ()=>{ lockNow(); });
+window.addEventListener("pageshow", (e)=>{ if(e.persisted) lockNow(); });
+// Switch app / minimize but STAY on page -> 1 min grace
 function startGrace(){
   if(!isLoggedIn) return;
   if(graceTimer) clearTimeout(graceTimer);
-  sessionStorage.setItem("left_at_"+isibo, Date.now().toString());
   graceTimer = setTimeout(()=>{ lockNow(); }, GRACE_MS);
 }
 function cancelGrace(){
   if(graceTimer) clearTimeout(graceTimer);
   graceTimer = null;
-  const leftAt = parseInt(sessionStorage.getItem("left_at_"+isibo) || "0");
-  if(leftAt && Date.now() - leftAt > GRACE_MS){ lockNow(); } else { sessionStorage.removeItem("left_at_"+isibo); }
 }
-(function checkGraceOnLoad(){
-  const leftAt = parseInt(sessionStorage.getItem("left_at_"+isibo) || "0");
-  if(isLoggedIn && leftAt && Date.now() - leftAt > GRACE_MS){
-    sessionStorage.removeItem("login_"+isibo);
-    sessionStorage.removeItem("left_at_"+isibo);
-    isLoggedIn = false;
-  }
-})();
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) startGrace(); else cancelGrace(); });
-window.addEventListener("pagehide", ()=>{ startGrace(); });
-window.addEventListener("pageshow", (e)=>{ if(e.persisted) cancelGrace(); });
 window.addEventListener("blur", ()=>{ startGrace(); });
 window.addEventListener("focus", ()=>{ cancelGrace(); });
 let toastTimer=null;
@@ -228,8 +220,6 @@ window.doLogin = async ()=>{
   const correct = pwSnap.data()[isibo];
   if(pass === correct){
     isLoggedIn = true;
-    sessionStorage.setItem("login_"+isibo, "yes");
-    sessionStorage.removeItem("left_at_"+isibo);
     document.getElementById("err").style.display="none";
     checkLoginUI();
   } else {

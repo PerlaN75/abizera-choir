@@ -23,7 +23,6 @@
   .square-card .emoji{font-size:40px}
   .square-card b{font-size:17px;color:#E67E00}
   .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
-  .empty{text-align:center;color:#888;font-size:15px;padding:20px 0}
 </style>
 </head>
 <body>
@@ -40,22 +39,16 @@
     <h2 id="detailTitle"></h2>
 
     <div class="two-cards">
-      <div class="square-card" onclick="openSection('Login')">
+      <div class="square-card" onclick="goToPage('login.html')">
         <div class="emoji">🔐</div>
         <b>Login</b>
       </div>
 
-      <div class="square-card" onclick="openSection('Abaririmbyi')">
+      <div class="square-card" onclick="goToPage('abaririmbyi.html')">
         <div class="emoji">🎤</div>
         <b>Abaririmbyi</b>
       </div>
     </div>
-  </div>
-
-  <div class="detail" id="sectionView">
-    <button class="back-btn" onclick="goBackToIsibo()">⬅️ Back</button>
-    <h2 id="sectionTitle"></h2>
-    <div class="empty">Tuzabiganiraho - ibiri hano turabishyiramo nyuma.</div>
   </div>
 
 <script>
@@ -72,27 +65,17 @@ function renderList(){
 function openGroup(name){
   current = name;
   document.getElementById('listView').style.display='none';
-  document.getElementById('sectionView').style.display='none';
   document.getElementById('detailView').style.display='block';
   document.getElementById('detailTitle').textContent = name;
   window.scrollTo(0,0);
 }
 
-function openSection(section){
-  document.getElementById('detailView').style.display='none';
-  document.getElementById('sectionView').style.display='block';
-  document.getElementById('sectionTitle').textContent = current + " - " + section;
-  window.scrollTo(0,0);
-}
-
-function goBackToIsibo(){
-  document.getElementById('sectionView').style.display='none';
-  document.getElementById('detailView').style.display='block';
+function goToPage(page){
+  window.location.href = page + "?isibo=" + encodeURIComponent(current);
 }
 
 function goBack(){
   document.getElementById('detailView').style.display='none';
-  document.getElementById('sectionView').style.display='none';
   document.getElementById('listView').style.display='block';
 }
 

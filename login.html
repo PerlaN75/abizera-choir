@@ -39,7 +39,8 @@
   .month-sep{border-left:4px solid #0A2A7A !important}
   .month-label{font-size:13px;font-weight:900;letter-spacing:.5px;color:#0A2A7A;padding:10px 4px}
   .locked-tag{font-size:11px;display:block;color:#555}
-  #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#2E9E5B;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:9999;transition:transform .35s;max-width:90%;text-align:center}
+  /* TOAST FIX: lower, so it never hides under browser / banner, and hides fast */
+  #toast{position:fixed;top:80px;left:50%;transform:translate(-50%,-120px);background:#2E9E5B;color:#fff;padding:12px 18px;border-radius:30px;font-weight:900;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:9999;transition:transform .35s;max-width:92%;text-align:center;pointer-events:none}
   #toast.show{transform:translate(-50%,0)}
   #toast.errToast{background:#E53935}
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9998;padding:16px}
@@ -150,9 +151,9 @@ let toastTimer=null;
 function showToast(msg, isErr=false){
   const t=document.getElementById("toast");
   t.textContent=msg;
-  t.id="toast"; t.classList.add("show"); if(isErr) t.classList.add("errToast"); else t.classList.remove("errToast");
+  t.classList.add("show"); if(isErr) t.classList.add("errToast"); else t.classList.remove("errToast");
   if(toastTimer) clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>{ t.classList.remove("show"); },2200);
+  toastTimer=setTimeout(()=>{ t.classList.remove("show"); },1800);
 }
 function closePopup(){ document.getElementById("popupRoot").innerHTML=""; }
 function showConfirm(title, text, okText="Yes, Delete", isDanger=true){
@@ -238,7 +239,6 @@ async function load(){
   if(!data.members) data.members=[];
   if(!data.callDates) data.callDates=[];
   if(!data.activities) data.activities=[];
-  // Old dates without locked field: keep them editable until next Save, do NOT force-lock old data
   data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; });
   renderAll();
   onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); renderAll(); }});
@@ -276,10 +276,9 @@ window.doLogin = async ()=>{
 async function saveAll(showMsg=false){
   if(!isLoggedIn) { showToast("Login first", true); return; }
   await setDoc(docRef, data);
-  if(showMsg) showToast("✅ Saved! Everyone can see it.");
+  if(showMsg) showToast("✅ Saved!");
 }
 window.saveAll = saveAll;
-// FIX 3: Save Attendance = LOCK all dates
 window.saveAttendance = async ()=>{
   if(!isLoggedIn) { showToast("Login first", true); return; }
   data.callDates.forEach(c=>{ c.locked = true; });
@@ -300,7 +299,7 @@ window.addMember = async ()=>{
   if(!n) { showToast("Please enter a name first", true); return; }
   data.members.push({id:Date.now(),name:n,phone:p});
   document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
-  await saveAll(); renderAll(); showToast("✅ "+n+" added");
+  await saveAll(); renderAll(); showToast("✅ Added");
 };
 window.editMember = async (id)=>{
   const m = data.members.find(x=>x.id===id);
@@ -335,20 +334,18 @@ window.addCallDate = async ()=>{
     const pb=b.date.split("/").reverse().join("-");
     return pa.localeCompare(pb);
   });
-  await saveAll(); renderAll(); showToast("✅ Date added - not saved yet, you can still edit it");
+  await saveAll(); renderAll(); showToast("✅ Date added");
 };
 window.deleteCallDate = async (idx)=>{
-  // FIX 3: Delete ONLY last date allowed
   if(idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
   const ok = await showConfirm("🗑️ Delete this date?", data.callDates[idx].date + "<br>Only this last date will be deleted. Older dates stay locked.");
   if(!ok) return;
-  data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted - call again to fix it");
+  data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted");
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
-  // FIX 3: Locked date = unchangeable for leader, only Admin can correct
   if(data.callDates[dateIdx] && data.callDates[dateIdx].locked){
-    showToast("🔒 Saved - cannot change. Only Admin can correct.", true);
+    showToast("🔒 Saved - Only Admin can correct.", true);
     return;
   }
   const st = data.callDates[dateIdx].status;
@@ -406,12 +403,10 @@ function renderCall(){
   const groups = getMonthGroups();
   const lastIdx = data.callDates.length - 1;
   let h=`<table>`;
-  // Row 1: Months - last cell EMPTY (Total removed above)
   h+=`<tr><th class="col-num">#</th><th>Months</th>${groups.map((g,gi)=>{
     const sep = gi===0 ? "" : "month-sep";
     return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name}</th>`;
   }).join("")}<th style="background:#fff"></th></tr>`;
-  // Row 2: Dates - last cell = Summary
   h+=`<tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.callDates.map((c,i)=>{
     const mi = getMonthInfo(c.date);
     const sep = isMonthStart(i) ? "month-sep" : "";

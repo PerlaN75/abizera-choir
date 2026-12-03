@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amasibo - Abizera Choir</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+  body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;padding-bottom:30px}
+  .home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
+  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:58px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .top-banner h1{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:16px}
+  .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px}
+  .group-list{margin:0 16px;display:flex;flex-direction:column;gap:10px}
+  .group-item{background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 10px rgba(0,0,0,.12);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .group-item b{font-size:18px;color:#0A2A7A}
+  .group-item span{font-size:16px;color:#E67E00}
+  .group-item small{display:block;color:#666;font-size:13px;margin-top:3px}
+  .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px}
+  .detail h3{font-size:16px;color:#E67E00;margin:16px 0 8px}
+  .detail p, .detail li{font-size:16px;line-height:1.6;color:#333}
+  .detail ul{padding-left:20px}
+  .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
+</style>
+</head>
+<body>
+  <a class="home-btn" href="index.html">🏠 Home</a>
+  <div class="top-banner"><h1>📚 Amasibo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
+
+  <div id="listView">
+    <div class="count" id="count">Amasibo: 6</div>
+    <div class="group-list" id="groupList"></div>
+  </div>
+
+  <div class="detail" id="detailView">
+    <button class="back-btn" onclick="goBack()">⬅️ Back to List</button>
+    <h2 id="detailTitle"></h2>
+    <div id="detailBody"></div>
+  </div>
+
+<script>
+const groups = [
+  {id:1, name:"Isibo 1", leader:"-", members:[]},
+  {id:2, name:"Isibo 2", leader:"-", members:[]},
+  {id:3, name:"Isibo 3", leader:"-", members:[]},
+  {id:4, name:"Isibo 4", leader:"-", members:[]},
+  {id:5, name:"Isibo 5", leader:"-", members:[]},
+  {id:6, name:"Isibo 6", leader:"-", members:[]},
+];
+
+function render(){
+  document.getElementById('groupList').innerHTML = groups.map((g,i)=>`
+    <div class="group-item" onclick="openGroup(${i})">
+      <div><b>${g.name}</b><small>Umuyobozi: ${g.leader} • Abanyamuryango: ${g.members.length}</small></div>
+      <span>›</span>
+    </div>`).join('');
+}
+
+function openGroup(i){
+  const g = groups[i];
+  document.getElementById('listView').style.display='none';
+  document.getElementById('detailView').style.display='block';
+  document.getElementById('detailTitle').textContent = g.name;
+  document.getElementById('detailBody').innerHTML = `
+    <p><b>Umuyobozi:</b> ${g.leader}</p>
+    <h3>Abanyamuryango</h3>
+    ${g.members.length ? '<ul>'+g.members.map(m=>`<li>${m}</li>`).join('')+'</ul>' : '<p>Abanyamuryango ntibarashyirwaho.</p>'}
+  `;
+  window.scrollTo(0,0);
+}
+
+function goBack(){
+  document.getElementById('detailView').style.display='none';
+  document.getElementById('listView').style.display='block';
+}
+
+render();
+</script>
+</body>
+</html>

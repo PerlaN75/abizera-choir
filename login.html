@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,45 +33,60 @@
   .count{font-size:12px;color:#888;font-weight:800}
   .row-add{display:flex;gap:8px}
   .row-add input{flex:1}
+  #toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#2E9E5B;color:#fff;padding:14px 22px;border-radius:30px;font-weight:900;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:9999;transition:transform .35s;max-width:90%;text-align:center}
+  #toast.show{transform:translate(-50%,0)}
+  #toast.errToast{background:#E53935}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9998;padding:16px}
+  .modal{background:#fff;border-radius:22px;padding:22px 18px;width:100%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,.35);text-align:center}
+  .modal h3{font-size:19px;color:#0A2A7A;margin-bottom:6px}
+  .modal p{color:#666;font-size:14px;margin-bottom:16px}
+  .modal input{margin-bottom:12px}
+  .modal-row{display:flex;gap:10px}
+  .modal-row button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+  .m-cancel{background:#EEE;color:#555}
+  .m-ok{background:#FF6A00;color:#fff}
+  .m-danger{background:#E53935;color:#fff}
 </style>
 </head>
 <body>
+  <div id="toast"></div>
+  <div id="popupRoot"></div>
   <div class="top-banner"><h1>🔐 Login - Leader</h1></div><br>
   <a class="back-btn" href="groups.html">⬅️ Back</a>
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
-    <p style="text-align:center;color:#888;margin-bottom:12px">Only Leader of this Isibo</p>
-    <input type="password" id="password" placeholder="Password ya Leader...">
+    <p style="text-align:center;color:#888;margin-bottom:12px">Only Leader of this Group</p>
+    <input type="password" id="password" placeholder="Leader password...">
     <button class="btn" onclick="doLogin()">Enter →</button>
-    <div class="err" id="err">Password ntabwo ari yo.</div>
+    <div class="err" id="err">Wrong password.</div>
   </div>
   <div class="box hidden" id="dashBox">
     <h2 id="dashTitle">Leader</h2>
     <div class="tabs">
-      <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Abaririmbyi</div>
-      <div class="tab" id="tabCall" onclick="showTab('call')">✅<br>Call<br>(Guhamagara)</div>
-      <div class="tab" id="tabActs" onclick="showTab('acts')">📋<br>Activities<br>(Ibikorwa)</div>
+      <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Members</div>
+      <div class="tab" id="tabCall" onclick="showTab('call')">✅<br>Call<br>(Attendance)</div>
+      <div class="tab" id="tabActs" onclick="showTab('acts')">📋<br>Activities</div>
     </div>
     <div id="viewMembers">
-      <input id="newName" placeholder="Izina ry'umuririmbyi...">
-      <input id="newPhone" placeholder="Telefone (optional)...">
-      <button class="btn" onclick="addMember()">+ Add Umuririmbyi</button>
+      <input id="newName" placeholder="Member name...">
+      <input id="newPhone" placeholder="Phone (optional)...">
+      <button class="btn" onclick="addMember()">+ Add Member</button>
       <div id="memberList"></div>
     </div>
     <div id="viewCall" class="hidden">
       <p style="text-align:center;color:#555;margin-bottom:10px">Leader sets date of church day. Tap cell: empty → x → o → i → u</p>
-      <div class="row-add"><input type="date" id="newCallDate"><button class="btn btn-green" style="width:auto;padding:12px 16px" onclick="addCallDate()">+ Add Itariki</button></div>
+      <div class="row-add"><input type="date" id="newCallDate"><button class="btn btn-green" style="width:auto;padding:12px 16px" onclick="addCallDate()">+ Add Date</button></div>
       <div class="scroll" id="callTable"></div>
-      <button class="btn btn-green" onclick="saveAll()">💾 Save Call (Guhamagara)</button>
-      <p style="text-align:center;color:#888;font-size:13px">x=Present, o=Absent, i=Indwara, u=Uruhushya</p>
+      <button class="btn btn-green" onclick="saveAll(true)">💾 Save Attendance</button>
+      <p style="text-align:center;color:#888;font-size:13px">x=Present, o=Absent, i=Sick, u=Permission</p>
     </div>
     <div id="viewActs" class="hidden">
       <p style="text-align:center;color:#555;margin-bottom:10px">Leader writes Activity + Date, then writes what each person did.</p>
-      <input id="newActName" placeholder="Igikorwa - ex: Gutwerera">
+      <input id="newActName" placeholder="Activity - ex: Cleaning">
       <input type="date" id="newActDate">
-      <button class="btn" onclick="addActivityCol()">+ Add Igikorwa</button>
+      <button class="btn" onclick="addActivityCol()">+ Add Activity</button>
       <div class="scroll" id="actTable"></div>
-      <button class="btn btn-green" onclick="saveAll()">💾 Save Activities (Ibikorwa)</button>
+      <button class="btn btn-green" onclick="saveAll(true)">💾 Save Activities</button>
     </div>
     <button class="btn btn-grey" onclick="doLogout()">🚪 Logout</button>
   </div>
@@ -97,6 +112,49 @@ let selectedMemberId = null;
 let hideTimer = null;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
+let toastTimer=null;
+function showToast(msg, isErr=false){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.id="toast"; t.classList.add("show"); if(isErr) t.classList.add("errToast"); else t.classList.remove("errToast");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ t.classList.remove("show"); },2200);
+}
+function closePopup(){ document.getElementById("popupRoot").innerHTML=""; }
+function showConfirm(title, text, okText="Yes, Delete", isDanger=true){
+  return new Promise(resolve=>{
+    document.getElementById("popupRoot").innerHTML=`
+    <div class="overlay" onclick="closePopupResolve(false)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <h3>${title}</h3><p>${text}</p>
+        <div class="modal-row">
+          <button class="m-cancel" onclick="closePopupResolve(false)">No</button>
+          <button class="${isDanger?'m-danger':'m-ok'}" onclick="closePopupResolve(true)">${okText}</button>
+        </div>
+      </div>
+    </div>`;
+    window.closePopupResolve=(v)=>{ closePopup(); resolve(v); };
+  });
+}
+function showEditMember(name, phone){
+  return new Promise(resolve=>{
+    document.getElementById("popupRoot").innerHTML=`
+    <div class="overlay">
+      <div class="modal">
+        <h3>✏️ Edit Member</h3><p>Edit name or phone</p>
+        <input id="editNameInput" value="${name.replace(/"/g,'&quot;')}" placeholder="Name...">
+        <input id="editPhoneInput" value="${(phone||'').replace(/"/g,'&quot;')}" placeholder="Phone...">
+        <div class="modal-row">
+          <button class="m-cancel" onclick="closeEditResolve(null)">Cancel</button>
+          <button class="m-ok" onclick="saveEditResolve()">Save ✅</button>
+        </div>
+      </div>
+    </div>`;
+    window.closeEditResolve=(v)=>{ closePopup(); resolve(v); };
+    window.saveEditResolve=()=>{ const n=document.getElementById("editNameInput").value.trim(); const p=document.getElementById("editPhoneInput").value.trim(); closePopup(); resolve({name:n, phone:p}); };
+    setTimeout(()=>document.getElementById("editNameInput").focus(),100);
+  });
+}
 async function load(){
   const snap = await getDoc(docRef);
   if(snap.exists()) data = snap.data();
@@ -134,14 +192,14 @@ window.doLogin = async ()=>{
     checkLoginUI();
   } else {
     document.getElementById("err").style.display="block";
-    document.getElementById("err").textContent = "Password ntabwo ari yo ya " + isibo;
+    document.getElementById("err").textContent = "Wrong password for " + isibo;
   }
 };
 window.doLogout = ()=>{ sessionStorage.removeItem("login_"+isibo); location.reload(); };
-async function saveAll(){
-  if(!isLoggedIn) return alert("Login first");
+async function saveAll(showMsg=false){
+  if(!isLoggedIn) { showToast("Login first", true); return; }
   await setDoc(docRef, data);
-  alert("Saved! Everyone can see it anywhere.");
+  if(showMsg) showToast("✅ Saved! Everyone can see it.");
 }
 window.saveAll = saveAll;
 window.showTab = (t)=>{
@@ -155,44 +213,45 @@ window.showTab = (t)=>{
 window.addMember = async ()=>{
   const n=document.getElementById("newName").value.trim();
   const p=document.getElementById("newPhone").value.trim();
-  if(!n) return alert("Andika izina");
+  if(!n) { showToast("Please enter a name first", true); return; }
   data.members.push({id:Date.now(),name:n,phone:p});
   document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
-  await saveAll(); renderAll();
+  await saveAll(); renderAll(); showToast("✅ "+n+" added");
 };
 window.editMember = async (id)=>{
   const m = data.members.find(x=>x.id===id);
   if(!m) return;
-  const newName = prompt("Edit izina:", m.name);
-  if(newName === null) return;
-  const newPhone = prompt("Edit telefone:", m.phone||"");
-  if(newPhone === null) return;
-  m.name = newName.trim() || m.name;
-  m.phone = newPhone.trim();
+  const res = await showEditMember(m.name, m.phone||"");
+  if(!res) return;
+  if(!res.name){ showToast("Name cannot be empty", true); return; }
+  m.name = res.name; m.phone = res.phone;
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
-  await saveAll(); renderAll();
+  await saveAll(); renderAll(); showToast("✅ Updated");
 };
 window.deleteMember = async (id)=>{
-  if(!confirm("Siba uyu muririmbyi? Call na Ibikorwa bye bizasibwa.")) return;
-  data.members=data.members.filter(m=>m.id!==id);
+  const m = data.members.find(x=>x.id===id);
+  const ok = await showConfirm("🗑️ Delete this member?", (m?m.name:"")+"<br>Attendance and Activities for this member will also be deleted.");
+  if(!ok) return;
+  data.members=data.members.filter(x=>x.id!==id);
   data.callDates.forEach(c=>{ delete c.status[id]; });
   data.activities.forEach(a=>{ delete a.values[id]; });
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
-  await saveAll(); renderAll();
+  await saveAll(); renderAll(); showToast("🗑️ Deleted");
 };
 window.addCallDate = async ()=>{
   const d=document.getElementById("newCallDate").value;
-  if(!d) return alert("Hitamo itariki");
+  if(!d){ showToast("Please choose a date", true); return; }
   const fmt = d.split("-").reverse().join("/");
-  if(data.callDates.find(c=>c.date===fmt)) return alert("Iyi tariki irahari");
+  if(data.callDates.find(c=>c.date===fmt)){ showToast("This date already exists", true); return; }
   data.callDates.push({date:fmt, status:{}});
-  await saveAll(); renderAll();
+  await saveAll(); renderAll(); showToast("✅ Date added");
 };
 window.deleteCallDate = async (idx)=>{
-  if(!confirm("Siba iyi tariki?")) return;
-  data.callDates.splice(idx,1); await saveAll(); renderAll();
+  const ok = await showConfirm("🗑️ Delete this date?", data.callDates[idx].date);
+  if(!ok) return;
+  data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted");
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
@@ -205,15 +264,17 @@ window.tapCall = (dateIdx, memberId)=>{
 window.addActivityCol = async ()=>{
   const name=document.getElementById("newActName").value.trim();
   const d=document.getElementById("newActDate").value;
-  if(!name||!d) return alert("Andika Igikorwa + Itariki");
+  if(!name||!d){ showToast("Please enter Activity + Date", true); return; }
   const fmt = d.split("-").reverse().join("/");
   data.activities.push({id:Date.now(), name:name, date:fmt, values:{}});
   document.getElementById("newActName").value="";
-  await saveAll(); renderAll();
+  await saveAll(); renderAll(); showToast("✅ Activity added");
 };
 window.deleteActCol = async (id)=>{
-  if(!confirm("Siba iki gikorwa?")) return;
-  data.activities=data.activities.filter(a=>a.id!==id); await saveAll(); renderAll();
+  const a=data.activities.find(x=>x.id===id);
+  const ok = await showConfirm("🗑️ Delete this activity?", a?a.name:"");
+  if(!ok) return;
+  data.activities=data.activities.filter(x=>x.id!==id); await saveAll(); renderAll(); showToast("🗑️ Activity deleted");
 };
 window.editActCell = (actId, memberId, el)=>{
   const a=data.activities.find(x=>x.id===actId);
@@ -227,7 +288,7 @@ function renderMembers(){
     <span onclick="event.stopPropagation();editMember(${m.id})" style="cursor:pointer;font-size:22px;display:inline-block;transform:scaleX(-1)">✏️</span>
     <span onclick="event.stopPropagation();deleteMember(${m.id})" style="cursor:pointer;font-size:22px">🗑️</span>` : `<span style="color:#ccc;font-size:12px">›</span>`}
     </div>`).join("")
-    || "<p style='text-align:center;color:#888'>Nta muririmbyi.</p>";
+    || "<p style='text-align:center;color:#888'>No members yet.</p>";
 }
 window.toggleMember = (id)=>{
   if(selectedMemberId===id){
@@ -245,8 +306,8 @@ window.toggleMember = (id)=>{
   }, 5000);
 };
 function renderCall(){
-  if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>Nta Call. Add Itariki.</p>"; return; }
-  let h=`<table><tr><th>Amazina</th>${data.callDates.map((c,i)=>`<th>${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Siba</span></th>`).join("")}<th>Total</th></tr>`;
+  if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No Attendance yet. Add a Date.</p>"; return; }
+  let h=`<table><tr><th>Names</th>${data.callDates.map((c,i)=>`<th>${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span></th>`).join("")}<th>Total</th></tr>`;
   h+= data.members.map(m=>{
     let x=0,o=0,i2=0,u=0;
     data.callDates.forEach(c=>{ const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++; });
@@ -256,8 +317,8 @@ function renderCall(){
   document.getElementById("callTable").innerHTML=h;
 }
 function renderActs(){
-  if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>Nta gikorwa. Add Igikorwa.</p>"; return; }
-  let h=`<table><tr><th>Amazina</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Siba</span></th>`).join("")}</tr>`;
+  if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No activity yet. Add an Activity.</p>"; return; }
+  let h=`<table><tr><th>Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
   h+= data.members.map(m=>{
     return `<tr><td>${m.name}</td>${data.activities.map(a=>`<td><input class="cell-input" value="${a.values[m.id]||""}" oninput="editActCell(${a.id},${m.id},this)" placeholder="..."></td>`).join("")}</tr>`;
   }).join("");

@@ -4,29 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login - Abizera Choir</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#FFE0B3;min-height:100vh;padding:20px}
-.box{background:#fff;border-radius:20px;padding:20px;max-width:400px;margin:20px auto}
-input{width:100%;padding:12px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:10px}
-.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px}
-select{width:100%;padding:12px;border-radius:12px;margin-bottom:10px;font-size:16px}
-.err{color:red;text-align:center;display:none;margin-top:10px;font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px}
+.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
+h2{color:#0A2A7A;margin-bottom:6px}
+p{color:#888;font-size:14px;margin-bottom:16px}
+select,input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
+.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
+.back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
+.err{color:#E53935;font-weight:800;display:none;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="box">
-<h2 style="text-align:center;color:#0A2A7A">🔐 Admin Login ONLY</h2>
-<p style="text-align:center;color:#888;margin:10px 0">Admin Only - Choose Isibo to Control</p>
+<h2>🔐 Admin Login ONLY</h2>
+<p>Admin Only - Choose Isibo to Control</p>
 <select id="isiboSelect">
-<option>Isibo 1</option><option>Isibo 2</option>
-<option>Isibo 3</option><option>Isibo 4</option>
-<option>Isibo 5</option><option>Isibo 6</option>
+<option>Isibo 1</option>
+<option>Isibo 2</option>
+<option>Isibo 3</option>
+<option>Isibo 4</option>
+<option>Isibo 5</option>
+<option>Isibo 6</option>
 </select>
 <input type="password" id="password" placeholder="Admin password...">
 <button class="btn" onclick="doAdminLogin()">Enter as Admin</button>
 <div class="err" id="err">Wrong Admin password.</div>
-<br><a href="index.html">⬅️ Back to Home</a>
+<a class="back" href="index.html">⬅️ Back to Home</a>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -44,9 +50,11 @@ const db = getFirestore(app);
 window.doAdminLogin = async ()=>{
   const pass = document.getElementById("password").value;
   const isibo = document.getElementById("isiboSelect").value;
+  if(!pass) return;
   const snap = await getDoc(doc(db, "settings", "passwords"));
-  const adminPass = snap.data()["Admin"];
+  const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
   if(pass === adminPass){
+    sessionStorage.setItem("abizera_admin_ok","1");
     location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
   } else {
     document.getElementById("err").style.display="block";

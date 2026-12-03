@@ -4,40 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login - Abizera Choir</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
   body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;padding-bottom:30px}
-  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:28px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:28px 16px 18px;text-align:center;border-radius:0 0 28px 28px}
   .top-banner h1{font-size:26px;font-weight:900;color:#fff}
-  .box{margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .box{margin:18px 12px;background:#fff;border-radius:20px;padding:20px 12px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .box h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
-  .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin:0 16px;cursor:pointer;text-decoration:none;display:inline-block}
-  input,select,textarea{width:100%;padding:12px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
-  .btn{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
-  .btn-green{background:#2E9E5B}.btn-grey{background:#888}.btn-red{background:#E53935}
-  .tabs{display:flex;gap:10px;margin-bottom:14px}
-  .tab{flex:1;padding:12px 6px;border-radius:12px;border:2px solid #FFE0B3;background:#FFFBF0;font-weight:900;cursor:pointer;text-align:center;font-size:13px;line-height:1.3}
+  .back-btn{background:#E67E00;color:#fff;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin:0 12px;text-decoration:none;display:inline-block}
+  input,textarea{width:100%;padding:12px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
+  .btn{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-bottom:10px}
+  .btn-green{background:#2E9E5B}.btn-grey{background:#888}.btn-blue{background:#0A2A7A}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{flex:1;padding:12px 4px;border-radius:12px;border:2px solid #FFE0B3;background:#FFFBF0;font-weight:900;cursor:pointer;text-align:center;font-size:13px;line-height:1.3}
   .tab.active{background:#FF6A00;color:#fff;border-color:#FF6A00}
-  .row{display:flex;gap:10px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px}
-  .row b{flex:1}
-  .small{font-size:13px;color:#888}
-  .pill{padding:6px 10px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;border:none}
-  .present{background:#2E9E5B;color:#fff}.absent{background:#E53935;color:#fff}.neutral{background:#EEE;color:#555}
-  .err{color:#E53935;text-align:center;font-weight:800;margin-top:10px;display:none}
-  .check{display:flex;gap:8px;align-items:center;background:#FFFBF0;padding:10px;border-radius:10px;margin-bottom:6px}
-  .check input{width:auto;margin:0}
-  .logout{margin-top:14px}
   .hidden{display:none}
-  .section-title{text-align:center;color:#0A2A7A;font-size:17px;margin-bottom:12px}
+  .err{color:#E53935;text-align:center;font-weight:800;margin-top:10px;display:none}
+  /* TABLE */
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;min-width:100%;font-size:14px}
+  th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
+  th{background:#0A2A7A;color:#fff}
+  td:first-child,th:first-child{text-align:left;min-width:130px;background:#FFFBF0;font-weight:900;position:sticky;left:0}
+  th:first-child{background:#0A2A7A}
+  .cell{cursor:pointer;font-weight:900;font-size:16px}
+  .cell-input{width:90px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent}
+  .del{color:#E53935;cursor:pointer;font-size:12px;display:block;margin-top:4px}
+  .count{font-size:12px;color:#888;font-weight:800}
+  .row-add{display:flex;gap:8px}
+  .row-add input{flex:1}
 </style>
 </head>
 <body>
-  <div class="top-banner"><h1>🔐 Login - Leader</h1></div>
-  <br>
+  <div class="top-banner"><h1>🔐 Login - Leader</h1></div><br>
   <a class="back-btn" href="groups.html">⬅️ Back</a>
 
-  <!-- LOGIN FORM -->
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
     <p style="text-align:center;color:#888;margin-bottom:12px">Only Isibo Leader</p>
@@ -46,7 +48,6 @@
     <div class="err" id="err">Password ntabwo ari yo. Gerageza nanone.</div>
   </div>
 
-  <!-- LEADER DASHBOARD -->
   <div class="box hidden" id="dashBox">
     <h2 id="dashTitle">Leader</h2>
     <div class="tabs">
@@ -55,131 +56,188 @@
       <div class="tab" id="tabActs" onclick="showTab('acts')">📋<br>Activities<br>(Ibikorwa)</div>
     </div>
 
-    <!-- MEMBERS -->
     <div id="viewMembers">
-      <div class="section-title">👥 Abaririmbyi</div>
       <input id="newName" placeholder="Izina ry'umuririmbyi...">
       <input id="newPhone" placeholder="Telefone (optional)...">
       <button class="btn" onclick="addMember()">+ Add Umuririmbyi</button>
-      <div id="memberList" style="margin-top:14px"></div>
+      <div id="memberList"></div>
     </div>
 
-    <!-- CALL -->
     <div id="viewCall" class="hidden">
-      <div class="section-title">✅ Call (Guhamagara)</div>
-      <p style="text-align:center;margin-bottom:12px">Kanda Present / Absent kuri buri muntu, hanyuma Save.</p>
-      <div id="callList"></div>
-      <button class="btn btn-green" onclick="saveCall()">💾 Save Call (Guhamagara)</button>
-      <p id="lastCall" style="text-align:center;color:#888;margin-top:10px;font-size:14px"></p>
+      <p style="text-align:center;color:#555;margin-bottom:10px">Leader sets date of church day. Tap cell: empty → x → o → i → u</p>
+      <div class="row-add">
+        <input type="date" id="newCallDate">
+        <button class="btn btn-green" style="width:auto;padding:12px 16px" onclick="addCallDate()">+ Add Itariki</button>
+      </div>
+      <div class="scroll" id="callTable"></div>
+      <button class="btn btn-green" onclick="saveAll()">💾 Save Call (Guhamagara)</button>
+      <p style="text-align:center;color:#888;font-size:13px">x=Present, o=Absent, i=Indwara, u=Uruhushya</p>
     </div>
 
-    <!-- ACTIVITIES -->
     <div id="viewActs" class="hidden">
-      <div class="section-title">📋 Activities (Ibikorwa)</div>
-      <input id="actTitle" placeholder="Igikorwa - ex: Gusura, Gucukura, Gukora isuku...">
-      <input type="date" id="actDate">
-      <textarea id="actDesc" placeholder="Ibisobanuro..."></textarea>
-      <p><b>Ninde wagize uruhare?</b></p>
-      <div id="actMembers"></div>
-      <button class="btn" onclick="addActivity()">+ Add Igikorwa</button>
-      <div id="actList" style="margin-top:14px"></div>
+      <p style="text-align:center;color:#555;margin-bottom:10px">Leader writes Activity + Date, then writes what each person did.</p>
+      <input id="newActName" placeholder="Igikorwa - ex: Gutwerera">
+      <input type="date" id="newActDate">
+      <button class="btn" onclick="addActivityCol()">+ Add Igikorwa</button>
+      <div class="scroll" id="actTable"></div>
+      <button class="btn btn-green" onclick="saveAll()">💾 Save Activities (Ibikorwa)</button>
     </div>
 
-    <button class="btn btn-grey logout" onclick="doLogout()">🚪 Logout</button>
+    <button class="btn btn-grey" onclick="doLogout()">🚪 Logout</button>
+    <p id="sync" style="text-align:center;color:#2E9E5B;font-size:13px">● Synced with Firebase</p>
   </div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+  authDomain: "abizera-choir.firebaseapp.com",
+  projectId: "abizera-choir",
+  storageBucket: "abizera-choir.firebasestorage.app",
+  messagingSenderId: "688496691738",
+  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
+  measurementId: "G-E5G5RR89RV"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const PASSWORDS = {"Isibo 1":"1111","Isibo 2":"2222","Isibo 3":"3333","Isibo 4":"4444","Isibo 5":"5555","Isibo 6":"6666"};
-const KEY = "abizera_" + isibo;
-let data = JSON.parse(localStorage.getItem(KEY) || '{"members":[],"calls":[],"activities":[]}');
-let tab = "members";
-let callDraft = {};
+const docRef = doc(db, "isibo", isibo);
+let data = { members:[], callDates:[], activities:[] };
+let isLeader = sessionStorage.getItem("leader_"+isibo)==="yes";
 
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
-if(sessionStorage.getItem("leader_"+isibo)==="yes") showDash();
 
-function save(){ localStorage.setItem(KEY, JSON.stringify(data)); }
-function doLogin(){
-  if(document.getElementById("password").value === PASSWORDS[isibo]){
-    sessionStorage.setItem("leader_"+isibo,"yes"); showDash();
-  } else document.getElementById("err").style.display="block";
+async function load(){
+  const snap = await getDoc(docRef);
+  if(snap.exists()) data = snap.data();
+  if(!data.members) data.members=[];
+  if(!data.callDates) data.callDates=[];
+  if(!data.activities) data.activities=[];
+  renderAll();
+  // Live updates - if another leader edits, this phone updates
+  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); renderAll(); }});
 }
-function doLogout(){ sessionStorage.removeItem("leader_"+isibo); location.reload(); }
+load();
+
+async function saveAll(){
+  await setDoc(docRef, data);
+  document.getElementById("sync").textContent = "● Saved to Firebase ✓ - " + new Date().toLocaleTimeString();
+  alert("Saved to Firebase! Everyone can see it anywhere.");
+}
+window.saveAll = saveAll;
+
+window.doLogin = ()=>{
+  if(document.getElementById("password").value === PASSWORDS[isibo]){
+    sessionStorage.setItem("leader_"+isibo,"yes"); isLeader=true; showDash();
+  } else document.getElementById("err").style.display="block";
+};
+window.doLogout = ()=>{ sessionStorage.removeItem("leader_"+isibo); location.reload(); };
 function showDash(){
   document.getElementById("loginBox").classList.add("hidden");
   document.getElementById("dashBox").classList.remove("hidden");
   renderAll();
 }
-function showTab(t){
-  tab=t;
+if(isLeader) showDash();
+
+window.showTab = (t)=>{
   ["Members","Call","Acts"].forEach(x=>document.getElementById("tab"+x).classList.remove("active"));
   document.getElementById("tab"+(t==="members"?"Members":t==="call"?"Call":"Acts")).classList.add("active");
   document.getElementById("viewMembers").classList.toggle("hidden",t!=="members");
   document.getElementById("viewCall").classList.toggle("hidden",t!=="call");
   document.getElementById("viewActs").classList.toggle("hidden",t!=="acts");
   renderAll();
-}
-function addMember(){
+};
+
+// MEMBERS
+window.addMember = async ()=>{
   const n=document.getElementById("newName").value.trim();
   const p=document.getElementById("newPhone").value.trim();
   if(!n) return alert("Andika izina");
   data.members.push({id:Date.now(),name:n,phone:p});
   document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
-  save(); renderAll();
-}
-function editMember(id){
-  const m=data.members.find(x=>x.id===id);
-  const n=prompt("Hindura izina:",m.name); if(n===null) return;
-  m.name=n.trim()||m.name; save(); renderAll();
-}
-function deleteMember(id){
-  if(!confirm("Ushaka gusiba uyu muririmbyi?")) return;
-  data.members=data.members.filter(x=>x.id!==id);
-  data.activities.forEach(a=>a.participants=a.participants.filter(p=>p!==id));
-  save(); renderAll();
-}
+  await saveAll(); renderAll();
+};
+window.deleteMember = async (id)=>{
+  if(!confirm("Siba uyu muririmbyi? Call na Ibikorwa bye bizasibwa.")) return;
+  data.members=data.members.filter(m=>m.id!==id);
+  data.callDates.forEach(c=>{ delete c.status[id]; });
+  data.activities.forEach(a=>{ delete a.values[id]; });
+  await saveAll(); renderAll();
+};
+
+// CALL
+window.addCallDate = async ()=>{
+  const d=document.getElementById("newCallDate").value;
+  if(!d) return alert("Hitamo itariki");
+  const fmt = d.split("-").reverse().join("/"); // 2/12/26 style
+  if(data.callDates.find(c=>c.date===fmt)) return alert("Iyi tariki irahari");
+  data.callDates.push({date:fmt, status:{}});
+  await saveAll(); renderAll();
+};
+window.deleteCallDate = async (idx)=>{
+  if(!confirm("Siba iyi tariki?")) return;
+  data.callDates.splice(idx,1); await saveAll(); renderAll();
+};
+const CYCLE = ["","x","o","i","u"];
+window.tapCall = (dateIdx, memberId)=>{
+  const st = data.callDates[dateIdx].status;
+  const cur = st[memberId] || "";
+  const next = CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
+  if(next==="") delete st[memberId]; else st[memberId]=next;
+  renderCall(); // not saved yet until Save button - fast editing
+};
+
+// ACTIVITIES
+window.addActivityCol = async ()=>{
+  const name=document.getElementById("newActName").value.trim();
+  const d=document.getElementById("newActDate").value;
+  if(!name||!d) return alert("Andika Igikorwa + Itariki");
+  const fmt = d.split("-").reverse().join("/");
+  data.activities.push({id:Date.now(), name:name, date:fmt, values:{}});
+  document.getElementById("newActName").value="";
+  await saveAll(); renderAll();
+};
+window.deleteActCol = async (id)=>{
+  if(!confirm("Siba iki gikorwa?")) return;
+  data.activities=data.activities.filter(a=>a.id!==id); await saveAll(); renderAll();
+};
+window.editActCell = (actId, memberId, el)=>{
+  const a=data.activities.find(x=>x.id===actId);
+  a.values[memberId]=el.value;
+};
+
 function renderMembers(){
-  document.getElementById("memberList").innerHTML = data.members.length? data.members.map(m=>`
-    <div class="row"><b>${m.name}<br><span class="small">${m.phone||""}</span></b>
-    <button class="pill neutral" onclick="editMember(${m.id})">✏️ Edit</button>
-    <button class="pill absent" onclick="deleteMember(${m.id})">🗑️</button></div>`).join("")
-    : "<p style='text-align:center;color:#888'>Nta muririmbyi urimo. Add umwe.</p>";
+  document.getElementById("memberList").innerHTML = data.members.map(m=>`
+    <div style="display:flex;gap:10px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px">
+    <b style="flex:1">${m.name}<br><span style="font-size:13px;color:#888">${m.phone||""}</span></b>
+    <button onclick="deleteMember(${m.id})" style="background:#E53935;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:900">🗑️</button></div>`).join("")
+    || "<p style='text-align:center;color:#888'>Nta muririmbyi.</p>";
 }
 function renderCall(){
-  callDraft={};
-  const last=data.calls[data.calls.length-1];
-  if(last) Object.assign(callDraft,last.status);
-  document.getElementById("callList").innerHTML = data.members.map(m=>{
-    const s=callDraft[m.id]||"";
-    return `<div class="row"><b>${m.name}</b>
-    <button class="pill ${s==="present"?"present":"neutral"}" onclick="setCall(${m.id},'present')">✅ Present</button>
-    <button class="pill ${s==="absent"?"absent":"neutral"}" onclick="setCall(${m.id},'absent')">❌ Absent</button></div>`;
-  }).join("") || "<p style='text-align:center;color:#888'>Banza add abaririmbyi.</p>";
-  document.getElementById("lastCall").textContent = last ? "Last Call (Guhamagara): "+last.date+" - Present: "+Object.values(last.status).filter(v=>v==="present").length+" / "+data.members.length : "";
-}
-function setCall(id,status){ callDraft[id]=status; renderCall(); }
-function saveCall(){
-  data.calls.push({date:new Date().toLocaleDateString(),status:{...callDraft}});
-  save(); renderCall(); alert("Call (Guhamagara) saved! Abaririmbyi bazabibona.");
+  if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>Nta Call. Add Itariki.</p>"; return; }
+  let h=`<table><tr><th>Amazina</th>${data.callDates.map((c,i)=>`<th>${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Siba</span></th>`).join("")}<th>Total</th></tr>`;
+  h+= data.members.map(m=>{
+    let x=0,o=0,i2=0,u=0;
+    data.callDates.forEach(c=>{ const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++; });
+    return `<tr><td>${m.name}</td>${data.callDates.map((c,ci)=>`<td class="cell" onclick="tapCall(${ci},${m.id})">${c.status[m.id]||""}</td>`).join("")}<td><span class="count">x:${x} o:${o} i:${i2} u:${u}</span></td></tr>`;
+  }).join("");
+  h+=`</table>`;
+  document.getElementById("callTable").innerHTML=h;
 }
 function renderActs(){
-  document.getElementById("actMembers").innerHTML = data.members.map(m=>`
-    <label class="check"><input type="checkbox" value="${m.id}" class="actCheck"> ${m.name}</label>`).join("");
-  document.getElementById("actList").innerHTML = data.activities.slice().reverse().map(a=>`
-    <div class="row"><b>${a.title}<br><span class="small">${a.date} - ${a.desc}<br>Participants: ${a.participants.length}/${data.members.length}</span></b>
-    <button class="pill absent" onclick="deleteAct(${a.id})">🗑️</button></div>`).join("") || "<p style='text-align:center;color:#888'>Nta gikorwa.</p>";
+  if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>Nta gikorwa. Add Igikorwa.</p>"; return; }
+  let h=`<table><tr><th>Amazina</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Siba</span></th>`).join("")}</tr>`;
+  h+= data.members.map(m=>{
+    return `<tr><td>${m.name}</td>${data.activities.map(a=>`<td><input class="cell-input" value="${a.values[m.id]||""}" oninput="editActCell(${a.id},${m.id},this)" placeholder="..."></td>`).join("")}</tr>`;
+  }).join("");
+  h+=`</table>`;
+  document.getElementById("actTable").innerHTML=h;
 }
-function addActivity(){
-  const t=document.getElementById("actTitle").value.trim();
-  if(!t) return alert("Andika igikorwa");
-  const parts=[...document.querySelectorAll(".actCheck:checked")].map(c=>Number(c.value));
-  data.activities.push({id:Date.now(),title:t,date:document.getElementById("actDate").value||new Date().toLocaleDateString(),desc:document.getElementById("actDesc").value,participants:parts});
-  document.getElementById("actTitle").value=""; document.getElementById("actDesc").value="";
-  save(); renderAll(); alert("Activities (Ibikorwa) saved!");
-}
-function deleteAct(id){ if(!confirm("Siba igikorwa?")) return; data.activities=data.activities.filter(a=>a.id!==id); save(); renderAll(); }
 function renderAll(){ renderMembers(); renderCall(); renderActs(); }
 </script>
 </body>

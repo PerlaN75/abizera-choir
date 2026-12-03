@@ -14,12 +14,10 @@
   .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:16px}
   .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px}
   .group-list{margin:0 auto;display:flex;flex-direction:column;gap:20px;align-items:center}
-  .group-item{width:86%;max-width:420px;background:#FF6A00;border-radius:14px;padding:16px 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
+  .group-item{width:30%;background:#FF6A00;border-radius:14px;padding:16px 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;justify-content:center;align-items:center;text-align:center}
   .group-item b{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#fff}
-  .group-item span{font-size:13px;color:#FFE0B3;font-weight:800}
   .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:6px;text-align:center}
-  .detail p{text-align:center;color:#888;font-size:14px;margin-bottom:14px}
+  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
   .two-cards{display:flex;gap:14px;justify-content:center}
   .square-card{flex:1;aspect-ratio:1/1;max-width:160px;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
   .square-card .emoji{font-size:40px}
@@ -32,14 +30,13 @@
   <div class="top-banner"><h1>📚 Amasibo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
 
   <div id="listView">
-    <div class="count">Amasibo: 6 <span id="sync" style="color:#2E9E5B;font-size:12px">● Live from Firebase</span></div>
+    <div class="count">Amasibo: 6</div>
     <div class="group-list" id="groupList"></div>
   </div>
 
   <div class="detail" id="detailView">
     <button class="back-btn" onclick="goBack()">⬅️ Back</button>
     <h2 id="detailTitle"></h2>
-    <p id="detailInfo"></p>
 
     <div class="two-cards">
       <div class="square-card" onclick="goToPage('login.html')">
@@ -56,9 +53,9 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- SAME FIREBASE CONFIG AS index.html ---
+// Firebase linked - invisible, no text, no counts
 const firebaseConfig = {
   apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
@@ -73,55 +70,31 @@ const db = getFirestore(app);
 
 const GROUP_NAMES = ["Isibo 1","Isibo 2","Isibo 3","Isibo 4","Isibo 5","Isibo 6"];
 let current = null;
-let firebaseData = {}; // { "Isibo 1": {members:[], callDates:[], activities:[]} }
 
 function renderList(){
-  document.getElementById('groupList').innerHTML = GROUP_NAMES.map(n=>{
-    const d = firebaseData[n] || {members:[], callDates:[], activities:[]};
-    const m = d.members?.length || 0;
-    const c = d.callDates?.length || 0;
-    const a = d.activities?.length || 0;
-    return `
+  document.getElementById('groupList').innerHTML = GROUP_NAMES.map(n=>`
     <div class="group-item" onclick="openGroup('${n}')">
       <b>${n}</b>
-      <span>${m} Abaririmbyi • ${c} Call • ${a} Ibikorwa</span>
-    </div>`;
-  }).join('');
+    </div>`).join('');
 }
 
-function openGroup(name){
+// FIX: must be on window, otherwise onclick in HTML cannot find them in module
+window.openGroup = function(name){
   current = name;
-  const d = firebaseData[name] || {members:[], callDates:[], activities:[]};
-  const m = d.members?.length || 0;
-  const c = d.callDates?.length || 0;
-  const a = d.activities?.length || 0;
   document.getElementById('listView').style.display='none';
   document.getElementById('detailView').style.display='block';
   document.getElementById('detailTitle').textContent = name;
-  document.getElementById('detailInfo').textContent = `${m} Abaririmbyi • ${c} Call dates • ${a} Ibikorwa - from Firebase`;
   window.scrollTo(0,0);
-}
+};
 
-window.goToPage = (page)=>{
+window.goToPage = function(page){
   window.location.href = page + "?isibo=" + encodeURIComponent(current);
 };
-window.goBack = ()=>{
+
+window.goBack = function(){
   document.getElementById('detailView').style.display='none';
   document.getElementById('listView').style.display='block';
 };
-
-// --- LIVE FROM FIREBASE ---
-onSnapshot(collection(db, "isibo"), (snap)=>{
-  snap.forEach(docSnap=>{
-    firebaseData[docSnap.id] = docSnap.data();
-  });
-  renderList();
-  // Refresh detail info if open
-  if(current){
-    const d = firebaseData[current] || {members:[], callDates:[], activities:[]};
-    document.getElementById('detailInfo').textContent = `${d.members?.length||0} Abaririmbyi • ${d.callDates?.length||0} Call dates • ${d.activities?.length||0} Ibikorwa - from Firebase`;
-  }
-});
 
 renderList();
 </script>

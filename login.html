@@ -26,8 +26,10 @@
   table{border-collapse:collapse;min-width:100%;font-size:14px}
   th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
   th{background:#0A2A7A;color:#fff}
-  td:first-child,th:first-child{text-align:left;min-width:130px;background:#FFFBF0;font-weight:900;position:sticky;left:0}
-  th:first-child{background:#0A2A7A}
+  /* FIX 2: ONLY No. column is sticky, Names scrolls with dates */
+  .col-num{position:sticky;left:0;z-index:5;min-width:48px !important;width:48px;max-width:48px;text-align:center !important;background:#FFFBF0 !important;font-weight:900}
+  th.col-num{background:#0A2A7A !important;color:#fff !important}
+  .col-name{min-width:150px;text-align:left}
   .cell{cursor:pointer;font-weight:900;font-size:16px}
   .cell-input{width:90px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent}
   .del{color:#E53935;cursor:pointer;font-size:12px;display:block;margin-top:4px}
@@ -217,7 +219,6 @@ function isMonthStart(idx){
   const curY = getYear(data.callDates[idx].date);
   return prev.name !== cur.name || prevY !== curY;
 }
-// Group consecutive dates by Month + Year for merged title
 function getMonthGroups(){
   const groups = [];
   data.callDates.forEach((c,i)=>{
@@ -387,21 +388,19 @@ function renderCall(){
   if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No Attendance yet. Add a Date.</p>"; return; }
   const groups = getMonthGroups();
   let h=`<table>`;
-  // Row 1: Months - MERGED, one title per month
-  h+=`<tr><th style="background:#0A2A7A">Months</th>${groups.map((g,gi)=>{
+  h+=`<tr><th class="col-num">#</th><th>Months</th>${groups.map((g,gi)=>{
     const sep = gi===0 ? "" : "month-sep";
     return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name}</th>`;
   }).join("")}<th style="background:#0A2A7A">Total</th></tr>`;
-  // Row 2: Dates
-  h+=`<tr><th>Names</th>${data.callDates.map((c,i)=>{
+  h+=`<tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.callDates.map((c,i)=>{
     const mi = getMonthInfo(c.date);
     const sep = isMonthStart(i) ? "month-sep" : "";
     return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span></th>`;
   }).join("")}<th>Total</th></tr>`;
-  h+= data.members.map(m=>{
+  h+= data.members.map((m,idx)=>{
     let x=0,o=0,i2=0,u=0;
     data.callDates.forEach(c=>{ const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++; });
-    return `<tr><td>${m.name}</td>${data.callDates.map((c,ci)=>{
+    return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.callDates.map((c,ci)=>{
       const mi = getMonthInfo(c.date);
       const sep = isMonthStart(ci) ? "month-sep" : "";
       return `<td class="cell ${sep}" style="background:${mi.color}" onclick="tapCall(${ci},${m.id})">${c.status[m.id]||""}</td>`;
@@ -412,9 +411,9 @@ function renderCall(){
 }
 function renderActs(){
   if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No activity yet. Add an Activity.</p>"; return; }
-  let h=`<table><tr><th>Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
-  h+= data.members.map(m=>{
-    return `<tr><td>${m.name}</td>${data.activities.map(a=>`<td><input class="cell-input" value="${a.values[m.id]||""}" oninput="editActCell(${a.id},${m.id},this)" placeholder="..."></td>`).join("")}</tr>`;
+  let h=`<table><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
+  h+= data.members.map((m,idx)=>{
+    return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.activities.map(a=>`<td><input class="cell-input" value="${a.values[m.id]||""}" oninput="editActCell(${a.id},${m.id},this)" placeholder="..."></td>`).join("")}</tr>`;
   }).join("");
   h+=`</table>`;
   document.getElementById("actTable").innerHTML=h;

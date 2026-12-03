@@ -18,9 +18,10 @@
   .group-item b{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#fff}
   .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
-  .card{border:2px solid #FFE0B3;border-radius:14px;padding:16px;margin-bottom:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#FFFBF0}
-  .card b{font-size:17px;color:#E67E00}
-  .card span{font-size:18px;color:#E67E00}
+  .two-cards{display:flex;gap:14px;justify-content:center}
+  .square-card{flex:1;aspect-ratio:1/1;max-width:160px;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
+  .square-card .emoji{font-size:40px}
+  .square-card b{font-size:17px;color:#E67E00}
   .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
   .empty{text-align:center;color:#888;font-size:15px;padding:20px 0}
 </style>
@@ -35,15 +36,19 @@
   </div>
 
   <div class="detail" id="detailView">
-    <button class="back-btn" onclick="goBack()">⬅️ Back to List</button>
+    <button class="back-btn" onclick="goBack()">⬅️ Back</button>
     <h2 id="detailTitle"></h2>
 
-    <div class="card" onclick="openSection('Login')">
-      <b>🔐 Login</b><span>›</span>
-    </div>
+    <div class="two-cards">
+      <div class="square-card" onclick="openSection('Login')">
+        <div class="emoji">🔐</div>
+        <b>Login</b>
+      </div>
 
-    <div class="card" onclick="openSection('Abaririmbyi')">
-      <b>🎤 Abaririmbyi</b><span>›</span>
+      <div class="square-card" onclick="openSection('Abaririmbyi')">
+        <div class="emoji">🎤</div>
+        <b>Abaririmbyi</b>
+      </div>
     </div>
   </div>
 

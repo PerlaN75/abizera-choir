@@ -22,6 +22,7 @@
   .tab.active{background:#FF6A00;color:#fff;border-color:#FF6A00}
   .hidden{display:none}
   .err{color:#E53935;text-align:center;font-weight:800;margin-top:10px;display:none}
+  .admin-badge{background:#0A2A7A;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:900;display:inline-block;margin-bottom:10px}
   .scroll{overflow-x:auto}
   table{border-collapse:collapse;min-width:100%;font-size:14px}
   th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
@@ -31,11 +32,12 @@
   .col-name{min-width:150px;text-align:left}
   .cell{cursor:pointer;font-weight:900;font-size:16px}
   .cell-locked{cursor:not-allowed;opacity:.85}
-  /* FIX 1 ACTIVITIES: wrap, show whole content */
+  .cell-admin{cursor:pointer !important;opacity:1 !important}
   .act-table th,.act-table td{white-space:normal !important;word-break:break-word;overflow-wrap:break-word;vertical-align:top}
   .act-table th{min-width:140px}
   .act-table td{min-width:140px}
   .act-input{width:100%;min-width:130px;border:none;outline:none;text-align:center;font-weight:800;font-size:14px;background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;line-height:1.4;padding:4px 2px;font-family:'Nunito',system-ui,sans-serif}
+  .act-input:disabled{color:#333;opacity:.9}
   .del{color:#E53935;cursor:pointer;font-size:12px;display:block;margin-top:4px}
   .count{font-size:12px;color:#888;font-weight:800}
   .row-add{display:flex;gap:8px}
@@ -65,13 +67,14 @@
   <a class="back-btn" href="groups.html" onclick="lockImmediate()">⬅️ Back</a>
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
-    <p style="text-align:center;color:#888;margin-bottom:12px">Only Leader of this Group</p>
-    <input type="password" id="password" placeholder="Leader password...">
+    <p style="text-align:center;color:#888;margin-bottom:12px">Leader or Admin - same login box</p>
+    <input type="password" id="password" placeholder="Leader or Admin password...">
     <button class="btn btn-enter" onclick="doLogin()">Enter</button>
     <div class="err" id="err">Wrong password.</div>
   </div>
   <div class="box hidden" id="dashBox">
     <h2 id="dashTitle">Leader</h2>
+    <div style="text-align:center"><span id="roleBadge" class="admin-badge hidden">🔓 Admin Mode - Can Edit Saved Data</span></div>
     <div class="tabs">
       <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Members</div>
       <div class="tab" id="tabCall" onclick="showTab('call')">📅<br>Attendance</div>
@@ -95,7 +98,8 @@
       <input type="date" id="newActDate">
       <button class="btn" onclick="addActivityCol()">+ Add Activity</button>
       <div class="scroll" id="actTable"></div>
-      <button class="btn btn-green" onclick="saveAll(true)">💾 Save Activities</button>
+      <button class="btn btn-green" onclick="saveActivities()">💾 Save Activities</button>
+      <p style="text-align:center;color:#888;font-size:13px">After Save, Leader cannot change. Admin can.</p>
     </div>
   </div>
 <script type="module">
@@ -116,6 +120,7 @@ const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
 let isLoggedIn = false;
+let isAdmin = false;
 let selectedMemberId = null;
 let hideTimer = null;
 let graceTimer = null;
@@ -124,6 +129,7 @@ document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
 function lockNow(){
   isLoggedIn = false;
+  isAdmin = false;
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
   if(graceTimer) clearTimeout(graceTimer);
@@ -243,8 +249,9 @@ async function load(){
   if(!data.callDates) data.callDates=[];
   if(!data.activities) data.activities=[];
   data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; });
+  data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
   renderAll();
-  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); renderAll(); }});
+  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
   checkLoginUI();
 }
 load();
@@ -252,6 +259,8 @@ function checkLoginUI(){
   if(isLoggedIn){
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("dashBox").classList.remove("hidden");
+    document.getElementById("dashTitle").textContent = isibo + (isAdmin ? " - Admin" : " - Leader");
+    document.getElementById("roleBadge").classList.toggle("hidden", !isAdmin);
   } else {
     document.getElementById("loginBox").classList.remove("hidden");
     document.getElementById("dashBox").classList.add("hidden");
@@ -266,11 +275,19 @@ window.doLogin = async ()=>{
     document.getElementById("err").textContent = "Passwords not set yet in Firestore settings/passwords";
     return;
   }
-  const correct = pwSnap.data()[isibo];
-  if(pass === correct){
+  const pwData = pwSnap.data();
+  const adminPass = pwData["Admin"] || pwData["admin"] || pwData["ADMIN"] || "";
+  const correct = pwData[isibo];
+  if(adminPass && pass === adminPass){
+    isAdmin = true;
     isLoggedIn = true;
     document.getElementById("err").style.display="none";
-    checkLoginUI();
+    checkLoginUI(); renderAll();
+  } else if(pass === correct){
+    isAdmin = false;
+    isLoggedIn = true;
+    document.getElementById("err").style.display="none";
+    checkLoginUI(); renderAll();
   } else {
     document.getElementById("err").style.display="block";
     document.getElementById("err").textContent = "Wrong password for " + isibo;
@@ -285,6 +302,12 @@ window.saveAll = saveAll;
 window.saveAttendance = async ()=>{
   if(!isLoggedIn) { showToast("Login first", true); return; }
   data.callDates.forEach(c=>{ c.locked = true; });
+  await saveAll(true);
+  renderAll();
+};
+window.saveActivities = async ()=>{
+  if(!isLoggedIn) { showToast("Login first", true); return; }
+  data.activities.forEach(a=>{ a.locked = true; });
   await saveAll(true);
   renderAll();
 };
@@ -340,15 +363,21 @@ window.addCallDate = async ()=>{
   await saveAll(); renderAll(); showToast("✅ Date added");
 };
 window.deleteCallDate = async (idx)=>{
-  if(idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
-  const ok = await showConfirm("🗑️ Delete this date?", data.callDates[idx].date + "<br>Only this last date will be deleted. Older dates stay locked.");
+  const c = data.callDates[idx];
+  if(!c) return;
+  // Leader: only last NOT-saved. Admin: any date, even locked.
+  if(c.locked && !isAdmin){ return; }
+  if(!isAdmin && idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
+  const ok = await showConfirm("🗑️ Delete this date?", c.date + (isAdmin ? "<br>Admin: This is a SAVED date. Delete anyway?" : "<br>Only this last date will be deleted."));
   if(!ok) return;
   data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted");
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
-  if(data.callDates[dateIdx] && data.callDates[dateIdx].locked){ return; }
-  const st = data.callDates[dateIdx].status;
+  const c = data.callDates[dateIdx];
+  // Leader: locked = silent, no change. Admin: can edit even locked.
+  if(c && c.locked && !isAdmin){ return; }
+  const st = c.status;
   const cur = st[memberId] || "";
   const next = CYCLE[(CYCLE.indexOf(cur)+1)%CYCLE.length];
   if(next==="") delete st[memberId]; else st[memberId]=next;
@@ -359,20 +388,22 @@ window.addActivityCol = async ()=>{
   const d=document.getElementById("newActDate").value;
   if(!name||!d){ showToast("Please enter Activity + Date", true); return; }
   const fmt = d.split("-").reverse().join("/");
-  data.activities.push({id:Date.now(), name:name, date:fmt, values:{}});
+  data.activities.push({id:Date.now(), name:name, date:fmt, values:{}, locked:false});
   document.getElementById("newActName").value="";
   await saveAll(); renderAll(); showToast("✅ Activity added");
 };
 window.deleteActCol = async (id)=>{
   const a=data.activities.find(x=>x.id===id);
-  const ok = await showConfirm("🗑️ Delete this activity?", a?a.name:"");
+  if(!a) return;
+  if(a.locked && !isAdmin){ return; }
+  const ok = await showConfirm("🗑️ Delete this activity?", a.name + (isAdmin && a.locked ? "<br>Admin: This is a SAVED activity. Delete anyway?" : ""));
   if(!ok) return;
   data.activities=data.activities.filter(x=>x.id!==id); await saveAll(); renderAll(); showToast("🗑️ Activity deleted");
 };
 window.editActCell = (actId, memberId, el)=>{
   const a=data.activities.find(x=>x.id===actId);
+  if(a && a.locked && !isAdmin) return;
   a.values[memberId]=el.value;
-  // Auto-grow to show whole content
   el.style.height="auto";
   el.style.height=(el.scrollHeight)+"px";
 };
@@ -418,8 +449,9 @@ function renderCall(){
     const mi = getMonthInfo(c.date);
     const sep = isMonthStart(i) ? "month-sep" : "";
     const isLast = i === lastIdx;
-    const lockTag = c.locked ? `<span class="locked-tag">🔒 Saved</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
-    const delBtn = isLast ? `<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span>` : ``;
+    const lockTag = c.locked ? `<span class="locked-tag">🔒 Saved${isAdmin ? " - Admin can edit" : ""}</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
+    // Delete: Leader = only last NOT-saved. Admin = ALL dates, even saved.
+    const delBtn = (isAdmin || (isLast && !c.locked)) ? `<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span>` : ``;
     return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}${lockTag}${delBtn}</th>`;
   }).join("")}<th>Summary</th></tr>`;
   h+= data.members.map((m,idx)=>{
@@ -428,7 +460,7 @@ function renderCall(){
     return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.callDates.map((c,ci)=>{
       const mi = getMonthInfo(c.date);
       const sep = isMonthStart(ci) ? "month-sep" : "";
-      const lockedCls = c.locked ? "cell-locked" : "";
+      const lockedCls = (c.locked && !isAdmin) ? "cell-locked" : (c.locked && isAdmin ? "cell-admin" : "");
       return `<td class="cell ${sep} ${lockedCls}" style="background:${mi.color}" onclick="tapCall(${ci},${m.id})">${c.status[m.id]||""}</td>`;
     }).join("")}<td><span class="count">x:${x} o:${o} i:${i2} u:${u}</span></td></tr>`;
   }).join("");
@@ -437,16 +469,20 @@ function renderCall(){
 }
 function renderActs(){
   if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No activity yet. Add an Activity.</p>"; return; }
-  let h=`<table class="act-table"><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>`<th>${a.name}<br>${a.date}<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span></th>`).join("")}</tr>`;
+  let h=`<table class="act-table"><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>{
+    const lockTag = a.locked ? `<span class="locked-tag">🔒 Saved${isAdmin ? " - Admin can edit" : ""}</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
+    const delBtn = (isAdmin || !a.locked) ? `<span class="del" onclick="deleteActCol(${a.id})">🗑️ Delete</span>` : ``;
+    return `<th>${a.name}<br>${a.date}${lockTag}${delBtn}</th>`;
+  }).join("")}</tr>`;
   h+= data.members.map((m,idx)=>{
     return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${data.activities.map(a=>{
       const val = (a.values[m.id]||"").replace(/"/g,'&quot;');
-      return `<td><textarea class="act-input" rows="2" oninput="editActCell(${a.id},${m.id},this)" onfocus="autoGrowAct(this)" placeholder="...">${val}</textarea></td>`;
+      const disabled = (a.locked && !isAdmin) ? "disabled" : "";
+      return `<td><textarea class="act-input" rows="2" ${disabled} oninput="editActCell(${a.id},${m.id},this)" onfocus="autoGrowAct(this)" placeholder="...">${val}</textarea></td>`;
     }).join("")}</tr>`;
   }).join("");
   h+=`</table>`;
   document.getElementById("actTable").innerHTML=h;
-  // Grow all textareas to show whole content on load
   setTimeout(()=>{ document.querySelectorAll(".act-input").forEach(el=>{ el.style.height="auto"; el.style.height=(el.scrollHeight)+"px"; }); },50);
 }
 function renderAll(){ renderMembers(); renderCall(); renderActs(); }

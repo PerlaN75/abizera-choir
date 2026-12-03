@@ -15,6 +15,7 @@
   .back-btn{background:#E67E00;color:#fff;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin:0 12px;text-decoration:none;display:inline-block}
   input{width:100%;padding:12px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:10px;outline:none}
   .btn{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-bottom:10px}
+  .btn-enter{width:40%;display:block;margin:0 auto}
   .btn-green{background:#2E9E5B}.btn-grey{background:#888}
   .tabs{display:flex;gap:8px;margin-bottom:14px}
   .tab{flex:1;padding:12px 4px;border-radius:12px;border:2px solid #FFE0B3;background:#FFFBF0;font-weight:900;cursor:pointer;text-align:center;font-size:13px;line-height:1.3}
@@ -57,7 +58,7 @@
     <h2 id="loginTitle">Login</h2>
     <p style="text-align:center;color:#888;margin-bottom:12px">Only Leader of this Group</p>
     <input type="password" id="password" placeholder="Leader password...">
-    <button class="btn" onclick="doLogin()">Enter →</button>
+    <button class="btn btn-enter" onclick="doLogin()">Enter</button>
     <div class="err" id="err">Wrong password.</div>
   </div>
   <div class="box hidden" id="dashBox">
@@ -88,7 +89,6 @@
       <div class="scroll" id="actTable"></div>
       <button class="btn btn-green" onclick="saveAll(true)">💾 Save Activities</button>
     </div>
-    <!-- Logout removed - Fix 3: auto-lock on leave -->
   </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -107,34 +107,52 @@ const db = getFirestore(app);
 const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
-// FIX 3: No sessionStorage - login lives ONLY in memory, dies when page leaves
-let isLoggedIn = false;
+let isLoggedIn = sessionStorage.getItem("login_"+isibo) === "yes";
 let selectedMemberId = null;
 let hideTimer = null;
+let graceTimer = null;
+const GRACE_MS = 60 * 1000;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
-
-// FIX 3: Lock immediately when leader leaves / presses Back / switches app
 function lockNow(){
-  if(!isLoggedIn) return;
+  if(!isLoggedIn && sessionStorage.getItem("login_"+isibo)!=="yes") return;
   isLoggedIn = false;
+  sessionStorage.removeItem("login_"+isibo);
+  sessionStorage.removeItem("left_at_"+isibo);
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
+  if(graceTimer) clearTimeout(graceTimer);
   closePopup();
   document.getElementById("password").value = "";
   document.getElementById("err").style.display = "none";
   checkLoginUI();
   window.scrollTo(0,0);
 }
-// Hide tab / switch app / minimize -> lock
-document.addEventListener("visibilitychange", ()=>{ if(document.hidden) lockNow(); });
-// Back button / navigate away / close tab -> lock
-window.addEventListener("pagehide", ()=>{ lockNow(); });
-// Browser Back/Forward restores page from cache -> lock again
-window.addEventListener("pageshow", (e)=>{ if(e.persisted) lockNow(); });
-// Window loses focus (switch app) -> lock
-window.addEventListener("blur", ()=>{ lockNow(); });
-
+function startGrace(){
+  if(!isLoggedIn) return;
+  if(graceTimer) clearTimeout(graceTimer);
+  sessionStorage.setItem("left_at_"+isibo, Date.now().toString());
+  graceTimer = setTimeout(()=>{ lockNow(); }, GRACE_MS);
+}
+function cancelGrace(){
+  if(graceTimer) clearTimeout(graceTimer);
+  graceTimer = null;
+  const leftAt = parseInt(sessionStorage.getItem("left_at_"+isibo) || "0");
+  if(leftAt && Date.now() - leftAt > GRACE_MS){ lockNow(); } else { sessionStorage.removeItem("left_at_"+isibo); }
+}
+(function checkGraceOnLoad(){
+  const leftAt = parseInt(sessionStorage.getItem("left_at_"+isibo) || "0");
+  if(isLoggedIn && leftAt && Date.now() - leftAt > GRACE_MS){
+    sessionStorage.removeItem("login_"+isibo);
+    sessionStorage.removeItem("left_at_"+isibo);
+    isLoggedIn = false;
+  }
+})();
+document.addEventListener("visibilitychange", ()=>{ if(document.hidden) startGrace(); else cancelGrace(); });
+window.addEventListener("pagehide", ()=>{ startGrace(); });
+window.addEventListener("pageshow", (e)=>{ if(e.persisted) cancelGrace(); });
+window.addEventListener("blur", ()=>{ startGrace(); });
+window.addEventListener("focus", ()=>{ cancelGrace(); });
 let toastTimer=null;
 function showToast(msg, isErr=false){
   const t=document.getElementById("toast");
@@ -210,6 +228,8 @@ window.doLogin = async ()=>{
   const correct = pwSnap.data()[isibo];
   if(pass === correct){
     isLoggedIn = true;
+    sessionStorage.setItem("login_"+isibo, "yes");
+    sessionStorage.removeItem("left_at_"+isibo);
     document.getElementById("err").style.display="none";
     checkLoginUI();
   } else {

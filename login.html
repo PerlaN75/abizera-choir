@@ -158,6 +158,17 @@ window.addMember = async ()=>{
   document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
   await saveAll(); renderAll();
 };
+window.editMember = async (id)=>{
+  const m = data.members.find(x=>x.id===id);
+  if(!m) return;
+  const newName = prompt("Edit izina:", m.name);
+  if(newName === null) return;
+  const newPhone = prompt("Edit telefone:", m.phone||"");
+  if(newPhone === null) return;
+  m.name = newName.trim() || m.name;
+  m.phone = newPhone.trim();
+  await saveAll(); renderAll();
+};
 window.deleteMember = async (id)=>{
   if(!confirm("Siba uyu muririmbyi? Call na Ibikorwa bye bizasibwa.")) return;
   data.members=data.members.filter(m=>m.id!==id);
@@ -203,10 +214,11 @@ window.editActCell = (actId, memberId, el)=>{
   a.values[memberId]=el.value;
 };
 function renderMembers(){
-  document.getElementById("memberList").innerHTML = data.members.map(m=>`
-    <div style="display:flex;gap:10px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px">
-    <b style="flex:1">${m.name}<br><span style="font-size:13px;color:#888">${m.phone||""}</span></b>
-    <button onclick="deleteMember(${m.id})" style="background:#E53935;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:900">🗑️</button></div>`).join("")
+  document.getElementById("memberList").innerHTML = data.members.map((m,idx)=>`
+    <div style="display:flex;gap:12px;align-items:center;background:#FFFBF0;border:2px solid #FFE0B3;border-radius:14px;padding:12px;margin-bottom:10px">
+    <b style="flex:1">${idx+1}. ${m.name}<br><span style="font-size:13px;color:#888">${m.phone||""}</span></b>
+    <span onclick="editMember(${m.id})" style="cursor:pointer;font-size:22px;display:inline-block;transform:scaleX(-1)">✏️</span>
+    <span onclick="deleteMember(${m.id})" style="cursor:pointer;font-size:22px">🗑️</span></div>`).join("")
     || "<p style='text-align:center;color:#888'>Nta muririmbyi.</p>";
 }
 function renderCall(){

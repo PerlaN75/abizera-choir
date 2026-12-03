@@ -8,7 +8,6 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
   body{
-    /* LIGHT ORANGE ONLY */
     background:linear-gradient(180deg, #FFE0B3 0%, #FFD194 45%, #FFC78A 100%);
     min-height:100vh;
     padding-bottom:30px;
@@ -54,7 +53,6 @@
     font-size:16px;
     text-shadow:0 1px 4px rgba(0,0,0,.3);
   }
-  /* WHITE CARD - NOT TOUCHED */
   .channel-card{
     margin:18px 16px;
     background:#FFFFFF;
@@ -107,6 +105,7 @@
     <span class="emoji">🎬 📺 🎤</span>
     <h1>Abizera Choir<br>YouTube Channel</h1>
     <p>ADEPR Shara (Hindurwa)</p>
+    <p id="sync" style="font-size:12px;color:#fff;opacity:.9">● Live from Firebase</p>
   </div>
 
   <div class="channel-card">
@@ -119,8 +118,8 @@
       <li>📖 Ibyigisho bihembura imitima ...</li>
     </ul>
     <p>Fungura iyo link maze Ukurikira Ubutumwa Bwiza:</p>
-    <a class="yt-btn" href="https://www.youtube.com/@abizerachoirofficial" target="_blank">▶️ Fungura YouTube Channel</a>
-    <p style="text-align:center; margin-top:12px; font-size:15px; color:#555; word-break:break-all;">youtube.com/@abizerachoirofficial</p>
+    <a class="yt-btn" id="ytBtn" href="https://www.youtube.com/@abizerachoirofficial" target="_blank">▶️ Fungura YouTube Channel</a>
+    <p id="ytText" style="text-align:center; margin-top:12px; font-size:15px; color:#555; word-break:break-all;">youtube.com/@abizerachoirofficial</p>
   </div>
 
   <div class="share-note">
@@ -128,6 +127,38 @@
     Fata umwanya urebe <b>Indirimbo n'Ibyigisho</b><br>
     ushyigikire <b>Abizera Choir</b> 🙏
   </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// --- SAME FIREBASE CONFIG AS index.html / groups.html / songs.html ---
+const firebaseConfig = {
+  apiKey: "AIzaSyDgreJQGeuCw2j5kEFcUf517Wi0DgmcWQ",
+  authDomain: "abizera-choir.firebaseapp.com",
+  projectId: "abizera-choir",
+  storageBucket: "abizera-choir.firebasestorage.app",
+  messagingSenderId: "688496691738",
+  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
+  measurementId: "G-E5G5RR89RV"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Channel link from Firebase: settings / channel
+// If you want to change link later, change it in Firestore, no need to edit code
+onSnapshot(doc(db, "settings", "channel"), (snap)=>{
+  if(!snap.exists()) return; // keep default link
+  const data = snap.data();
+  if(data.url){
+    document.getElementById("ytBtn").href = data.url;
+    document.getElementById("ytText").textContent = data.url.replace("https://www.", "").replace("https://", "");
+  }
+}, (err)=>{
+  // Offline - keep default link, page still works
+  document.getElementById("sync").textContent = "● Offline - default link";
+});
+</script>
 
 </body>
 </html>

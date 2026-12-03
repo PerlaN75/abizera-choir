@@ -63,12 +63,12 @@
 <body>
   <div id="toast"></div>
   <div id="popupRoot"></div>
-  <div class="top-banner"><h1>🔐 Login - Leader</h1></div><br>
+  <div class="top-banner"><h1 id="topTitle">🔐 Login - Leader</h1></div><br>
   <a class="back-btn" href="groups.html" onclick="lockImmediate()">⬅️ Back</a>
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
-    <p style="text-align:center;color:#888;margin-bottom:12px">Leader or Admin - same login box</p>
-    <input type="password" id="password" placeholder="Leader or Admin password...">
+    <p style="text-align:center;color:#888;margin-bottom:12px">Leader Only - Enter Leader Password</p>
+    <input type="password" id="password" placeholder="Leader password...">
     <button class="btn btn-enter" onclick="doLogin()">Enter</button>
     <div class="err" id="err">Wrong password.</div>
   </div>
@@ -116,7 +116,9 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const isibo = new URLSearchParams(location.search).get("isibo") || "Isibo 1";
+const params = new URLSearchParams(location.search);
+const isibo = params.get("isibo") || "Isibo 1";
+const isAdminEntry = params.get("admin") === "1";
 const docRef = doc(db, "isibo", isibo);
 let data = { members:[], callDates:[], activities:[] };
 let isLoggedIn = false;
@@ -127,6 +129,9 @@ let graceTimer = null;
 const GRACE_MS = 60 * 1000;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 document.getElementById("dashTitle").textContent = isibo + " - Leader";
+if(isAdminEntry){
+  document.getElementById("topTitle").textContent = "🔐 Admin Control - " + isibo;
+}
 function lockNow(){
   isLoggedIn = false;
   isAdmin = false;
@@ -252,6 +257,12 @@ async function load(){
   data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
   renderAll();
   onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
+  // If coming from admin-login.html (already verified), auto-login as Admin
+  if(isAdminEntry && sessionStorage.getItem("abizera_admin_ok")==="1"){
+    isAdmin = true;
+    isLoggedIn = true;
+    sessionStorage.removeItem("abizera_admin_ok");
+  }
   checkLoginUI();
 }
 load();
@@ -276,14 +287,9 @@ window.doLogin = async ()=>{
     return;
   }
   const pwData = pwSnap.data();
-  const adminPass = pwData["Admin"] || pwData["admin"] || pwData["ADMIN"] || "";
   const correct = pwData[isibo];
-  if(adminPass && pass === adminPass){
-    isAdmin = true;
-    isLoggedIn = true;
-    document.getElementById("err").style.display="none";
-    checkLoginUI(); renderAll();
-  } else if(pass === correct){
+  // LEADER ONLY - Admin password will NOT work here
+  if(pass === correct){
     isAdmin = false;
     isLoggedIn = true;
     document.getElementById("err").style.display="none";
@@ -365,7 +371,6 @@ window.addCallDate = async ()=>{
 window.deleteCallDate = async (idx)=>{
   const c = data.callDates[idx];
   if(!c) return;
-  // Leader: only last NOT-saved. Admin: any date, even locked.
   if(c.locked && !isAdmin){ return; }
   if(!isAdmin && idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
   const ok = await showConfirm("🗑️ Delete this date?", c.date + (isAdmin ? "<br>Admin: This is a SAVED date. Delete anyway?" : "<br>Only this last date will be deleted."));
@@ -375,7 +380,6 @@ window.deleteCallDate = async (idx)=>{
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
   const c = data.callDates[dateIdx];
-  // Leader: locked = silent, no change. Admin: can edit even locked.
   if(c && c.locked && !isAdmin){ return; }
   const st = c.status;
   const cur = st[memberId] || "";
@@ -450,7 +454,6 @@ function renderCall(){
     const sep = isMonthStart(i) ? "month-sep" : "";
     const isLast = i === lastIdx;
     const lockTag = c.locked ? `<span class="locked-tag">🔒 Saved${isAdmin ? " - Admin can edit" : ""}</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
-    // Delete: Leader = only last NOT-saved. Admin = ALL dates, even saved.
     const delBtn = (isAdmin || (isLast && !c.locked)) ? `<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span>` : ``;
     return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}${lockTag}${delBtn}</th>`;
   }).join("")}<th>Summary</th></tr>`;

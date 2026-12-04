@@ -10,14 +10,13 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',Arial,sans-serif}
 body{background:linear-gradient(180deg,#FFE0B3,#FFD194);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:10px 14px;color:#111827}
 .top-bar{background:#FF6A00;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:100;width:100%;max-width:500px;border-radius:0 0 16px 16px}
-.back-btn{width:45px;height:30px;border-radius:10px;background:#fff;border:2px solid #FFE0B3;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0;color:#000;font-weight:900}
+.back-btn{width:45px;height:30px;border-radius:10px;background:#fff;border:2px solid #FFE0B3;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0;font-size:18px}
 .center-pill{background:#fff;border:2px solid #FFE0B3;border-radius:999px;padding:6px 18px;font-weight:900;font-size:14px;color:#7A3A00;position:absolute;left:50%;transform:translateX(-50%)}
 .main-card{width:100%;max-width:500px;background:#fff;border:2px solid #FFE0B3;border-radius:20px;padding:10px;margin-top:14px}
 .filter{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
 .filter button{white-space:nowrap;background:#FFF3E0;border:none;padding:9px 14px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
 .filter button.active{background:#E67E00;color:#fff}
 .count{text-align:center;color:#7A3A00;font-weight:800;font-size:13px;margin-bottom:8px}
-/* ===== COPIED PLAYER FROM YOUR FILE ===== */
 .video-box{background:#000;border-radius:16px;overflow:hidden;border:2px solid #111827;width:100%;margin-top:10px;position:relative}
 .player{background:#000;width:100%;min-height:280px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 video{display:block;width:100%;max-height:65vh;background:#000}
@@ -30,7 +29,6 @@ video{display:block;width:100%;max-height:65vh;background:#000}
 .close-player{position:absolute;top:8px;right:8px;background:#fff;color:#000;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:900;cursor:pointer;z-index:10;display:none}
 .video-box.playing .close-player{display:block}
 .small-note{color:#6b7280;font-size:11px;text-align:center;margin:10px 4px 2px}
-/* LIST */
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .card{background:#FFF8E6;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
 .thumb{width:84px;height:60px;border-radius:10px;background:#FFE0B3;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;overflow:hidden}
@@ -44,27 +42,25 @@ video{display:block;width:100%;max-height:65vh;background:#000}
 <body>
 
 <div class="top-bar">
-  <a href="index.html" class="back-btn">←</a>
+  <a href="index.html" class="back-btn">🏠</a>
   <div class="center-pill">🎞️ Warm Up</div>
   <div style="width:45px"></div>
 </div>
 
 <main class="main-card">
   <div class="filter" id="filters">
-    <button class="active" onclick="setFilter('All',this)">All</button>
-    <button onclick="setFilter('Breathing',this)">🫁 Breathing</button>
+    <button class="active" onclick="setFilter('Breathing',this)">🫁 Breathing</button>
     <button onclick="setFilter('Scales',this)">🎵 Scales</button>
     <button onclick="setFilter('Harmony',this)">🎶 Harmony</button>
     <button onclick="setFilter('Pronunciation',this)">🗣️ Pronunciation</button>
   </div>
   <div class="count" id="count">Loading...</div>
 
-  <!-- ===== PLAYER COPIED FROM YOUR FILE ===== -->
   <section class="video-box" id="videoBox">
     <button class="close-player" id="closeBtn" onclick="closePlayer()">✕</button>
     <div class="video-title" id="videoTitle" style="display:none"></div>
     <div class="player" id="player">
-      <div class="placeholder">Imyitozo yawe iri hano.<br>Hitamo video hepfo utangire.</div>
+      <div class="placeholder">Reba video, wige uteze imbere impano yawe.</div>
     </div>
     <div class="controls" id="controls">
       <button class="btn" id="startBtn">▶️ Start watching</button>
@@ -73,30 +69,25 @@ video{display:block;width:100%;max-height:65vh;background:#000}
   </section>
   <p class="small-note">Hitamo video imwe, irakina. Irangiye, ihita ihagarara.</p>
 
-  <!-- LIST -->
   <div class="list" id="list"></div>
 </main>
 
 <script>
-// ===== SUPABASE - PASTE YOUR KEYS WHEN READY =====
 const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
 const SUPABASE_KEY = "YOUR-ANON-KEY";
 let supabaseClient = null;
 try{ if(SUPABASE_URL.includes("supabase.co") && !SUPABASE_URL.includes("YOUR-PROJECT")) supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
 
-// ===== VIDEOS LIST - WE ADD PROGRESSIVELY AS YOU SEND LINKS =====
-// Format: {id, title, category, duration, desc, url, youtube_id}
-// If youtube_id -> plays YouTube. If url -> plays mp4 from Supabase Storage (like your old file)
 const VIDEOS = [
-  // Example - will be replaced by your real Supabase links:
-  // {id:1, title:"Breathing Exercise", category:"Breathing", duration:"5 min", desc:"Guhumeka neza", url:"https://...supabase.co/storage/v1/object/public/videos/...mp4"},
+  // We add progressively as you send links:
+  // {id:1, title:"Warm Up 1 - Breathing", category:"Breathing", duration:"5 min", desc:"...", url:"https://...supabase.co/storage/v1/object/public/videos/...mp4"},
 ];
 
 const el = id => document.getElementById(id);
 const playerEl = el("player"), titleEl = el("videoTitle"), startBtn = el("startBtn"), nextBtn = el("nextBtn"), videoBoxEl = el("videoBox"), listEl = el("list"), countEl = el("count");
 
 let allVideos = [...VIDEOS];
-let currentFilter = 'All';
+let currentFilter = 'Breathing';
 let currentVideoIndex = -1;
 let videoElement = null;
 let ytPlayer = null;
@@ -105,14 +96,13 @@ async function loadFromSupabase(){
   if(!supabaseClient) { render(); return; }
   const { data, error } = await supabaseClient.from('warmups').select('*').order('id');
   if(!error && data && data.length){
-    // Supabase table: id, title, category, description, duration, youtube_id, video_url
     allVideos = data.map(v=>({ id:v.id, title:v.title, category:v.category, duration:v.duration, desc:v.description, youtube_id:v.youtube_id, url:v.video_url }));
   }
   render();
 }
 
 function render(){
-  const list = currentFilter==='All' ? allVideos : allVideos.filter(v=>v.category===currentFilter);
+  const list = allVideos.filter(v=>v.category===currentFilter);
   countEl.textContent = 'Videos: ' + list.length;
   listEl.innerHTML = list.map(v=>{
     const thumb = v.youtube_id ? `https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg` : '';
@@ -123,7 +113,6 @@ function render(){
     </div>`;
   }).join('') || '<p style="text-align:center;background:#FFF8E6;padding:20px;border-radius:14px">Nta video ibonetse - turacyategereje links zawe muri Supabase</p>';
   if(allVideos.length && currentVideoIndex===-1){
-    // Show first video title in player placeholder area, but don't autoplay
     titleEl.style.display="block";
     titleEl.textContent = "Hitamo video hepfo";
   }
@@ -145,14 +134,12 @@ function playVideoById(id){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-// ===== PLAYER - SAME LOGIC AS YOUR FILE =====
 function playCurrent(){
   const video = allVideos[currentVideoIndex];
   if(!video) return;
   titleEl.style.display="block";
   titleEl.textContent = video.title;
   videoBoxEl.classList.add('playing');
-  // Stop previous
   closePlayerSilently();
   videoBoxEl.classList.add('playing');
   if(video.youtube_id){
@@ -163,10 +150,9 @@ function playCurrent(){
       window.onYouTubeIframeAPIReady = ()=> createYT(video.youtube_id);
     }
   } else if(video.url){
-    // Same as your file: <video> with controls
     const v=document.createElement("video");
     v.src=video.url; v.controls=true; v.playsInline=true; v.preload="metadata";
-    v.addEventListener("ended", ()=>{ closePlayer(); }); // video over -> stop, show list
+    v.addEventListener("ended", ()=>{ closePlayer(); });
     playerEl.innerHTML=""; playerEl.appendChild(v); videoElement=v;
     v.play().catch(()=>{});
   }
@@ -184,11 +170,10 @@ function closePlayerSilently(){
   playerEl.innerHTML="";
 }
 function closePlayer(){
-  // X button OR video ended -> stop, show placeholder, show list
   closePlayerSilently();
   videoBoxEl.classList.remove('playing');
   titleEl.style.display="none";
-  playerEl.innerHTML = '<div class="placeholder">Imyitozo yawe iri hano.<br>Hitamo video hepfo utangire.</div>';
+  playerEl.innerHTML = '<div class="placeholder">Reba video, wige uteze imbere impano yawe.</div>';
   currentVideoIndex = -1;
   render();
 }

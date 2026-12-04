@@ -11,29 +11,72 @@ body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding
 .box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
 h2{color:#0A2A7A;margin-bottom:6px}
 p{color:#888;font-size:14px;margin-bottom:16px}
-select,input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
+input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
 .btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
+/* Custom dropdown - replaces native select */
+.custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
+.select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.select-btn.open{border-color:#0A2A7A}
+.select-arrow{font-size:12px;color:#888;transition:transform .2s}
+.select-btn.open .select-arrow{transform:rotate(180deg)}
+.select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:2px solid #FFE0B3;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:10}
+.select-list.show{display:block}
+.select-option{padding:14px 16px;font-size:16px;font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
+.select-option:last-child{border-bottom:none}
+.select-option:active{background:#FFFBF0}
+.select-option.selected{background:#FFFBF0;color:#0A2A7A}
+.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
+.select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
 </style>
 </head>
 <body>
 <div class="box">
 <h2>🔐 Admin Login ONLY</h2>
 <p>Admin Only - Choose Isibo to Control</p>
-<select id="isiboSelect">
-<option>Isibo 1</option>
-<option>Isibo 2</option>
-<option>Isibo 3</option>
-<option>Isibo 4</option>
-<option>Isibo 5</option>
-<option>Isibo 6</option>
-</select>
+<div class="custom-select" id="customSelect">
+  <button type="button" class="select-btn" id="selectBtn" onclick="toggleSelect(event)"><span id="selectLabel">Isibo 1</span><span class="select-arrow">▼</span></button>
+  <div class="select-list" id="selectList">
+    <div class="select-option selected" onclick="pickIsibo('Isibo 1',this)"><span>Isibo 1</span><span class="select-check">✓</span></div>
+    <div class="select-option" onclick="pickIsibo('Isibo 2',this)"><span>Isibo 2</span><span class="select-check"></span></div>
+    <div class="select-option" onclick="pickIsibo('Isibo 3',this)"><span>Isibo 3</span><span class="select-check"></span></div>
+    <div class="select-option" onclick="pickIsibo('Isibo 4',this)"><span>Isibo 4</span><span class="select-check"></span></div>
+    <div class="select-option" onclick="pickIsibo('Isibo 5',this)"><span>Isibo 5</span><span class="select-check"></span></div>
+    <div class="select-option" onclick="pickIsibo('Isibo 6',this)"><span>Isibo 6</span><span class="select-check"></span></div>
+  </div>
+</div>
 <input type="password" id="password" placeholder="Admin password...">
 <button class="btn" onclick="doAdminLogin()">Enter as Admin</button>
 <div class="err" id="err">Wrong Admin password.</div>
 <a class="back" href="index.html">⬅️ Back to Home</a>
 </div>
+<script>
+let selectedIsibo = "Isibo 1";
+function toggleSelect(e){
+  e.stopPropagation();
+  document.getElementById("selectList").classList.toggle("show");
+  document.getElementById("selectBtn").classList.toggle("open");
+}
+function pickIsibo(val, el){
+  selectedIsibo = val;
+  document.getElementById("selectLabel").textContent = val;
+  document.querySelectorAll(".select-option").forEach(o=>{
+    o.classList.remove("selected");
+    o.querySelector(".select-check").textContent = "";
+  });
+  el.classList.add("selected");
+  el.querySelector(".select-check").textContent = "✓";
+  document.getElementById("selectList").classList.remove("show");
+  document.getElementById("selectBtn").classList.remove("open");
+}
+document.addEventListener("click", (e)=>{
+  if(!document.getElementById("customSelect").contains(e.target)){
+    document.getElementById("selectList").classList.remove("show");
+    document.getElementById("selectBtn").classList.remove("open");
+  }
+});
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -49,7 +92,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 window.doAdminLogin = async ()=>{
   const pass = document.getElementById("password").value;
-  const isibo = document.getElementById("isiboSelect").value;
+  const isibo = selectedIsibo;
   if(!pass) return;
   const snap = await getDoc(doc(db, "settings", "passwords"));
   const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";

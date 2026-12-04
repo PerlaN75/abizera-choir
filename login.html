@@ -102,17 +102,23 @@
     </div>
   </div>
 <script>
-  // INSTANT: Hide Leader Login immediately if Admin session exists - before Firebase loads
+  // INSTANT: sessionStorage ONLY - survives Refresh, dies when tab/app closed
   try{
     var _p = new URLSearchParams(location.search);
+    var _isibo = _p.get("isibo") || "Isibo 1";
     var _isAdminUrl = _p.get("admin") === "1";
-    var _hasAdmin = sessionStorage.getItem("abizera_admin_ok")==="1" || localStorage.getItem("abizera_admin_ok")==="1";
-    if(_isAdminUrl && _hasAdmin){
+    var _hasAdmin = sessionStorage.getItem("abizera_admin_ok")==="1";
+    var _leaderIsibo = sessionStorage.getItem("abizera_leader_isibo");
+    var _hasLeader = sessionStorage.getItem("abizera_leader_ok")==="1" && _leaderIsibo === _isibo;
+    if((_isAdminUrl && _hasAdmin) || (!_isAdminUrl && _hasLeader)){
       document.getElementById("loginBox").classList.add("hidden");
       document.getElementById("dashBox").classList.remove("hidden");
-      var _isibo = _p.get("isibo") || "Isibo 1";
-      document.getElementById("topTitle").textContent = "🔐 Admin Control - " + _isibo;
-      document.getElementById("dashTitle").textContent = _isibo + " - Admin";
+      if(_isAdminUrl && _hasAdmin){
+        document.getElementById("topTitle").textContent = "🔐 Admin Control - " + _isibo;
+        document.getElementById("dashTitle").textContent = _isibo + " - Admin";
+      } else {
+        document.getElementById("dashTitle").textContent = _isibo + " - Leader";
+      }
     }
   }catch(e){}
 </script>
@@ -147,7 +153,18 @@ if(isAdminEntry){
   document.getElementById("topTitle").textContent = "🔐 Admin Control - " + isibo;
 }
 function isAdminSession(){
-  return sessionStorage.getItem("abizera_admin_ok")==="1" || localStorage.getItem("abizera_admin_ok")==="1";
+  return sessionStorage.getItem("abizera_admin_ok")==="1";
+}
+function isLeaderSession(){
+  const ok = sessionStorage.getItem("abizera_leader_ok")==="1";
+  const savedIsibo = sessionStorage.getItem("abizera_leader_isibo");
+  return ok && savedIsibo === isibo;
+}
+function saveLeaderSession(){
+  try{ sessionStorage.setItem("abizera_leader_ok","1"); sessionStorage.setItem("abizera_leader_isibo", isibo); }catch(e){}
+  // Clear any old long-life localStorage so it does NOT stay logged in for days
+  try{ localStorage.removeItem("abizera_leader_ok"); localStorage.removeItem("abizera_leader_isibo"); }catch(e){}
+  try{ localStorage.removeItem("abizera_admin_ok"); localStorage.removeItem("abizera_admin_isibo"); }catch(e){}
 }
 function clearAdminSession(){
   try{ sessionStorage.removeItem("abizera_admin_ok"); }catch(e){}
@@ -155,11 +172,18 @@ function clearAdminSession(){
   try{ sessionStorage.removeItem("abizera_admin_isibo"); }catch(e){}
   try{ localStorage.removeItem("abizera_admin_isibo"); }catch(e){}
 }
+function clearLeaderSession(){
+  try{ sessionStorage.removeItem("abizera_leader_ok"); }catch(e){}
+  try{ localStorage.removeItem("abizera_leader_ok"); }catch(e){}
+  try{ sessionStorage.removeItem("abizera_leader_isibo"); }catch(e){}
+  try{ localStorage.removeItem("abizera_leader_isibo"); }catch(e){}
+}
 function lockNow(){
   isLoggedIn = false;
   isAdmin = false;
   selectedMemberId = null;
   clearAdminSession();
+  clearLeaderSession();
   if(hideTimer) clearTimeout(hideTimer);
   if(graceTimer) clearTimeout(graceTimer);
   closePopup();
@@ -171,6 +195,8 @@ function lockNow(){
   window.scrollTo(0,0);
 }
 window.lockImmediate = ()=>{ lockNow(); };
+// Goes out of app > 60s = logout. Refresh is < 60s and focus cancels it, so Refresh stays logged in.
+// NO pagehide lock - pagehide would logout on Refresh.
 function startGrace(){
   if(!isLoggedIn) return;
   if(graceTimer) clearTimeout(graceTimer);
@@ -279,11 +305,14 @@ function checkLoginUI(){
     document.getElementById("dashBox").classList.add("hidden");
   }
 }
-// INSTANT ADMIN: set logged-in BEFORE loading Firestore - no flash
+// INSTANT: Admin or Leader - set logged-in BEFORE loading Firestore - no flash
 if(isAdminEntry && isAdminSession()){
   isAdmin = true;
   isLoggedIn = true;
-  try{ localStorage.setItem("abizera_admin_ok","1"); localStorage.setItem("abizera_admin_isibo", isibo); }catch(e){}
+  checkLoginUI();
+} else if(!isAdminEntry && isLeaderSession()){
+  isAdmin = false;
+  isLoggedIn = true;
   checkLoginUI();
 }
 async function load(){
@@ -313,6 +342,7 @@ window.doLogin = async ()=>{
   if(pass === correct){
     isAdmin = false;
     isLoggedIn = true;
+    saveLeaderSession();
     document.getElementById("err").style.display="none";
     checkLoginUI(); renderAll();
   } else {

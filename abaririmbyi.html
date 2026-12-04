@@ -103,7 +103,7 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
   } else {
     const groups = getMonthGroups(calls);
     let h = `<table>`;
-    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}<th style="background:#fff"></th></tr>`;
@@ -130,7 +130,7 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
   } else {
     const groups = getMonthGroups(acts);
     let h = `<table>`;
-    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}</tr>`;

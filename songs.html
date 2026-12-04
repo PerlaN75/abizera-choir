@@ -61,25 +61,28 @@ let allSongs = [];
 async function loadSongs(){
   try{
     const snap = await getDocs(collection(db, "songs"));
-    if(!snap.empty){
-      allSongs = snap.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
-      renderSongs(allSongs);
-      document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
-      onSnapshot(collection(db, "songs"), (s)=>{
-        allSongs = s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
-        renderSongs(allSongs);
-        document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
-      });
-      return;
-    }
-    const res = await fetch('songs.json');
-    const local = await res.json();
+    let firebaseSongs = snap.docs.map(d=>d.data());
+    let firebaseIds = firebaseSongs.map(s=>s.id);
+    let local = [];
+    try{
+      const res = await fetch('songs.json');
+      local = await res.json();
+    }catch(e){ local = []; }
     for(const s of local){
-      await setDoc(doc(db, "songs", String(s.id)), s);
+      if(!firebaseIds.includes(s.id)){
+        await setDoc(doc(db, "songs", String(s.id)), s);
+        firebaseSongs.push(s);
+        firebaseIds.push(s.id);
+      }
     }
-    allSongs = local;
+    allSongs = firebaseSongs.sort((a,b)=>a.id-b.id);
     renderSongs(allSongs);
     document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
+    onSnapshot(collection(db, "songs"), (s)=>{
+      allSongs = s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+      renderSongs(allSongs);
+      document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
+    });
   }catch(e){
     try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e2){ allSongs = []; }
     renderSongs(allSongs);

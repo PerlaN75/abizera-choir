@@ -103,7 +103,7 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
   } else {
     const groups = getMonthGroups(calls);
     let h = `<table>`;
-    h += `<tr><th class="col-num">No.</th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num"></th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}<th style="background:#fff"></th></tr>`;
@@ -111,7 +111,7 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
       const mi = getMonthInfo(c.date);
       const sep = isMonthStart(calls,i) ? "month-sep" : "";
       return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}</th>`;
-    }).join("")}<th>Total</th></tr>`;
+    }).join("")}<th>Summary</th></tr>`;
     h += members.map((m,idx)=>{
       let x=0,o=0,i2=0,u=0;
       calls.forEach(c=>{const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++;});
@@ -130,7 +130,7 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
   } else {
     const groups = getMonthGroups(acts);
     let h = `<table>`;
-    h += `<tr><th class="col-num">No.</th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num"></th><th class="col-name">Amezi</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}</tr>`;

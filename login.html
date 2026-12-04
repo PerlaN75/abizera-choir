@@ -22,7 +22,6 @@
   .tab.active{background:#FF6A00;color:#fff;border-color:#FF6A00}
   .hidden{display:none}
   .err{color:#E53935;text-align:center;font-weight:800;margin-top:10px;display:none}
-  .admin-badge{background:#0A2A7A;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:900;display:inline-block;margin-bottom:10px}
   .scroll{overflow-x:auto}
   table{border-collapse:collapse;min-width:100%;font-size:14px}
   th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
@@ -64,7 +63,7 @@
   <div id="toast"></div>
   <div id="popupRoot"></div>
   <div class="top-banner"><h1 id="topTitle">🔐 Login - Leader</h1></div><br>
-  <a class="back-btn" href="groups.html" onclick="lockImmediate()">⬅️ Back</a>
+  <a class="back-btn" href="index.html" onclick="lockImmediate()">⬅️ Back</a>
   <div class="box" id="loginBox">
     <h2 id="loginTitle">Login</h2>
     <p style="text-align:center;color:#888;margin-bottom:12px">Leader Only - Enter Leader Password</p>
@@ -74,7 +73,6 @@
   </div>
   <div class="box hidden" id="dashBox">
     <h2 id="dashTitle">Leader</h2>
-    <div style="text-align:center"><span id="roleBadge" class="admin-badge hidden">🔓 Admin Mode - Can Edit Saved Data</span></div>
     <div class="tabs">
       <div class="tab active" id="tabMembers" onclick="showTab('members')">👥<br>Members</div>
       <div class="tab" id="tabCall" onclick="showTab('call')">📅<br>Attendance</div>
@@ -257,7 +255,6 @@ async function load(){
   data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
   renderAll();
   onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
-  // If coming from admin-login.html (already verified), auto-login as Admin
   if(isAdminEntry && sessionStorage.getItem("abizera_admin_ok")==="1"){
     isAdmin = true;
     isLoggedIn = true;
@@ -271,7 +268,6 @@ function checkLoginUI(){
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("dashBox").classList.remove("hidden");
     document.getElementById("dashTitle").textContent = isibo + (isAdmin ? " - Admin" : " - Leader");
-    document.getElementById("roleBadge").classList.toggle("hidden", !isAdmin);
   } else {
     document.getElementById("loginBox").classList.remove("hidden");
     document.getElementById("dashBox").classList.add("hidden");
@@ -288,7 +284,6 @@ window.doLogin = async ()=>{
   }
   const pwData = pwSnap.data();
   const correct = pwData[isibo];
-  // LEADER ONLY - Admin password will NOT work here
   if(pass === correct){
     isAdmin = false;
     isLoggedIn = true;

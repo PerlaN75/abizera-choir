@@ -101,6 +101,21 @@
       <p style="text-align:center;color:#888;font-size:13px">After Save, Leader cannot change. Admin can.</p>
     </div>
   </div>
+<script>
+  // INSTANT: Hide Leader Login immediately if Admin session exists - before Firebase loads
+  try{
+    var _p = new URLSearchParams(location.search);
+    var _isAdminUrl = _p.get("admin") === "1";
+    var _hasAdmin = sessionStorage.getItem("abizera_admin_ok")==="1" || localStorage.getItem("abizera_admin_ok")==="1";
+    if(_isAdminUrl && _hasAdmin){
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("dashBox").classList.remove("hidden");
+      var _isibo = _p.get("isibo") || "Isibo 1";
+      document.getElementById("topTitle").textContent = "🔐 Admin Control - " + _isibo;
+      document.getElementById("dashTitle").textContent = _isibo + " - Admin";
+    }
+  }catch(e){}
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -127,7 +142,7 @@ let hideTimer = null;
 let graceTimer = null;
 const GRACE_MS = 60 * 1000;
 document.getElementById("loginTitle").textContent = isibo + " - Login";
-document.getElementById("dashTitle").textContent = isibo + " - Leader";
+if(!isAdminEntry) document.getElementById("dashTitle").textContent = isibo + " - Leader";
 if(isAdminEntry){
   document.getElementById("topTitle").textContent = "🔐 Admin Control - " + isibo;
 }
@@ -156,7 +171,6 @@ function lockNow(){
   window.scrollTo(0,0);
 }
 window.lockImmediate = ()=>{ lockNow(); };
-// NOTE: NO pagehide/pageshow lock here - pagehide fires on Refresh and would logout Admin before refresh finishes
 function startGrace(){
   if(!isLoggedIn) return;
   if(graceTimer) clearTimeout(graceTimer);
@@ -255,24 +269,6 @@ function getMonthGroups(){
   });
   return groups;
 }
-async function load(){
-  const snap = await getDoc(docRef);
-  if(snap.exists()) data = snap.data();
-  if(!data.members) data.members=[];
-  if(!data.callDates) data.callDates=[];
-  if(!data.activities) data.activities=[];
-  data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; });
-  data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
-  renderAll();
-  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
-  if(isAdminEntry && isAdminSession()){
-    isAdmin = true;
-    isLoggedIn = true;
-    try{ localStorage.setItem("abizera_admin_ok","1"); localStorage.setItem("abizera_admin_isibo", isibo); }catch(e){}
-  }
-  checkLoginUI();
-}
-load();
 function checkLoginUI(){
   if(isLoggedIn){
     document.getElementById("loginBox").classList.add("hidden");
@@ -283,6 +279,26 @@ function checkLoginUI(){
     document.getElementById("dashBox").classList.add("hidden");
   }
 }
+// INSTANT ADMIN: set logged-in BEFORE loading Firestore - no flash
+if(isAdminEntry && isAdminSession()){
+  isAdmin = true;
+  isLoggedIn = true;
+  try{ localStorage.setItem("abizera_admin_ok","1"); localStorage.setItem("abizera_admin_isibo", isibo); }catch(e){}
+  checkLoginUI();
+}
+async function load(){
+  const snap = await getDoc(docRef);
+  if(snap.exists()) data = snap.data();
+  if(!data.members) data.members=[];
+  if(!data.callDates) data.callDates=[];
+  if(!data.activities) data.activities=[];
+  data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; });
+  data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
+  renderAll();
+  onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
+  checkLoginUI();
+}
+load();
 window.doLogin = async ()=>{
   const pass = document.getElementById("password").value;
   if(!pass) return;

@@ -135,6 +135,8 @@ function lockNow(){
   isLoggedIn = false;
   isAdmin = false;
   selectedMemberId = null;
+  sessionStorage.removeItem("abizera_admin_ok");
+  sessionStorage.removeItem("abizera_admin_isibo");
   if(hideTimer) clearTimeout(hideTimer);
   if(graceTimer) clearTimeout(graceTimer);
   closePopup();
@@ -259,7 +261,7 @@ async function load(){
   if(isAdminEntry && sessionStorage.getItem("abizera_admin_ok")==="1"){
     isAdmin = true;
     isLoggedIn = true;
-    sessionStorage.removeItem("abizera_admin_ok");
+    sessionStorage.setItem("abizera_admin_isibo", isibo);
   }
   checkLoginUI();
 }

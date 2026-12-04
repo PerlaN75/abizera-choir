@@ -17,8 +17,10 @@
   table{border-collapse:collapse;min-width:100%;font-size:14px}
   th,td{border:2px solid #FFE0B3;padding:10px 8px;text-align:center;min-width:90px;white-space:nowrap}
   th{background:#0A2A7A;color:#fff}
-  td:first-child,th:first-child{text-align:left;min-width:130px;background:#FFFBF0;font-weight:900;position:sticky;left:0}
-  th:first-child{background:#0A2A7A}
+  .col-num{position:sticky;left:0;z-index:5;min-width:48px !important;width:48px;max-width:48px;text-align:center !important;background:#FFFBF0 !important;font-weight:900}
+  th.col-num{background:#0A2A7A !important;color:#fff !important;z-index:6}
+  .col-name{min-width:150px;text-align:left !important;font-weight:900;background:#FFFBF0}
+  th.col-name{background:#0A2A7A !important;color:#fff !important}
   .month-label{font-size:13px;font-weight:900;letter-spacing:.5px;color:#0A2A7A;padding:10px 4px}
   .month-sep{border-left:4px solid #0A2A7A !important}
 </style>
@@ -74,7 +76,6 @@ function getYear(dateStr){
   const parts = (dateStr||"").split("/");
   return parts[2] || "";
 }
-// Group consecutive items with same Month+Year into 1 header
 function getMonthGroups(items){
   const groups = [];
   items.forEach((item)=>{
@@ -96,25 +97,25 @@ function isMonthStart(items, idx){
 onSnapshot(doc(db,"isibo",isibo), (snap)=>{
   const data = snap.exists() ? snap.data() : {members:[],callDates:[],activities:[]};
   const members=data.members||[], calls=data.callDates||[], acts=data.activities||[];
-  // ATTENDANCE - with shared month header
+  // ATTENDANCE
   if(!calls.length){
     document.getElementById("callTable").innerHTML = "<p style='text-align:center;color:#888'>Nta Call.</p>";
   } else {
     const groups = getMonthGroups(calls);
     let h = `<table>`;
-    h += `<tr><th>Amazina</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}<th style="background:#fff"></th></tr>`;
-    h += `<tr><th>Amazina</th>${calls.map((c,i)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${calls.map((c,i)=>{
       const mi = getMonthInfo(c.date);
       const sep = isMonthStart(calls,i) ? "month-sep" : "";
       return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}</th>`;
     }).join("")}<th>Total</th></tr>`;
-    h += members.map(m=>{
+    h += members.map((m,idx)=>{
       let x=0,o=0,i2=0,u=0;
       calls.forEach(c=>{const v=c.status[m.id]; if(v==="x")x++; if(v==="o")o++; if(v==="i")i2++; if(v==="u")u++;});
-      return `<tr><td>${m.name}</td>${calls.map((c,ci)=>{
+      return `<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${calls.map((c,ci)=>{
         const mi = getMonthInfo(c.date);
         const sep = isMonthStart(calls,ci) ? "month-sep" : "";
         return `<td class="${sep}" style="background:${mi.color}"><b>${c.status[m.id]||""}</b></td>`;
@@ -123,22 +124,22 @@ onSnapshot(doc(db,"isibo",isibo), (snap)=>{
     h += `</table>`;
     document.getElementById("callTable").innerHTML = h;
   }
-  // ACTIVITIES - with shared month header
+  // ACTIVITIES
   if(!acts.length){
     document.getElementById("actTable").innerHTML = "<p style='text-align:center;color:#888'>Nta gikorwa.</p>";
   } else {
     const groups = getMonthGroups(acts);
     let h = `<table>`;
-    h += `<tr><th>Amazina</th>${groups.map((g,gi)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${groups.map((g,gi)=>{
       const sep = gi===0 ? "" : "month-sep";
       return `<th colspan="${g.count}" class="month-label ${sep}" style="background:${g.color}">${g.name} ${g.year}</th>`;
     }).join("")}</tr>`;
-    h += `<tr><th>Amazina</th>${acts.map((a,i)=>{
+    h += `<tr><th class="col-num">No.</th><th class="col-name">Amazina</th>${acts.map((a,i)=>{
       const mi = getMonthInfo(a.date);
       const sep = isMonthStart(acts,i) ? "month-sep" : "";
       return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${a.name}<br>${a.date}</th>`;
     }).join("")}</tr>`;
-    h += members.map(m=>`<tr><td>${m.name}</td>${acts.map((a,ai)=>{
+    h += members.map((m,idx)=>`<tr><td class="col-num">${idx+1}</td><td class="col-name">${m.name}</td>${acts.map((a,ai)=>{
       const mi = getMonthInfo(a.date);
       const sep = isMonthStart(acts,ai) ? "month-sep" : "";
       return `<td class="${sep}" style="background:${mi.color}">${a.values[m.id]||""}</td>`;

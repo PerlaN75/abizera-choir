@@ -131,12 +131,20 @@ document.getElementById("dashTitle").textContent = isibo + " - Leader";
 if(isAdminEntry){
   document.getElementById("topTitle").textContent = "🔐 Admin Control - " + isibo;
 }
+function isAdminSession(){
+  return sessionStorage.getItem("abizera_admin_ok")==="1" || localStorage.getItem("abizera_admin_ok")==="1";
+}
+function clearAdminSession(){
+  try{ sessionStorage.removeItem("abizera_admin_ok"); }catch(e){}
+  try{ localStorage.removeItem("abizera_admin_ok"); }catch(e){}
+  try{ sessionStorage.removeItem("abizera_admin_isibo"); }catch(e){}
+  try{ localStorage.removeItem("abizera_admin_isibo"); }catch(e){}
+}
 function lockNow(){
   isLoggedIn = false;
   isAdmin = false;
   selectedMemberId = null;
-  sessionStorage.removeItem("abizera_admin_ok");
-  sessionStorage.removeItem("abizera_admin_isibo");
+  clearAdminSession();
   if(hideTimer) clearTimeout(hideTimer);
   if(graceTimer) clearTimeout(graceTimer);
   closePopup();
@@ -148,8 +156,7 @@ function lockNow(){
   window.scrollTo(0,0);
 }
 window.lockImmediate = ()=>{ lockNow(); };
-window.addEventListener("pagehide", ()=>{ lockNow(); });
-window.addEventListener("pageshow", (e)=>{ if(e.persisted) lockNow(); });
+// NOTE: NO pagehide/pageshow lock here - pagehide fires on Refresh and would logout Admin before refresh finishes
 function startGrace(){
   if(!isLoggedIn) return;
   if(graceTimer) clearTimeout(graceTimer);
@@ -258,10 +265,10 @@ async function load(){
   data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; });
   renderAll();
   onSnapshot(docRef, (s)=>{ if(s.exists()){ data=s.data(); if(data.callDates) data.callDates.forEach(c=>{ if(c.locked===undefined) c.locked=false; }); if(data.activities) data.activities.forEach(a=>{ if(a.locked===undefined) a.locked=false; }); renderAll(); }});
-  if(isAdminEntry && sessionStorage.getItem("abizera_admin_ok")==="1"){
+  if(isAdminEntry && isAdminSession()){
     isAdmin = true;
     isLoggedIn = true;
-    sessionStorage.setItem("abizera_admin_isibo", isibo);
+    try{ localStorage.setItem("abizera_admin_ok","1"); localStorage.setItem("abizera_admin_isibo", isibo); }catch(e){}
   }
   checkLoginUI();
 }

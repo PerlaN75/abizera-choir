@@ -70,11 +70,14 @@ async function loadSongs(){
       local = await res.json();
     }catch(e){ local = []; }
     for(const s of local){
-      if(!firebaseIds.includes(s.id)){
-        await setDoc(doc(db, "songs", String(s.id)), s);
+      await setDoc(doc(db, "songs", String(s.id)), s);
+      const idx = firebaseSongs.findIndex(f => f.id === s.id);
+      if(idx === -1){
         firebaseSongs.push(s);
-        firebaseIds.push(s.id);
+      } else {
+        firebaseSongs[idx] = s;
       }
+      if(!firebaseIds.includes(s.id)) firebaseIds.push(s.id);
     }
     allSongs = firebaseSongs.sort((a,b)=>a.id-b.id);
     renderSongs(allSongs);

@@ -36,10 +36,10 @@
     color:#0A2A7A;
     line-height:1;
   }
-  /* CAROUSEL AT TOP - DISPLAY ONLY */
+  /* CAROUSEL AT TOP - DISPLAY ONLY, NO DOTS */
   .carousel-wrap{
     position:absolute;
-    top:60px;left:5%;right:5%;
+    top:58px;left:5%;right:5%;
     z-index:3;
   }
   .carousel{
@@ -63,15 +63,12 @@
   .s4{background:linear-gradient(135deg,#E53935,#FF6B6B)}
   .s5{background:linear-gradient(135deg,#FF6B00,#FF9A3D)}
   .s6{background:linear-gradient(135deg,#333,#666)}
-  .carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
-  .carousel-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6)}
-  .carousel-dots span.active{background:#fff;width:22px;border-radius:10px}
 
-  /* PUSHED DOWN CONTENT */
+  /* PUSHED UP - NO BIG SPACE */
   .title{
     position:absolute;
     left:50%;transform:translateX(-50%);
-    top:33%;
+    top:26%;
     width:100%;
     text-align:center;
     z-index:1;
@@ -96,7 +93,7 @@
   }
   .divider{
     position:absolute;
-    left:6%;right:6%;top:43%;
+    left:6%;right:6%;top:36%;
     height:3px;
     background:linear-gradient(90deg, transparent, #FFE97A 20%, #FFFFFF 50%, #FFE97A 80%, transparent);
     border-radius:3px;
@@ -105,8 +102,8 @@
   }
   .links{
     position:absolute;
-    left:6%;top:47%;
-    display:flex;flex-direction:column;gap:19px;
+    left:6%;top:40%;
+    display:flex;flex-direction:column;gap:18px;
     z-index:2;
   }
   .link{
@@ -121,7 +118,7 @@
 <body>
   <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
 
-  <!-- ROTATING CARDS AT TOP - DISPLAY ONLY, NO BUTTONS -->
+  <!-- ROTATING CARDS AT TOP - DISPLAY ONLY, NO DOTS, SLIDE LEFT FOREVER -->
   <div class="carousel-wrap">
     <div class="carousel" id="carousel">
       <div class="carousel-track" id="track">
@@ -131,9 +128,15 @@
         <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
         <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzikurikirane. Itoze kuririmba aho uri hose igihe icyo aricyo cyose</p></div>
         <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
+        <!-- Duplicate for seamless left slide -->
+        <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p></div>
+        <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
+        <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
+        <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
+        <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzikurikirane. Itoze kuririmba aho uri hose igihe icyo aricyo cyose</p></div>
+        <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
       </div>
     </div>
-    <div class="carousel-dots" id="dots"></div>
   </div>
 
   <div class="title"><span>Abizera Choir</span></div>
@@ -173,13 +176,22 @@ const firebaseConfig = {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?v=3');
 }
-// Carousel - 8s, forever, never stops, display only
-let idx=0; const track=document.getElementById('track'); const total=6;
-const dotsEl=document.getElementById('dots');
-for(let i=0;i<total;i++){let d=document.createElement('span'); dotsEl.appendChild(d);}
-function go(i){ idx=i; track.style.transform=`translateX(-${idx*100}%)`; [...dotsEl.children].forEach((d,j)=>d.classList.toggle('active',j===idx)); }
-go(0);
-setInterval(()=>{ go((idx+1)%total); }, 8000);
+// Carousel - 8s, slide LEFT forever, no dots, display only
+let idx=0; const track=document.getElementById('track');
+function goLeft(){
+  idx++;
+  track.style.transition='transform .6s ease';
+  track.style.transform=`translateX(-${idx*100}%)`;
+  if(idx===6){
+    // After slide finishes, jump back to start invisibly, so next slide is still left
+    setTimeout(()=>{
+      track.style.transition='none';
+      track.style.transform='translateX(0%)';
+      idx=0;
+    }, 650);
+  }
+}
+setInterval(goLeft, 8000);
 </script>
 </body>
 </html>

@@ -84,25 +84,6 @@
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
   }
-  .footer{
-    position:absolute;
-    left:50%;transform:translateX(-50%);
-    bottom:18px;
-    width:auto;
-    max-width:92%;
-    padding:8px 18px;
-    text-align:center;
-    font-size:19px;
-    font-weight:800;
-    letter-spacing:0.5px;
-    font-family:Georgia, 'Times New Roman', serif;
-    color:#FFFFFF;
-    background:#0A2A7A;
-    border-radius:30px;
-    box-shadow:0 4px 12px rgba(0,0,0,.45);
-    z-index:10;
-    white-space:nowrap;
-  }
 </style>
 </head>
 <body>
@@ -116,7 +97,6 @@
   <button class="link" onclick="goActivities()">🎞️ Warm Up</button>
   <button class="link" onclick="goChannel()">🎬 Channel</button>
 </div>
-  <div class="footer">ADEPR Shara (Hindurwa)</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -143,7 +123,7 @@ const firebaseConfig = {
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=2');
+  navigator.serviceWorker.register('sw.js?v=3');
 }
 </script>
 </body>

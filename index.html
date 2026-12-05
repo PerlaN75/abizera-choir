@@ -36,10 +36,9 @@
     color:#0A2A7A;
     line-height:1;
   }
-  /* CAROUSEL AT TOP - DISPLAY ONLY, NO DOTS */
   .carousel-wrap{
     position:absolute;
-    top:58px;left:5%;right:5%;
+    top:59px;left:5%;right:5%;
     z-index:3;
   }
   .carousel{
@@ -60,11 +59,9 @@
   .s1{background:linear-gradient(135deg,#0A2A7A,#2A5BFF)}
   .s2{background:linear-gradient(135deg,#8B25FF,#C44DFF)}
   .s3{background:linear-gradient(135deg,#00A651,#00D68F)}
-  .s4{background:linear-gradient(135deg,#E53935,#FF6B6B)}
-  .s5{background:linear-gradient(135deg,#FF6B00,#FF9A3D)}
+  .s4{background:linear-gradient(135deg,#0077B6,#00B4D8)}
+  .s5{background:linear-gradient(135deg,#C2185B,#FF5A8A)}
   .s6{background:linear-gradient(135deg,#333,#666)}
-
-  /* PUSHED UP - NO BIG SPACE */
   .title{
     position:absolute;
     left:50%;transform:translateX(-50%);
@@ -118,7 +115,6 @@
 <body>
   <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
 
-  <!-- ROTATING CARDS AT TOP - DISPLAY ONLY, NO DOTS, SLIDE LEFT FOREVER -->
   <div class="carousel-wrap">
     <div class="carousel" id="carousel">
       <div class="carousel-track" id="track">
@@ -128,7 +124,6 @@
         <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
         <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzikurikirane. Itoze kuririmba aho uri hose igihe icyo aricyo cyose</p></div>
         <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
-        <!-- Duplicate for seamless left slide -->
         <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p></div>
         <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
         <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
@@ -176,14 +171,12 @@ const firebaseConfig = {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?v=3');
 }
-// Carousel - 8s, slide LEFT forever, no dots, display only
 let idx=0; const track=document.getElementById('track');
 function goLeft(){
   idx++;
   track.style.transition='transform .6s ease';
   track.style.transform=`translateX(-${idx*100}%)`;
   if(idx===6){
-    // After slide finishes, jump back to start invisibly, so next slide is still left
     setTimeout(()=>{
       track.style.transition='none';
       track.style.transform='translateX(0%)';

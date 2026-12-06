@@ -2,7 +2,7 @@
 <html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Abizera Choir - ADEPR Shara</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
-  html,body{height:100%;overflow:hidden}
+  html,body{height:100%;height:100dvh;overflow:hidden}
   body{
     background:url('orange.jpg') center center / cover no-repeat;
     background-color:#ff6a00;
@@ -22,6 +22,7 @@
     position:absolute;
     top:0;left:0;right:0;
     padding:10px 10px 9px;
+    padding-top:calc(10px + env(safe-area-inset-top, 0px));
     background:#FFF8D6;
     background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);
     box-shadow:0 2px 8px rgba(0,0,0,.35);
@@ -112,14 +113,16 @@
     padding:0;
   }
   .footer{
-    position:absolute;
-    left:0;right:0;bottom:14px;
+    position:fixed;
+    left:0;right:0;
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 28px);
     text-align:center;
-    z-index:2;
+    z-index:10;
     font-size:17px;
     font-weight:900;
     color:#FFE600;
     text-shadow:0 2px 0 rgba(0,0,0,.6), 0 3px 0 rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.6);
+    pointer-events:none;
   }
 </style>
 </head>

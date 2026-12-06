@@ -102,7 +102,6 @@
     </div>
   </div>
 <script>
-  // INSTANT: sessionStorage ONLY - survives Refresh, dies when tab/app closed
   try{
     var _p = new URLSearchParams(location.search);
     var _isibo = _p.get("isibo") || "Isibo 1";
@@ -147,6 +146,12 @@ let selectedMemberId = null;
 let hideTimer = null;
 let graceTimer = null;
 const GRACE_MS = 60 * 1000;
+// FIX: Single truth for Admin - URL must be admin=1 AND admin session must exist.
+// Never trust stale isAdmin variable alone.
+function getIsAdmin(){
+  return isAdminEntry && sessionStorage.getItem("abizera_admin_ok")==="1";
+}
+function syncAdminFlag(){ isAdmin = getIsAdmin(); }
 document.getElementById("loginTitle").textContent = isibo + " - Login";
 if(!isAdminEntry) document.getElementById("dashTitle").textContent = isibo + " - Leader";
 if(isAdminEntry){
@@ -162,7 +167,6 @@ function isLeaderSession(){
 }
 function saveLeaderSession(){
   try{ sessionStorage.setItem("abizera_leader_ok","1"); sessionStorage.setItem("abizera_leader_isibo", isibo); }catch(e){}
-  // Clear any old long-life localStorage so it does NOT stay logged in for days
   try{ localStorage.removeItem("abizera_leader_ok"); localStorage.removeItem("abizera_leader_isibo"); }catch(e){}
   try{ localStorage.removeItem("abizera_admin_ok"); localStorage.removeItem("abizera_admin_isibo"); }catch(e){}
 }
@@ -195,8 +199,6 @@ function lockNow(){
   window.scrollTo(0,0);
 }
 window.lockImmediate = ()=>{ lockNow(); };
-// Goes out of app > 60s = logout. Refresh is < 60s and focus cancels it, so Refresh stays logged in.
-// NO pagehide lock - pagehide would logout on Refresh.
 function startGrace(){
   if(!isLoggedIn) return;
   if(graceTimer) clearTimeout(graceTimer);
@@ -296,6 +298,7 @@ function getMonthGroups(){
   return groups;
 }
 function checkLoginUI(){
+  syncAdminFlag();
   if(isLoggedIn){
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("dashBox").classList.remove("hidden");
@@ -305,7 +308,6 @@ function checkLoginUI(){
     document.getElementById("dashBox").classList.add("hidden");
   }
 }
-// INSTANT: Admin or Leader - set logged-in BEFORE loading Firestore - no flash
 if(isAdminEntry && isAdminSession()){
   isAdmin = true;
   isLoggedIn = true;
@@ -340,6 +342,8 @@ window.doLogin = async ()=>{
   const pwData = pwSnap.data();
   const correct = pwData[isibo];
   if(pass === correct){
+    // FIX: Leader login must kill any old Admin session in this tab
+    clearAdminSession();
     isAdmin = false;
     isLoggedIn = true;
     saveLeaderSession();
@@ -422,16 +426,21 @@ window.addCallDate = async ()=>{
   await saveAll(); renderAll(); showToast("✅ Date added");
 };
 window.deleteCallDate = async (idx)=>{
+  syncAdminFlag();
   const c = data.callDates[idx];
   if(!c) return;
-  if(c.locked && !isAdmin){ return; }
+  // FIX: HARD LOCK - Saved date can NEVER be deleted by Leader, even if last
+  if(c.locked && !isAdmin){ showToast("🔒 Saved - Only Admin can delete", true); return; }
   if(!isAdmin && idx !== data.callDates.length-1){ showToast("Only last date can be deleted", true); return; }
+  // Extra safety: Leader can only delete UNSAVED date
+  if(!isAdmin && c.locked){ showToast("🔒 Saved - Only Admin can delete", true); return; }
   const ok = await showConfirm("🗑️ Delete this date?", c.date + (isAdmin ? "<br>Admin: This is a SAVED date. Delete anyway?" : "<br>Only this last date will be deleted."));
   if(!ok) return;
   data.callDates.splice(idx,1); await saveAll(); renderAll(); showToast("🗑️ Date deleted");
 };
 const CYCLE = ["","x","o","i","u"];
 window.tapCall = (dateIdx, memberId)=>{
+  syncAdminFlag();
   const c = data.callDates[dateIdx];
   if(c && c.locked && !isAdmin){ return; }
   const st = c.status;
@@ -450,14 +459,17 @@ window.addActivityCol = async ()=>{
   await saveAll(); renderAll(); showToast("✅ Activity added");
 };
 window.deleteActCol = async (id)=>{
+  syncAdminFlag();
   const a=data.activities.find(x=>x.id===id);
   if(!a) return;
-  if(a.locked && !isAdmin){ return; }
+  // FIX: HARD LOCK - Saved activity can NEVER be deleted by Leader
+  if(a.locked && !isAdmin){ showToast("🔒 Saved - Only Admin can delete", true); return; }
   const ok = await showConfirm("🗑️ Delete this activity?", a.name + (isAdmin && a.locked ? "<br>Admin: This is a SAVED activity. Delete anyway?" : ""));
   if(!ok) return;
   data.activities=data.activities.filter(x=>x.id!==id); await saveAll(); renderAll(); showToast("🗑️ Activity deleted");
 };
 window.editActCell = (actId, memberId, el)=>{
+  syncAdminFlag();
   const a=data.activities.find(x=>x.id===actId);
   if(a && a.locked && !isAdmin) return;
   a.values[memberId]=el.value;
@@ -494,6 +506,7 @@ window.toggleMember = (id)=>{
   }, 5000);
 };
 function renderCall(){
+  syncAdminFlag();
   if(!data.callDates.length){ document.getElementById("callTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No Attendance yet. Add a Date.</p>"; return; }
   const groups = getMonthGroups();
   const lastIdx = data.callDates.length - 1;
@@ -507,6 +520,7 @@ function renderCall(){
     const sep = isMonthStart(i) ? "month-sep" : "";
     const isLast = i === lastIdx;
     const lockTag = c.locked ? `<span class="locked-tag">🔒 Saved${isAdmin ? " - Admin can edit" : ""}</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;
+    // FIX: Delete button - Admin always, Leader ONLY if last AND NOT locked
     const delBtn = (isAdmin || (isLast && !c.locked)) ? `<span class="del" onclick="deleteCallDate(${i})">🗑️ Delete</span>` : ``;
     return `<th class="${sep}" style="background:${mi.color};color:#0A2A7A">${c.date}${lockTag}${delBtn}</th>`;
   }).join("")}<th>Summary</th></tr>`;
@@ -524,6 +538,7 @@ function renderCall(){
   document.getElementById("callTable").innerHTML=h;
 }
 function renderActs(){
+  syncAdminFlag();
   if(!data.activities.length){ document.getElementById("actTable").innerHTML="<p style='text-align:center;color:#888;padding:12px'>No activity yet. Add an Activity.</p>"; return; }
   let h=`<table class="act-table"><tr><th class="col-num">No.</th><th class="col-name">Names</th>${data.activities.map(a=>{
     const lockTag = a.locked ? `<span class="locked-tag">🔒 Saved${isAdmin ? " - Admin can edit" : ""}</span>` : `<span class="locked-tag" style="color:#2E9E5B">✏️ Not saved</span>`;

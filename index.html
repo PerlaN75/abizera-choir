@@ -10,14 +10,17 @@
 <link rel="apple-touch-icon" href="AC.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;outline:none}
   html,body{height:100%;height:100dvh;overflow:hidden}
   body{
     background:url('orange.jpg') center center / cover no-repeat;
     background-color:#ff6a00;
     min-height:100vh;min-height:100dvh;
     position:relative;
+    -webkit-tap-highlight-color:transparent;
   }
+  button{ -webkit-tap-highlight-color:transparent; outline:none; background:none; border:none; }
+  button:focus, button:active, .link:focus, .link:active{ outline:none !important; background:transparent !important; box-shadow:none !important; -webkit-tap-highlight-color:transparent; }
   .verse-bar{
     position:fixed;
     top:0;left:0;right:0;
@@ -113,11 +116,13 @@
     text-align:left;cursor:pointer;
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
   }
   .footer{
     position:fixed;
     left:0;right:0;
-    bottom:calc(env(safe-area-inset-bottom, 0px) + 26px);
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 25px);
     text-align:center;
     z-index:20;
     font-size:17px;

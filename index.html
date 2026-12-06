@@ -115,7 +115,7 @@
   .footer{
     position:fixed;
     left:0;right:0;
-    bottom:calc(env(safe-area-inset-bottom, 0px) + 28px);
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 26px);
     text-align:center;
     z-index:10;
     font-size:17px;
@@ -136,70 +136,4 @@
         <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
         <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
         <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
-        <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzikurikirane. Itoze kuririmba aho uri hose igihe icyo aricyo cyose</p></div>
-        <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
-        <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>
-        <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
-        <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
-        <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
-        <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzikurikirane. Itoze kuririmba aho uri hose igihe icyo aricyo cyose</p></div>
-        <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="title"><span>Abizera Choir</span></div>
-  <div class="divider"></div>
-  <div class="links">
-  <button class="link" onclick="goAdmin()">♻️ Admin</button>
-  <button class="link" onclick="goGroups()">📚 Amasibo</button>
-  <button class="link" onclick="goSongs()">🎤 Songs</button>
-  <button class="link" onclick="goActivities()">🎞️ Warm Up</button>
-  <button class="link" onclick="goChannel()">🎬 Channel</button>
-</div>
-  <div class="footer">ADEPR Shara (Hindurwa)</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
-  authDomain: "abizera-choir.firebaseapp.com",
-  projectId: "abizera-choir",
-  storageBucket: "abizera-choir.firebasestorage.app",
-  messagingSenderId: "688496691738",
-  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3",
-  measurementId: "G-E5C5RR89RV"
-};
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  window.db = db;
-  window.getDocs = getDocs;
-  window.collection = collection;
-  window.goAdmin = () => { window.location.href = "admin_login.html"; }
-  window.goGroups = () => { window.location.href = "groups.html"; }
-  window.goSongs = () => { window.location.href = "songs.html"; }
-  window.goActivities = () => { window.location.href = "warmup.html"; }
-  window.goChannel = () => { window.location.href = "channel.html"; }
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=3');
-}
-let idx=0; const track=document.getElementById('track');
-function goLeft(){
-  idx++;
-  track.style.transition='transform .6s ease';
-  track.style.transform=`translateX(-${idx*100}%)`;
-  if(idx===6){
-    setTimeout(()=>{
-      track.style.transition='none';
-      track.style.transform='translateX(0%)';
-      idx=0;
-    }, 650);
-  }
-}
-setInterval(goLeft, 8000);
-</script>
-</body>
-</html>
+        <div class="carousel-slide s5"><h2>🎞️ Warm Up</h2><p>Reba izo video neza uzik

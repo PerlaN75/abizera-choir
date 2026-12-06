@@ -10,17 +10,52 @@
 <link rel="apple-touch-icon" href="AC.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;outline:none}
-  html,body{height:100%;height:100dvh;overflow:hidden}
+  *{
+    margin:0;padding:0;box-sizing:border-box;
+    font-family:'Nunito','Segoe UI',system-ui,sans-serif;
+    -webkit-tap-highlight-color:rgba(0,0,0,0) !important;
+    -webkit-tap-highlight-color:transparent !important;
+    tap-highlight-color:transparent;
+    outline:none !important;
+    -webkit-touch-callout:none !important;
+  }
+  *::selection, *::-moz-selection{ background:transparent !important; color:inherit; }
+  *::before, *::after{ -webkit-tap-highlight-color:transparent !important; }
+  html,body{
+    height:100%;height:100dvh;overflow:hidden;
+    -webkit-tap-highlight-color:transparent !important;
+    touch-action:manipulation;
+    -webkit-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+  }
   body{
     background:url('orange.jpg') center center / cover no-repeat;
     background-color:#ff6a00;
     min-height:100vh;min-height:100dvh;
     position:relative;
-    -webkit-tap-highlight-color:transparent;
   }
-  button{ -webkit-tap-highlight-color:transparent; outline:none; background:none; border:none; }
-  button:focus, button:active, .link:focus, .link:active{ outline:none !important; background:transparent !important; box-shadow:none !important; -webkit-tap-highlight-color:transparent; }
+  button, a, .link{
+    -webkit-tap-highlight-color:transparent !important;
+    outline:none !important;
+    background:transparent !important;
+    border:none;
+    -webkit-user-select:none; user-select:none;
+    touch-action:manipulation;
+  }
+  button:focus, button:active, button:focus-visible,
+  a:focus, a:active, a:focus-visible,
+  .link:focus, .link:active, .link:focus-visible{
+    outline:none !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    -webkit-tap-highlight-color:transparent !important;
+    transform:none !important;
+    translate:0 0 !important;
+    filter:none !important;
+    opacity:1 !important;
+    color:#fff !important;
+    -webkit-text-fill-color:#fff !important;
+  }
   .verse-bar{
     position:fixed;
     top:0;left:0;right:0;
@@ -116,8 +151,6 @@
     text-align:left;cursor:pointer;
     text-shadow:0 2px 0 rgba(0,0,0,.25), 0 4px 12px rgba(0,0,0,.45);
     padding:0;
-    -webkit-tap-highlight-color:transparent;
-    user-select:none;
   }
   .footer{
     position:fixed;
@@ -193,6 +226,10 @@ const firebaseConfig = {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?v=4');
 }
+// Kill long-press / context popup + blue selection everywhere
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('selectstart', e => e.preventDefault());
+document.addEventListener('dragstart', e => e.preventDefault());
 let idx=0; const track=document.getElementById('track');
 function goLeft(){
   idx++;

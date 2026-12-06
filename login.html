@@ -381,6 +381,7 @@ window.addMember = async ()=>{
   const p=document.getElementById("newPhone").value.trim();
   if(!n) { showToast("Please enter a name first", true); return; }
   data.members.push({id:Date.now(),name:n,phone:p});
+  data.members.sort((a,b)=>(a.name||"").localeCompare(b.name||"", 'rw'));
   document.getElementById("newName").value=""; document.getElementById("newPhone").value="";
   await saveAll(); renderAll(); showToast("✅ Added");
 };
@@ -391,6 +392,7 @@ window.editMember = async (id)=>{
   if(!res) return;
   if(!res.name){ showToast("Name cannot be empty", true); return; }
   m.name = res.name; m.phone = res.phone;
+  data.members.sort((a,b)=>(a.name||"").localeCompare(b.name||"", 'rw'));
   selectedMemberId = null;
   if(hideTimer) clearTimeout(hideTimer);
   await saveAll(); renderAll(); showToast("✅ Updated");
@@ -539,7 +541,7 @@ function renderActs(){
   document.getElementById("actTable").innerHTML=h;
   setTimeout(()=>{ document.querySelectorAll(".act-input").forEach(el=>{ el.style.height="auto"; el.style.height=(el.scrollHeight)+"px"; }); },50);
 }
-function renderAll(){ renderMembers(); renderCall(); renderActs(); }
+function renderAll(){ data.members.sort((a,b)=>(a.name||"").localeCompare(b.name||"", 'rw')); renderMembers(); renderCall(); renderActs(); }
 </script>
 </body>
 </html>

@@ -237,13 +237,13 @@ const firebaseConfig = {
   window.collection = collection;
   window.goAdmin = () => { window.location.href = "admin_login.html"; }
   window.goGroups = () => { window.location.href = "groups.html"; }
-  window.goSongs = () => { window.location.href = "songs.html"; }
+  window.goSongs = () => { window.location.href = "songs.html?v=3"; }
   window.goActivities = () => { window.location.href = "warmup.html"; }
   window.goChannel = () => { window.location.href = "channel.html"; }
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=7');
+  navigator.serviceWorker.register('sw.js?v=8');
 }
 // Lock podium size once - never let Chrome resize it on refresh
 (function(){

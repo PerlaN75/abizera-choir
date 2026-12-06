@@ -58,38 +58,52 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 let allSongs = [];
+let localSongs = [];
 
 async function loadSongs(){
   try{
     const snap = await getDocs(collection(db, "songs"));
     let firebaseSongs = snap.docs.map(d=>d.data());
-    allSongs = firebaseSongs.sort((a,b)=>a.id-b.id);
+
+    // Load local 70
+    try{
+      const res = await fetch('songs.json');
+      localSongs = await res.json();
+    }catch(e){ localSongs = []; }
+
+    // MERGE - local wins, no duplicates by id
+    const mergedMap = new Map();
+    firebaseSongs.forEach(s => mergedMap.set(String(s.id), s));
+    localSongs.forEach(s => mergedMap.set(String(s.id), s));
+    allSongs = [...mergedMap.values()].sort((a,b)=>a.id-b.id);
+
     renderSongs(allSongs);
     document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
 
     onSnapshot(collection(db, "songs"), (s)=>{
-      allSongs = s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);
+      const fb = s.docs.map(d=>d.data());
+      const m = new Map();
+      fb.forEach(x => m.set(String(x.id), x));
+      localSongs.forEach(x => m.set(String(x.id), x));
+      allSongs = [...m.values()].sort((a,b)=>a.id-b.id);
       renderSongs(allSongs);
       document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
     });
 
-    // Sync in background - don't block display
+    // Sync in background - one by one, so 1 bad song doesn't block others
     try{
-      const res = await fetch('songs.json');
-      const local = await res.json();
-      const firebaseMap = new Map(firebaseSongs.map(s=>[s.id, s]));
-      const toUpdate = local.filter(s => {
-        const old = firebaseMap.get(s.id);
-        return !old || JSON.stringify(old) !== JSON.stringify(s);
-      });
-      if(toUpdate.length > 0){
-        await Promise.all(toUpdate.map(s => setDoc(doc(db, "songs", String(s.id)), s)));
-        console.log('Updated', toUpdate.length, 'songs');
+      const firebaseMap = new Map(firebaseSongs.map(s=>[String(s.id), s]));
+      for(const s of localSongs){
+        const old = firebaseMap.get(String(s.id));
+        if(!old || JSON.stringify(old) !== JSON.stringify(s)){
+          try{ await setDoc(doc(db, "songs", String(s.id)), s); }
+          catch(e){ console.log('skip song', s.id, e.message); }
+        }
       }
     }catch(e){ console.log('sync error', e); }
 
   }catch(e){
-    try{ const res = await fetch('songs.json'); allSongs = await res.json(); }catch(e2){ allSongs = []; }
+    try{ const res = await fetch('songs.json'); allSongs = await res.json(); localSongs = allSongs; }catch(e2){ allSongs = []; }
     renderSongs(allSongs);
     document.getElementById('count').textContent = 'Indirimbo: ' + allSongs.length;
   }

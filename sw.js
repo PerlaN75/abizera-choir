@@ -1,11 +1,11 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('abizera-v11').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg'])));
+  e.waitUntil(caches.open('abizera-v12').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg'])));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== 'abizera-v11').map(k => caches.delete(k))
+    keys.filter(k => k !== 'abizera-v12').map(k => caches.delete(k))
   )));
   self.clients.claim();
 });
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request, { cache: 'no-store' }));
     return;
   }
-  // FIX: Never cache index.html - always fresh, so font / move up / shake fix shows immediately
+  // Never cache index.html - always fresh, so font / move up / shake fix shows immediately
   if (e.request.url.includes('index.html') || e.request.url.endsWith('/') || e.request.url.endsWith('.web.app') || e.request.url.endsWith('abizera-choir.firebaseapp.com')) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
     return;

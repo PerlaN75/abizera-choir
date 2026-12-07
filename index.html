@@ -9,6 +9,8 @@
 <link rel="icon" href="AC.jpg">
 <link rel="apple-touch-icon" href="AC.jpg">
 <link rel="preload" as="image" href="orange.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent!important;outline:none!important;-webkit-touch-callout:none!important}
@@ -17,7 +19,7 @@
 html,body{height:calc(var(--vh,1vh) * 100);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 html{position:fixed;inset:0;width:100%;background:#ff6a00}
 body{position:fixed;inset:0;width:100%;background:#ff6a00;overflow:hidden}
-.bg{position:fixed;top:0;left:0;width:100%;height:calc(var(--vh,1vh) * 100);object-fit:cover;object-position:top center;z-index:0;pointer-events:none}
+.bg{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:calc(var(--vh,1vh) * 100);object-fit:cover;object-position:bottom center;z-index:0;pointer-events:none}
 button,a,.link{-webkit-tap-highlight-color:transparent!important;outline:none!important;background:transparent!important;border:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:none!important;background:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .verse-bar{position:fixed;top:0;left:0;right:0;min-height:48px;padding:10px 10px 9px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center;z-index:30}
@@ -39,8 +41,8 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .title{position:fixed;left:50%;transform:translateX(-50%);top:223px;width:100%;text-align:center;z-index:20;white-space:nowrap;pointer-events:none}
 .title span{font-size:clamp(38px,13.5vw,56px);font-weight:900;color:#0A2A7A;letter-spacing:-1px;-webkit-text-stroke:2px #FFF;text-shadow:0 1px 0 #FFF3B0,0 2px 0 #FFE97A,0 3px 0 #FFD93B,0 4px 0 #F5B800,0 5px 0 #D99600,0 6px 0 #B57A00,0 7px 0 #8F5E00,0 8px 0 #6B4300,0 12px 20px rgba(0,0,0,.55)}
 .divider{position:fixed;left:6%;right:6%;top:300px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:20;pointer-events:none}
-.links{position:fixed;left:6%;top:330px;display:flex;flex-direction:column;gap:14px;z-index:20}
-.link{background:none;border:none;font-size:clamp(23px,7.5vw,29px);font-weight:900;color:#fff;text-align:left;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.45);padding:0}
+.links{position:fixed;left:6%;top:330px;display:flex;flex-direction:column;gap:10px;z-index:20}
+.link{background:none;border:none;height:38px;min-height:38px;max-height:38px;line-height:38px;font-size:clamp(23px,7.5vw,29px);font-weight:900;color:#fff;text-align:left;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.45);padding:0;overflow:hidden;white-space:nowrap}
 .wishes-wrap{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 -2px 8px rgba(0,0,0,.35);padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none}
 .wishes-tree{font-size:clamp(32px,10vw,42px);line-height:1;position:relative;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .tiny-star{position:absolute;color:#C49000;text-shadow:0 0 3px #fff,0 0 5px #FFD700;animation:blink 1s steps(1) infinite;line-height:1}
@@ -53,12 +55,12 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .newyear .gr{color:#0A7A42}.newyear .g2{color:#9A6B00}
 @media(max-width:340px){.carousel-wrap{left:4%;right:4%}.links{left:5%;gap:10px}.wishes-tree{font-size:30px}}
 @media(min-width:431px){.carousel-wrap{left:50%;transform:translateX(-50%);width:min(430px,90vw);right:auto}.footer,.title,.divider{max-width:430px;left:50%;transform:translateX(-50%)}.links{left:50%;transform:translateX(-215px)}.wishes-wrap{left:50%;right:auto;transform:translateX(-50%);width:430px}}
-@media(max-height:600px){.footer{top:175px}.title{top:205px}.divider{top:275px}.links{top:300px;gap:8px}.link{font-size:clamp(19px,6vw,23px)}.wishes-tree{font-size:28px}}
-@media(min-height:800px){.links{gap:20px}}
+@media(max-height:600px){.footer{top:175px}.title{top:205px}.divider{top:275px}.links{top:300px;gap:8px}.link{font-size:clamp(19px,6vw,23px);height:32px;min-height:32px;max-height:32px;line-height:32px}.wishes-tree{font-size:28px}}
+@media(min-height:800px){.links{gap:10px}}
 </style>
 </head>
 <body>
-<img class="bg" src="orange.jpg" alt="" draggable="false">
+<img class="bg" src="orange.jpg" alt="" draggable="false" fetchpriority="high" decoding="async" width="1080" height="1920">
 <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
 <div class="carousel-wrap"><div class="carousel" id="carousel"><div class="carousel-track" id="track">
 <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>
@@ -103,9 +105,8 @@ window.goActivities=()=>{window.location.href="warmup.html"};
 window.goChannel=()=>{window.location.href="channel.html"};
 </script>
 <script>
-// LOCK HEIGHT ONCE - do NOT update on resize / toolbar hide / refresh. This stops the shake.
 if(!window.__vhLocked){window.__vhLocked=window.innerHeight;document.documentElement.style.setProperty('--vh',(window.__vhLocked*0.01)+'px');}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=12');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=13');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());

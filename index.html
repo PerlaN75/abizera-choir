@@ -19,7 +19,7 @@
 html,body{height:calc(var(--vh,1vh) * 100);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 html{position:fixed;inset:0;width:100%;background:#ff6a00}
 body{position:fixed;inset:0;width:100%;background:#ff6a00;overflow:hidden}
-.bg{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:calc(var(--vh,1vh) * 100);object-fit:cover;object-position:bottom center;z-index:0;pointer-events:none}
+.bg{position:fixed;left:0;right:0;bottom:-20px;top:auto;width:100%;height:calc(var(--vh,1vh) * 100 + 40px);background:#ff6a00 url('orange.jpg') bottom center / cover no-repeat;z-index:0;pointer-events:none}
 button,a,.link{-webkit-tap-highlight-color:transparent!important;outline:none!important;background:transparent!important;border:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:none!important;background:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .verse-bar{position:fixed;top:0;left:0;right:0;min-height:48px;padding:10px 10px 9px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center;z-index:30}
@@ -60,7 +60,7 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 </style>
 </head>
 <body>
-<img class="bg" src="orange.jpg" alt="" draggable="false" fetchpriority="high" decoding="async" width="1080" height="1920">
+<div class="bg" aria-hidden="true"></div>
 <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
 <div class="carousel-wrap"><div class="carousel" id="carousel"><div class="carousel-track" id="track">
 <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>

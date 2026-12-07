@@ -2,7 +2,7 @@
 <html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Amasibo - Abizera Choir</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FF9A3D">
@@ -11,54 +11,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
-  body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;padding-bottom:30px}
-  .home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
-  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:58px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-  .top-banner h1{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
-  .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:16px}
-  .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px}
+  body{background:linear-gradient(180deg,#FFE0B3 0%,#FFD194 45%,#FFC78A 100%);min-height:100vh;min-height:100dvh;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+  .home-btn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-size:clamp(16px,4.5vw,18px);font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
+  .top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:calc(58px + env(safe-area-inset-top,0px)) 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .top-banner h1{font-size:clamp(24px,7.5vw,30px);font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:clamp(13px,4vw,16px);padding:0 8px}
+  .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px;font-size:clamp(14px,4vw,16px)}
   .group-list{margin:0 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
-  .group-item{width:40%;background:#FF6A00;border-radius:14px;padding:18px 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;justify-content:center;align-items:center;text-align:center}
-  .group-item b{font-family:'Poppins',sans-serif;font-size:22px;font-weight:800;color:#fff}
+  .group-item{width:40%;background:#FF6A00;border-radius:14px;padding:clamp(14px,4.5vw,18px) 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;justify-content:center;align-items:center;text-align:center}
+  .group-item b{font-family:'Poppins',sans-serif;font-size:clamp(19px,5.5vw,22px);font-weight:800;color:#fff}
   .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-  .detail h2{font-size:20px;color:#0A2A7A;margin-bottom:14px;text-align:center}
+  .detail h2{font-size:clamp(18px,5vw,20px);color:#0A2A7A;margin-bottom:14px;text-align:center}
   .two-cards{display:flex;gap:14px;justify-content:center}
-  .square-card{flex:1;aspect-ratio:1/1;max-width:160px;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}
-  .square-card .emoji{font-size:40px}
-  .square-card b{font-size:17px;color:#E67E00}
-  .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:17px;margin-bottom:14px;cursor:pointer}
+  .square-card{flex:1;aspect-ratio:1/1;max-width:160px;min-width:0;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:10px}
+  .square-card .emoji{font-size:clamp(32px,10vw,40px)}
+  .square-card b{font-size:clamp(15px,4.5vw,17px);color:#E67E00}
+  .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);margin-bottom:14px;cursor:pointer}
+  @media(max-width:340px){.group-list{margin:0 12px}.detail{margin:14px 12px;padding:16px 12px}.two-cards{gap:10px}.square-card{gap:6px}}
+  @media(min-width:431px){.top-banner,.group-list,.detail{max-width:430px;margin-left:auto;margin-right:auto}.home-btn{left:calc(50% - 215px + 12px)}}
 </style>
 </head>
 <body>
   <a class="home-btn" href="index.html">🏠 Home</a>
   <div class="top-banner"><h1>📚 Amasibo</h1><p>Abizera Choir - ADEPR Shara (Hindurwa)</p></div>
-
   <div id="listView">
     <div class="count">Amasibo: 6</div>
     <div class="group-list" id="groupList"></div>
   </div>
-
   <div class="detail" id="detailView">
     <button class="back-btn" onclick="goBack()">⬅️ Back</button>
     <h2 id="detailTitle"></h2>
-
     <div class="two-cards">
       <div class="square-card" onclick="goToPage('login.html')">
         <div class="emoji">🔐</div>
         <b>Login</b>
       </div>
-
       <div class="square-card" onclick="goToPage('abaririmbyi.html')">
         <div class="emoji">🎤</div>
         <b>Abaririmbyi</b>
       </div>
     </div>
   </div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
  const firebaseConfig = {
   apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
@@ -70,17 +66,14 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 const GROUP_NAMES = ["Isibo 1","Isibo 2","Isibo 3","Isibo 4","Isibo 5","Isibo 6"];
 let current = null;
-
 function renderList(){
   document.getElementById('groupList').innerHTML = GROUP_NAMES.map(n=>`
     <div class="group-item" onclick="openGroup('${n}')">
       <b>${n}</b>
     </div>`).join('');
 }
-
 window.openGroup = function(name){
   current = name;
   document.getElementById('listView').style.display='none';
@@ -88,21 +81,18 @@ window.openGroup = function(name){
   document.getElementById('detailTitle').textContent = name;
   window.scrollTo(0,0);
 };
-
 window.goToPage = function(page){
   window.location.href = page + "?isibo=" + encodeURIComponent(current);
 };
-
 window.goBack = function(){
   document.getElementById('detailView').style.display='none';
   document.getElementById('listView').style.display='block';
 };
-
 renderList();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=3');
+  navigator.serviceWorker.register('sw.js?v=11');
 }
 </script>
 </body>

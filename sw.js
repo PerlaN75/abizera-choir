@@ -1,11 +1,11 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('abizera-v12').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg'])));
+  e.waitUntil(caches.open('abizera-v13').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg','./orange.jpg'])));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== 'abizera-v12').map(k => caches.delete(k))
+    keys.filter(k => k !== 'abizera-v13').map(k => caches.delete(k))
   )));
   self.clients.claim();
 });

@@ -23,7 +23,6 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
 .status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
-/* Custom dropdown - replaces native select */
 .custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
 .select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .select-btn.open{border-color:#0A2A7A}
@@ -37,7 +36,6 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .select-option.selected{background:#FFFBF0;color:#0A2A7A}
 .select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
 .select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
-/* Playlist editor - inside same file */
 .play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
 .row{display:flex;gap:8px;margin-bottom:8px}
 .row .num{width:70px}.row .key{width:80px}.row .title{flex:1}
@@ -46,11 +44,10 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6}
 .item b{color:#0A2A7A;cursor:pointer;flex:1}
 .item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
+.section-title{font-weight:900;color:#0A2A7A;text-align:left;margin:18px 0 6px;font-size:16px}
 </style>
 </head>
 <body>
-
-<!-- VIEW 1: LOGIN -->
 <div class="box" id="loginBox">
 <h2>🔐 Admin Login ONLY</h2>
 <p>Admin Only - Choose Isibo to Control</p>
@@ -72,16 +69,18 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <a class="back" href="index.html">⬅️ Back to Home</a>
 </div>
 
-<!-- VIEW 2: PLAYLIST EDITOR - same file, hidden first -->
 <div class="box" id="playlistBox" style="display:none">
 <h2>🎵 Admin Playlist</h2>
 <p>Admin Only - Add Sunday Songs</p>
 <label class="play-label">Itariki - Ku wa</label>
 <input type="date" id="date">
-<label class="play-label">Indirimbo</label>
+<div class="section-title">Indirimbo</div>
 <div id="rows"></div>
 <button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
-<button class="btn" type="button" onclick="savePlaylist()" style="margin-top:10px">Save Playlist</button>
+<div class="section-title">Chorus</div>
+<div id="chorusRows"></div>
+<button class="btn2" type="button" onclick="addChorusRow()">+ Add Chorus Song</button>
+<button class="btn" type="button" onclick="savePlaylist()" style="margin-top:14px">Save Playlist</button>
 <div class="status" id="status"></div>
 <div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
 <a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
@@ -119,11 +118,13 @@ function backToLogin(){
   document.getElementById("loginBox").style.display="block";
   window.scrollTo(0,0);
 }
-function addRow(num='',title='',key=''){
+function makeRow(num='',title='',key=''){
   const d=document.createElement('div');d.className='row';
   d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`;
-  document.getElementById('rows').appendChild(d);
+  return d;
 }
+function addRow(num='',title='',key=''){ document.getElementById('rows').appendChild(makeRow(num,title,key)); }
+function addChorusRow(num='',title='',key=''){ document.getElementById('chorusRows').appendChild(makeRow(num,title,key)); }
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -138,44 +139,33 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 async function checkAdminPass(){
   const pass = document.getElementById("password").value;
   const err = document.getElementById("err");
-  if(!pass){
-    err.textContent = "Type Admin password first!";
-    err.style.display = "block";
-    return false;
-  }
+  if(!pass){ err.textContent="Type Admin password first!"; err.style.display="block"; return false; }
   const snap = await getDoc(doc(db, "settings", "passwords"));
   const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
-  if(pass === adminPass){
-    sessionStorage.setItem("abizera_admin_ok","1");
-    err.style.display = "none";
-    return true;
-  } else {
-    err.textContent = "Wrong Admin password.";
-    err.style.display = "block";
-    return false;
-  }
+  if(pass === adminPass){ sessionStorage.setItem("abizera_admin_ok","1"); err.style.display="none"; return true; }
+  else { err.textContent="Wrong Admin password."; err.style.display="block"; return false; }
 }
 window.doAdminLogin = async ()=>{
   const isibo = selectedIsibo;
-  if(await checkAdminPass()){
-    location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
-  }
+  if(await checkAdminPass()){ location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1"; }
 };
 window.doPlaylistLogin = async ()=>{
   if(await checkAdminPass()){
     document.getElementById("loginBox").style.display="none";
     document.getElementById("playlistBox").style.display="block";
     window.scrollTo(0,0);
-    const rows=document.getElementById("rows");
-    if(!rows.children.length){ addRow('1','','E'); addRow('4','','D'); addRow('a','','E'); }
+    if(!document.getElementById("rows").children.length){
+      addRow('1','','G#'); addRow('2','','E'); addRow('3','','C#'); addRow('4','','D#');
+    }
+    if(!document.getElementById("chorusRows").children.length){
+      addChorusRow('a','','D#'); addChorusRow('b','','D');
+    }
     loadSaved();
   }
 };
-// Delete hidden - show only on tap of date
 window.toggleDelete = (id)=>{
   const btn = document.getElementById('del-'+id);
   if(!btn) return;
@@ -191,7 +181,8 @@ async function loadSaved(){
     let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
     list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
     list.forEach(p=>{
-      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel} - ${(p.songs||[]).length} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
+      const total=(p.songs||[]).length+(p.chorusSongs||[]).length;
+      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel} - ${total} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
     });
   }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
 }
@@ -200,12 +191,13 @@ window.savePlaylist=async()=>{
   const date=document.getElementById('date').value;
   if(!date){statusEl.textContent='Hitamo itariki mbere!';return;}
   const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
-  if(!songs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
+  const chorusSongs=[...document.querySelectorAll('#chorusRows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
+  if(!songs.length && !chorusSongs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
   statusEl.textContent='Saving...';
   try{
     const d=new Date(date+'T00:00:00');
     const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-    await setDoc(doc(db,"playlists",date),{date,dateLabel,songs});
+    await setDoc(doc(db,"playlists",date),{date,dateLabel,songs,chorusSongs});
     statusEl.textContent='Saved! ✅';
     loadSaved();
   }catch(e){statusEl.textContent='Error: '+e.message;}

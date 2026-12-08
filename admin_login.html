@@ -205,7 +205,7 @@ async function loadSaved(){
     list.forEach(p=>{
       const total=(p.songs||[]).length+(p.chorusSongs||[]).length;
       const t=p.title?` - ${p.title}`:'';
-      el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}',this)" style="display:none">Delete</button></div></div>`;
+      el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}',this)">Delete</button></div></div>`;
     });
   }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
 }

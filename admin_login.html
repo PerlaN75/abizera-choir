@@ -41,8 +41,10 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .row .num{width:70px}.row .key{width:80px}.row .title{flex:1}
 .row .del{width:40px;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
 .saved{margin-top:18px;text-align:left}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6;gap:8px}
 .item b{color:#0A2A7A;cursor:pointer;flex:1}
+.item .actions{display:flex;gap:6px}
+.item button.edit-btn{background:#E3ECFF;color:#0A2A7A;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
 .item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
 .section-title{font-weight:900;color:#0A2A7A;text-align:left;margin:18px 0 6px;font-size:16px}
 </style>
@@ -74,8 +76,8 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <p>Admin Only - Add Sunday Songs</p>
 <label class="play-label">Itariki - Ku wa</label>
 <input type="date" id="date">
-<label class="play-label">Title - Eg: Indirimbo z'Urugendo i Betel</label>
-<input type="text" id="playlistTitle" placeholder="Indirimbo z'Urugendo i Betel">
+<label class="play-label">Title</label>
+<input type="text" id="playlistTitle" placeholder="Title">
 <div class="section-title">Indirimbo</div>
 <div id="rows"></div>
 <button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
@@ -141,6 +143,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+let cachedPlaylists = [];
 async function checkAdminPass(){
   const pass = document.getElementById("password").value;
   const err = document.getElementById("err");
@@ -168,24 +171,42 @@ window.doPlaylistLogin = async ()=>{
     loadSaved();
   }
 };
-window.toggleDelete = (id)=>{
-  const btn = document.getElementById('del-'+id);
-  if(!btn) return;
-  const wasVisible = btn.style.display !== 'none';
-  document.querySelectorAll('.del-btn').forEach(b=>b.style.display='none');
-  if(!wasVisible) btn.style.display='block';
+// Hidden Edit + Delete - show both on tap of date
+window.toggleActions = (id)=>{
+  const box = document.getElementById('actions-'+id);
+  if(!box) return;
+  const wasVisible = box.style.display !== 'none';
+  document.querySelectorAll('.actions').forEach(b=>b.style.display='none');
+  if(!wasVisible) box.style.display='flex';
+};
+window.toggleDelete = window.toggleActions;
+window.editPlaylist = (id)=>{
+  const p = cachedPlaylists.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('date').value = p.date || id;
+  document.getElementById('playlistTitle').value = p.title || '';
+  const rowsEl=document.getElementById('rows'); rowsEl.innerHTML='';
+  (p.songs||[]).forEach(s=>addRow(s.num||'',s.title||'',s.key||''));
+  if(!rowsEl.children.length) addRow('1','','');
+  const cEl=document.getElementById('chorusRows'); cEl.innerHTML='';
+  (p.chorusSongs||[]).forEach(s=>addChorusRow(s.num||'',s.title||'',s.key||''));
+  if(!cEl.children.length) addChorusRow('a','','');
+  document.getElementById('status').textContent='Editing Ku wa '+(p.dateLabel||p.id)+' - change then Save';
+  document.querySelectorAll('.actions').forEach(b=>b.style.display='none');
+  window.scrollTo(0,0);
 };
 async function loadSaved(){
   try{
     const snap=await getDocs(collection(db,"playlists"));
     const el=document.getElementById('savedList');el.innerHTML='';
-    if(snap.empty){el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
+    if(snap.empty){cachedPlaylists=[];el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
     let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
     list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
+    cachedPlaylists=list;
     list.forEach(p=>{
       const total=(p.songs||[]).length+(p.chorusSongs||[]).length;
       const t=p.title?` - ${p.title}`:'';
-      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
+      el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}')">Delete</button></div></div>`;
     });
   }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
 }

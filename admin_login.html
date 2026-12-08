@@ -19,8 +19,10 @@ p{color:#888;font-size:14px;margin-bottom:16px}
 input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
 .btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
 .btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px}
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
+.status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
 /* Custom dropdown - replaces native select */
 .custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
 .select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
@@ -35,10 +37,20 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .select-option.selected{background:#FFFBF0;color:#0A2A7A}
 .select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
 .select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
+/* Playlist editor - inside same file */
+.play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row .num{width:70px}.row .key{width:80px}.row .title{flex:1}
+.row .del{width:40px;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.saved{margin-top:18px;text-align:left}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6}
+.item b{color:#0A2A7A}.item button{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="box">
+
+<!-- VIEW 1: LOGIN -->
+<div class="box" id="loginBox">
 <h2>🔐 Admin Login ONLY</h2>
 <p>Admin Only - Choose Isibo to Control</p>
 <div class="custom-select" id="customSelect">
@@ -58,6 +70,23 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <div class="err" id="err">Wrong Admin password.</div>
 <a class="back" href="index.html">⬅️ Back to Home</a>
 </div>
+
+<!-- VIEW 2: PLAYLIST EDITOR - same file, hidden first -->
+<div class="box" id="playlistBox" style="display:none">
+<h2>🎵 Admin Playlist</h2>
+<p>Admin Only - Add Sunday Songs</p>
+<label class="play-label">Itariki - Ku wa</label>
+<input type="date" id="date">
+<label class="play-label">Indirimbo</label>
+<div id="rows"></div>
+<button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
+<button class="btn" type="button" onclick="savePlaylist()" style="margin-top:10px">Save Playlist</button>
+<div class="status" id="status"></div>
+<div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
+<a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
+<a class="back" href="index.html">🏠 Back to Home</a>
+</div>
+
 <script>
 let selectedIsibo = "Isibo 1";
 function toggleSelect(e){
@@ -78,15 +107,26 @@ function pickIsibo(val, el){
   document.getElementById("selectBtn").classList.remove("open");
 }
 document.addEventListener("click", (e)=>{
-  if(!document.getElementById("customSelect").contains(e.target)){
+  const cs=document.getElementById("customSelect");
+  if(cs && !cs.contains(e.target)){
     document.getElementById("selectList").classList.remove("show");
     document.getElementById("selectBtn").classList.remove("open");
   }
 });
+function backToLogin(){
+  document.getElementById("playlistBox").style.display="none";
+  document.getElementById("loginBox").style.display="block";
+  window.scrollTo(0,0);
+}
+function addRow(num='',title='',key=''){
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('rows').appendChild(d);
+}
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, collection, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
@@ -97,6 +137,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
 async function checkAdminPass(){
   const pass = document.getElementById("password").value;
   if(!pass) return false;
@@ -116,11 +157,43 @@ window.doAdminLogin = async ()=>{
     location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
   }
 };
+// NEW: no new file, show editor in same page
 window.doPlaylistLogin = async ()=>{
   if(await checkAdminPass()){
-    location.href = "admin_playlist.html";
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("playlistBox").style.display="block";
+    window.scrollTo(0,0);
+    const rows=document.getElementById("rows");
+    if(!rows.children.length){ addRow('1','','E'); addRow('4','','D'); addRow('a','','E'); }
+    loadSaved();
   }
 };
+async function loadSaved(){
+  try{
+    const snap=await getDocs(collection(db,"playlists"));
+    const el=document.getElementById('savedList');el.innerHTML='';
+    if(snap.empty){el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
+    let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
+    list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
+    list.forEach(p=>{el.innerHTML+=`<div class="item"><b>Ku wa ${p.dateLabel} - ${(p.songs||[]).length} songs</b><button type="button" onclick="delPlaylist('${p.id}')">Delete</button></div>`});
+  }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
+}
+window.savePlaylist=async()=>{
+  const statusEl=document.getElementById('status');
+  const date=document.getElementById('date').value;
+  if(!date){statusEl.textContent='Hitamo itariki mbere!';return;}
+  const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
+  if(!songs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
+  statusEl.textContent='Saving...';
+  try{
+    const d=new Date(date+'T00:00:00');
+    const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+    await setDoc(doc(db,"playlists",date),{date,dateLabel,songs});
+    statusEl.textContent='Saved! ✅';
+    loadSaved();
+  }catch(e){statusEl.textContent='Error: '+e.message;}
+};
+window.delPlaylist=async(id)=>{if(confirm('Delete this playlist?')){await deleteDoc(doc(db,"playlists",id));loadSaved();}};
 </script>
 </body>
 </html>

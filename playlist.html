@@ -1,216 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Login - Abizera Choir</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Playlist - Abizera Choir</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF9A3D">
+<link rel="icon" href="AC.jpg">
 <style>
 html{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
-*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important;outline:none!important;-webkit-focus-ring-color:transparent!important}
-*:focus,*:active,*:hover,*:focus-visible{outline:none!important;outline-width:0!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
-*::selection{background:transparent!important;color:inherit}
-a,button,.link{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important;outline:none!important}
+*:focus,*:active,*:hover,*:focus-visible{outline:none!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
-body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px}
-.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
-h2{color:#0A2A7A;margin-bottom:6px}
-p{color:#888;font-size:14px;margin-bottom:16px}
-input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
-.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
-.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px}
-.back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
-.err{color:#E53935;font-weight:800;display:none;margin-top:10px}
-.status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
-/* Custom dropdown - replaces native select */
-.custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
-.select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.select-btn.open{border-color:#0A2A7A}
-.select-arrow{font-size:12px;color:#888;transition:transform .2s}
-.select-btn.open .select-arrow{transform:rotate(180deg)}
-.select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:2px solid #FFE0B3;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:10}
-.select-list.show{display:block}
-.select-option{padding:14px 16px;font-size:16px;font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
-.select-option:last-child{border-bottom:none}
-.select-option:active{background:#FFFBF0}
-.select-option.selected{background:#FFFBF0;color:#0A2A7A}
-.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
-.select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
-/* Playlist editor - inside same file */
-.play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
-.row{display:flex;gap:8px;margin-bottom:8px}
-.row .num{width:70px}.row .key{width:80px}.row .title{flex:1}
-.row .del{width:40px;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
-.saved{margin-top:18px;text-align:left}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6}
-.item b{color:#0A2A7A;cursor:pointer;flex:1}
-.item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
+body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding-bottom:30px}
+.home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
+.top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:58px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.top-banner h1{font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.wrap{max-width:430px;margin:18px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.date{font-size:20px;font-weight:900;color:#0A2A7A;margin-bottom:12px}
+.song{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0D6;align-items:baseline}
+.song:last-child{border-bottom:none}
+.song.sub{margin-left:22px}
+.num{font-weight:900;color:#0A2A7A;min-width:28px}
+.title{flex:1;font-weight:800;color:#333}
+.key{font-weight:900;color:#E67E00;min-width:28px;text-align:right}
+.empty{text-align:center;color:#7A3A00;font-weight:800;padding:30px 10px}
 </style>
 </head>
 <body>
-
-<!-- VIEW 1: LOGIN -->
-<div class="box" id="loginBox">
-<h2>🔐 Admin Login ONLY</h2>
-<p>Admin Only - Choose Isibo to Control</p>
-<div class="custom-select" id="customSelect">
-  <button type="button" class="select-btn" id="selectBtn" onclick="toggleSelect(event)"><span id="selectLabel">Isibo 1</span><span class="select-arrow">▼</span></button>
-  <div class="select-list" id="selectList">
-    <div class="select-option selected" onclick="pickIsibo('Isibo 1',this)"><span>Isibo 1</span><span class="select-check">✓</span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 2',this)"><span>Isibo 2</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 3',this)"><span>Isibo 3</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 4',this)"><span>Isibo 4</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 5',this)"><span>Isibo 5</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 6',this)"><span>Isibo 6</span><span class="select-check"></span></div>
-  </div>
-</div>
-<input type="password" id="password" placeholder="Admin password...">
-<button class="btn" onclick="doAdminLogin()">Enter as Admin</button>
-<button class="btn-playlist" onclick="doPlaylistLogin()">🎵 Manage Playlist</button>
-<div class="err" id="err">Wrong Admin password.</div>
-<a class="back" href="index.html">⬅️ Back to Home</a>
-</div>
-
-<!-- VIEW 2: PLAYLIST EDITOR - same file, hidden first -->
-<div class="box" id="playlistBox" style="display:none">
-<h2>🎵 Admin Playlist</h2>
-<p>Admin Only - Add Sunday Songs</p>
-<label class="play-label">Itariki - Ku wa</label>
-<input type="date" id="date">
-<label class="play-label">Indirimbo</label>
-<div id="rows"></div>
-<button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
-<button class="btn" type="button" onclick="savePlaylist()" style="margin-top:10px">Save Playlist</button>
-<div class="status" id="status"></div>
-<div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
-<a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
-<a class="back" href="index.html">🏠 Back to Home</a>
-</div>
-
-<script>
-let selectedIsibo = "Isibo 1";
-function toggleSelect(e){
-  e.stopPropagation();
-  document.getElementById("selectList").classList.toggle("show");
-  document.getElementById("selectBtn").classList.toggle("open");
-}
-function pickIsibo(val, el){
-  selectedIsibo = val;
-  document.getElementById("selectLabel").textContent = val;
-  document.querySelectorAll(".select-option").forEach(o=>{
-    o.classList.remove("selected");
-    o.querySelector(".select-check").textContent = "";
-  });
-  el.classList.add("selected");
-  el.querySelector(".select-check").textContent = "✓";
-  document.getElementById("selectList").classList.remove("show");
-  document.getElementById("selectBtn").classList.remove("open");
-}
-document.addEventListener("click", (e)=>{
-  const cs=document.getElementById("customSelect");
-  if(cs && !cs.contains(e.target)){
-    document.getElementById("selectList").classList.remove("show");
-    document.getElementById("selectBtn").classList.remove("open");
-  }
-});
-function backToLogin(){
-  document.getElementById("playlistBox").style.display="none";
-  document.getElementById("loginBox").style.display="block";
-  window.scrollTo(0,0);
-}
-function addRow(num='',title='',key=''){
-  const d=document.createElement('div');d.className='row';
-  d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`;
-  document.getElementById('rows').appendChild(d);
-}
-</script>
+<a class="home-btn" href="index.html">🏠 Home</a>
+<div class="top-banner"><h1>🎵 Playlist</h1></div>
+<div class="wrap" id="wrap"><div class="empty">Loading...</div></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, doc, getDoc, collection, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
-  authDomain: "abizera-choir.firebaseapp.com",
-  projectId: "abizera-choir",
-  storageBucket: "abizera-choir.firebasestorage.app",
-  messagingSenderId: "688496691738",
-  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-async function checkAdminPass(){
-  const pass = document.getElementById("password").value;
-  const err = document.getElementById("err");
-  if(!pass){
-    err.textContent = "Type Admin password first!";
-    err.style.display = "block";
-    return false;
-  }
-  const snap = await getDoc(doc(db, "settings", "passwords"));
-  const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
-  if(pass === adminPass){
-    sessionStorage.setItem("abizera_admin_ok","1");
-    err.style.display = "none";
-    return true;
-  } else {
-    err.textContent = "Wrong Admin password.";
-    err.style.display = "block";
-    return false;
-  }
-}
-window.doAdminLogin = async ()=>{
-  const isibo = selectedIsibo;
-  if(await checkAdminPass()){
-    location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
-  }
-};
-window.doPlaylistLogin = async ()=>{
-  if(await checkAdminPass()){
-    document.getElementById("loginBox").style.display="none";
-    document.getElementById("playlistBox").style.display="block";
-    window.scrollTo(0,0);
-    const rows=document.getElementById("rows");
-    if(!rows.children.length){ addRow('1','','E'); addRow('4','','D'); addRow('a','','E'); }
-    loadSaved();
-  }
-};
-// Delete hidden - show only on tap of date
-window.toggleDelete = (id)=>{
-  const btn = document.getElementById('del-'+id);
-  if(!btn) return;
-  const wasVisible = btn.style.display !== 'none';
-  document.querySelectorAll('.del-btn').forEach(b=>b.style.display='none');
-  if(!wasVisible) btn.style.display='block';
-};
-async function loadSaved(){
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",authDomain:"abizera-choir.firebaseapp.com",projectId:"abizera-choir",storageBucket:"abizera-choir.firebasestorage.app",messagingSenderId:"688496691738",appId:"1:688496691738:web:59c7e0ce944c019b8a9fa3"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+const wrap=document.getElementById('wrap');
+async function load(){
   try{
     const snap=await getDocs(collection(db,"playlists"));
-    const el=document.getElementById('savedList');el.innerHTML='';
-    if(snap.empty){el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
-    let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
+    if(snap.empty){wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.<br>Admin ntarayishyiraho.</div>';return;}
+    let list=[];
+    snap.forEach(d=>{list.push({id:d.id,...d.data()})});
+    list.sort((a,b)=>(b.date||b.id||'').localeCompare(a.date||a.id||''));
+    wrap.innerHTML='';
     list.forEach(p=>{
-      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel} - ${(p.songs||[]).length} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
+      const songs=(p.songs||[]).map(s=>{
+        const isSub=/^[a-d]$/i.test((s.num||'').trim());
+        return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
+      }).join('');
+      wrap.innerHTML+=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div>${songs}</div>`;
     });
-  }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
+  }catch(e){
+    wrap.innerHTML='<div class="empty">Ntibyakunze gufungura Playlist.<br>Reba internet, ongera ugerageze.<br><br><small>'+e.message+'</small></div>';
+  }
 }
-window.savePlaylist=async()=>{
-  const statusEl=document.getElementById('status');
-  const date=document.getElementById('date').value;
-  if(!date){statusEl.textContent='Hitamo itariki mbere!';return;}
-  const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
-  if(!songs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
-  statusEl.textContent='Saving...';
-  try{
-    const d=new Date(date+'T00:00:00');
-    const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-    await setDoc(doc(db,"playlists",date),{date,dateLabel,songs});
-    statusEl.textContent='Saved! ✅';
-    loadSaved();
-  }catch(e){statusEl.textContent='Error: '+e.message;}
-};
-window.delPlaylist=async(id)=>{if(confirm('Delete this playlist?')){await deleteDoc(doc(db,"playlists",id));loadSaved();}};
+load();
 </script>
 </body>
 </html>

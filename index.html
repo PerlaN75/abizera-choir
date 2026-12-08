@@ -43,7 +43,7 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .divider{position:fixed;left:6%;right:6%;top:300px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:20;pointer-events:none}
 .links{position:fixed;left:6%;top:330px;display:flex;flex-direction:column;gap:10px;z-index:20}
 .link{background:none;border:none;height:38px;min-height:38px;max-height:38px;line-height:38px;font-size:clamp(23px,7.5vw,29px);font-weight:900;color:#fff;text-align:left;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.25),0 4px 12px rgba(0,0,0,.45);padding:0;overflow:hidden;white-space:nowrap}
-.wishes-wrap{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 -2px 8px rgba(0,0,0,.35);padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none}
+.wishes-wrap{position:fixed;left:0;right:0;bottom:0;height:58px;min-height:58px;max-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 -2px 8px rgba(0,0,0,.35);padding:6px 12px 8px;padding-bottom:8px!important;z-index:25;pointer-events:none}
 .wishes-tree{font-size:clamp(32px,10vw,42px);line-height:1;position:relative;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .tiny-star{position:absolute;color:#C49000;text-shadow:0 0 3px #fff,0 0 5px #FFD700;animation:blink 1s steps(1) infinite;line-height:1;pointer-events:none}
 .tiny-star.w{color:#fff;text-shadow:0 0 3px #fff,0 0 6px #FFD700,0 0 8px #fff}
@@ -130,4 +130,4 @@ function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.
 setInterval(goLeft,8000);
 </script>
 </body>
-  </html>
+</html>

@@ -18,13 +18,14 @@ body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding
 .top-banner h1{font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
 .wrap{max-width:430px;margin:18px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
 .card{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.date{font-size:20px;font-weight:900;color:#0A2A7A;margin-bottom:12px}
+.date{font-size:20px;font-weight:900;color:#E67E00;margin-bottom:12px}
 .song{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0D6;align-items:baseline}
 .song:last-child{border-bottom:none}
 .song.sub{margin-left:22px}
 .num{font-weight:900;color:#0A2A7A;min-width:28px}
-.title{flex:1;font-weight:800;color:#333}
-.key{font-weight:900;color:#E67E00;min-width:28px;text-align:right}
+.title{flex:1;font-weight:800;color:#0A2A7A}
+.key{font-weight:900;color:#0A2A7A;min-width:28px;text-align:right}
+.chorus-label{font-weight:900;color:#0A2A7A;margin:16px 0 4px;font-size:16px}
 .empty{text-align:center;color:#7A3A00;font-weight:800;padding:30px 10px}
 </style>
 </head>
@@ -38,6 +39,9 @@ import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasej
 const firebaseConfig={apiKey:"AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",authDomain:"abizera-choir.firebaseapp.com",projectId:"abizera-choir",storageBucket:"abizera-choir.firebasestorage.app",messagingSenderId:"688496691738",appId:"1:688496691738:web:59c7e0ce944c019b8a9fa3"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);
 const wrap=document.getElementById('wrap');
+function songRow(s,isSub){
+  return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
+}
 async function load(){
   try{
     const snap=await getDocs(collection(db,"playlists"));
@@ -47,11 +51,20 @@ async function load(){
     list.sort((a,b)=>(b.date||b.id||'').localeCompare(a.date||a.id||''));
     wrap.innerHTML='';
     list.forEach(p=>{
-      const songs=(p.songs||[]).map(s=>{
-        const isSub=/^[a-d]$/i.test((s.num||'').trim());
-        return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
-      }).join('');
-      wrap.innerHTML+=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div>${songs}</div>`;
+      // OLD data: songs may contain a,b inside songs -> split them for display
+      let main=(p.songs||[]).filter(s=>!/^[a-d]$/i.test((s.num||'').trim()));
+      let chorus=(p.chorusSongs||[]);
+      if(!chorus.length){
+        chorus=(p.songs||[]).filter(s=>/^[a-d]$/i.test((s.num||'').trim()));
+      }
+      let html=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div>`;
+      html+=main.map(s=>songRow(s,false)).join('');
+      if(chorus.length){
+        html+=`<div class="chorus-label">Chorus:</div>`;
+        html+=chorus.map(s=>songRow(s,true)).join('');
+      }
+      html+=`</div>`;
+      wrap.innerHTML+=html;
     });
   }catch(e){
     wrap.innerHTML='<div class="empty">Ntibyakunze gufungura Playlist.<br>Reba internet, ongera ugerageze.<br><br><small>'+e.message+'</small></div>';

@@ -36,23 +36,31 @@ body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding
 <div class="wrap" id="wrap"><div class="empty">Loading...</div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {getFirestore,collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",authDomain:"abizera-choir.firebaseapp.com",projectId:"abizera-choir",storageBucket:"abizera-choir.firebasestorage.app",messagingSenderId:"688496691738",appId:"1:688496691738:web:59c7e0ce944c019b8a9fa3"};
 const app=initializeApp(firebaseConfig);const db=getFirestore(app);
 const wrap=document.getElementById('wrap');
-const snap=await getDocs(query(collection(db,"playlists"),orderBy("date","desc")));
-if(snap.empty){wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.</div>'}
-else{
-  wrap.innerHTML='';
-  snap.forEach(d=>{
-    const p=d.data();
-    const songs=(p.songs||[]).map(s=>{
-      const isSub = /^[a-d]$/i.test((s.num||'').trim());
-      return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
-    }).join('');
-    wrap.innerHTML+=`<div class="card"><div class="date">Ku wa ${p.dateLabel||d.id}</div><div class="chorus">Chorus</div>${songs}</div>`;
-  });
+async function load(){
+  try{
+    const snap=await getDocs(collection(db,"playlists"));
+    if(snap.empty){wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.<br>Admin ntarayishyiraho.</div>';return;}
+    let list=[];
+    snap.forEach(d=>{list.push({id:d.id,...d.data()})});
+    list.sort((a,b)=>(b.date||b.id||'').localeCompare(a.date||a.id||''));
+    wrap.innerHTML='';
+    list.forEach(p=>{
+      const songs=(p.songs||[]).map(s=>{
+        const isSub=/^[a-d]$/i.test((s.num||'').trim());
+        return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
+      }).join('');
+      wrap.innerHTML+=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div><div class="chorus">Chorus</div>${songs}</div>`;
+    });
+  }catch(e){
+    console.log(e);
+    wrap.innerHTML='<div class="empty">Ntibyakunze gufungura Playlist.<br>Reba internet, ongera ugerageze.<br><br><small>'+e.message+'</small></div>';
+  }
 }
+load();
 </script>
 </body>
 </html>

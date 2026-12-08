@@ -19,7 +19,8 @@
 html,body{height:calc(var(--vh,1vh) * 100);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 html{position:fixed;inset:0;width:100%;background:#ff6a00}
 body{position:fixed;inset:0;width:100%;background:#ff6a00;overflow:hidden}
-.bg{position:fixed;left:0;right:0;bottom:-20px;top:auto;width:100%;height:calc(var(--vh,1vh) * 100 + 40px);background:#ff6a00 url('orange.jpg') bottom center / cover no-repeat;z-index:0;pointer-events:none}
+.bg{position:fixed;inset:0;width:100%;height:100%;background:#ff6a00;z-index:0;pointer-events:none}
+.podium{position:fixed;left:0;right:0;bottom:56px;width:100%;height:48vw;max-height:240px;min-height:160px;background:#ff6a00 url('orange.jpg') bottom center / 100% auto no-repeat;z-index:1;pointer-events:none}
 button,a,.link{-webkit-tap-highlight-color:transparent!important;outline:none!important;background:transparent!important;border:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:none!important;background:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 .verse-bar{position:fixed;top:0;left:0;right:0;min-height:48px;padding:10px 10px 9px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center;z-index:30}
@@ -54,13 +55,14 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .newyear,.newyear span{font-family:'Nunito',system-ui,sans-serif!important;font-weight:700!important;font-size:clamp(12.5px,3.8vw,14px)!important;line-height:1.45;white-space:nowrap;margin-top:0}
 .newyear .gr{color:#0A7A42}.newyear .g2{color:#9A6B00}
 @media(max-width:340px){.carousel-wrap{left:4%;right:4%}.links{left:5%;gap:10px}.wishes-tree{font-size:30px}}
-@media(min-width:431px){.carousel-wrap{left:50%;transform:translateX(-50%);width:min(430px,90vw);right:auto}.footer,.title,.divider{max-width:430px;left:50%;transform:translateX(-50%)}.links{left:50%;transform:translateX(-215px)}.wishes-wrap{left:50%;right:auto;transform:translateX(-50%);width:430px}}
-@media(max-height:600px){.footer{top:175px}.title{top:205px}.divider{top:275px}.links{top:300px;gap:8px}.link{font-size:clamp(19px,6vw,23px);height:32px;min-height:32px;max-height:32px;line-height:32px}.wishes-tree{font-size:28px}}
+@media(min-width:431px){.carousel-wrap{left:50%;transform:translateX(-50%);width:min(430px,90vw);right:auto}.footer,.title,.divider{max-width:430px;left:50%;transform:translateX(-50%)}.links{left:50%;transform:translateX(-215px)}.wishes-wrap{left:50%;right:auto;transform:translateX(-50%);width:430px}.podium{left:50%;transform:translateX(-50%);width:430px;right:auto;height:210px}}
+@media(max-height:600px){.footer{top:175px}.title{top:205px}.divider{top:275px}.links{top:300px;gap:8px}.link{font-size:clamp(19px,6vw,23px);height:32px;min-height:32px;max-height:32px;line-height:32px}.wishes-tree{font-size:28px}.podium{height:42vw}}
 @media(min-height:800px){.links{gap:10px}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
+<div class="podium" aria-hidden="true"></div>
 <div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
 <div class="carousel-wrap"><div class="carousel" id="carousel"><div class="carousel-track" id="track">
 <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>

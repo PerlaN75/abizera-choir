@@ -44,7 +44,8 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 .row .del{width:40px;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
 .saved{margin-top:18px;text-align:left}
 .item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6}
-.item b{color:#0A2A7A}.item button{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
+.item b{color:#0A2A7A;cursor:pointer;flex:1}
+.item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -140,14 +141,21 @@ const db = getFirestore(app);
 
 async function checkAdminPass(){
   const pass = document.getElementById("password").value;
-  if(!pass) return false;
+  const err = document.getElementById("err");
+  if(!pass){
+    err.textContent = "Type Admin password first!";
+    err.style.display = "block";
+    return false;
+  }
   const snap = await getDoc(doc(db, "settings", "passwords"));
   const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
   if(pass === adminPass){
     sessionStorage.setItem("abizera_admin_ok","1");
+    err.style.display = "none";
     return true;
   } else {
-    document.getElementById("err").style.display="block";
+    err.textContent = "Wrong Admin password.";
+    err.style.display = "block";
     return false;
   }
 }
@@ -157,7 +165,6 @@ window.doAdminLogin = async ()=>{
     location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
   }
 };
-// NEW: no new file, show editor in same page
 window.doPlaylistLogin = async ()=>{
   if(await checkAdminPass()){
     document.getElementById("loginBox").style.display="none";
@@ -168,6 +175,14 @@ window.doPlaylistLogin = async ()=>{
     loadSaved();
   }
 };
+// Delete hidden - show only on tap of date
+window.toggleDelete = (id)=>{
+  const btn = document.getElementById('del-'+id);
+  if(!btn) return;
+  const wasVisible = btn.style.display !== 'none';
+  document.querySelectorAll('.del-btn').forEach(b=>b.style.display='none');
+  if(!wasVisible) btn.style.display='block';
+};
 async function loadSaved(){
   try{
     const snap=await getDocs(collection(db,"playlists"));
@@ -175,7 +190,9 @@ async function loadSaved(){
     if(snap.empty){el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
     let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
     list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
-    list.forEach(p=>{el.innerHTML+=`<div class="item"><b>Ku wa ${p.dateLabel} - ${(p.songs||[]).length} songs</b><button type="button" onclick="delPlaylist('${p.id}')">Delete</button></div>`});
+    list.forEach(p=>{
+      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel} - ${(p.songs||[]).length} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
+    });
   }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
 }
 window.savePlaylist=async()=>{

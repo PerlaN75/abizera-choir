@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Playlist - Abizera Choir</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF9A3D">
+<link rel="icon" href="AC.jpg">
+<style>
+html{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important;outline:none!important}
+*:focus,*:active,*:hover,*:focus-visible{outline:none!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
+body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding-bottom:30px}
+.home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
+.top-banner{background:linear-gradient(90deg,#FFB75E,#FF9A3D);padding:58px 16px 18px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.top-banner h1{font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.top-banner p{color:#fff;font-weight:800;margin-top:6px}
+.wrap{max-width:430px;margin:18px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.date{font-size:20px;font-weight:900;color:#0A2A7A;margin-bottom:2px}
+.chorus{font-size:14px;font-weight:900;color:#E67E00;margin-bottom:12px}
+.song{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #FFF0D6;align-items:baseline}
+.song:last-child{border-bottom:none}
+.song.sub{margin-left:22px}
+.num{font-weight:900;color:#0A2A7A;min-width:28px}
+.title{flex:1;font-weight:800;color:#333}
+.key{font-weight:900;color:#E67E00;min-width:28px;text-align:right}
+.empty{text-align:center;color:#7A3A00;font-weight:800;padding:30px 10px}
+</style>
+</head>
+<body>
+<a class="home-btn" href="index.html">🏠 Home</a>
+<div class="top-banner"><h1>🎵 Playlist</h1><p>Indirimbo ziteganyijwe ku Cyumweru</p></div>
+<div class="wrap" id="wrap"><div class="empty">Loading...</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",authDomain:"abizera-choir.firebaseapp.com",projectId:"abizera-choir",storageBucket:"abizera-choir.firebasestorage.app",messagingSenderId:"688496691738",appId:"1:688496691738:web:59c7e0ce944c019b8a9fa3"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+const wrap=document.getElementById('wrap');
+const snap=await getDocs(query(collection(db,"playlists"),orderBy("date","desc")));
+if(snap.empty){wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.</div>'}
+else{
+  wrap.innerHTML='';
+  snap.forEach(d=>{
+    const p=d.data();
+    const songs=(p.songs||[]).map(s=>{
+      const isSub = /^[a-d]$/i.test((s.num||'').trim());
+      return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
+    }).join('');
+    wrap.innerHTML+=`<div class="card"><div class="date">Ku wa ${p.dateLabel||d.id}</div><div class="chorus">Chorus</div>${songs}</div>`;
+  });
+}
+</script>
+</body>
+</html>

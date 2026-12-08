@@ -74,6 +74,8 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <p>Admin Only - Add Sunday Songs</p>
 <label class="play-label">Itariki - Ku wa</label>
 <input type="date" id="date">
+<label class="play-label">Title - Eg: Indirimbo z'Urugendo i Betel</label>
+<input type="text" id="playlistTitle" placeholder="Indirimbo z'Urugendo i Betel">
 <div class="section-title">Indirimbo</div>
 <div id="rows"></div>
 <button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
@@ -182,7 +184,8 @@ async function loadSaved(){
     list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
     list.forEach(p=>{
       const total=(p.songs||[]).length+(p.chorusSongs||[]).length;
-      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel} - ${total} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
+      const t=p.title?` - ${p.title}`:'';
+      el.innerHTML+=`<div class="item"><b onclick="toggleDelete('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><button class="del-btn" id="del-${p.id}" type="button" onclick="delPlaylist('${p.id}')" style="display:none">Delete</button></div>`;
     });
   }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
 }
@@ -190,6 +193,7 @@ window.savePlaylist=async()=>{
   const statusEl=document.getElementById('status');
   const date=document.getElementById('date').value;
   if(!date){statusEl.textContent='Hitamo itariki mbere!';return;}
+  const title=document.getElementById('playlistTitle').value.trim();
   const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
   const chorusSongs=[...document.querySelectorAll('#chorusRows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
   if(!songs.length && !chorusSongs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
@@ -197,7 +201,7 @@ window.savePlaylist=async()=>{
   try{
     const d=new Date(date+'T00:00:00');
     const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-    await setDoc(doc(db,"playlists",date),{date,dateLabel,songs,chorusSongs});
+    await setDoc(doc(db,"playlists",date),{date,dateLabel,title,songs,chorusSongs});
     statusEl.textContent='Saved! ✅';
     loadSaved();
   }catch(e){statusEl.textContent='Error: '+e.message;}

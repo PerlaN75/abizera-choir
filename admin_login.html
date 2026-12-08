@@ -18,6 +18,7 @@ h2{color:#0A2A7A;margin-bottom:6px}
 p{color:#888;font-size:14px;margin-bottom:16px}
 input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
 .btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
+.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
 /* Custom dropdown - replaces native select */
@@ -53,6 +54,7 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 </div>
 <input type="password" id="password" placeholder="Admin password...">
 <button class="btn" onclick="doAdminLogin()">Enter as Admin</button>
+<button class="btn-playlist" onclick="doPlaylistLogin()">🎵 Manage Playlist</button>
 <div class="err" id="err">Wrong Admin password.</div>
 <a class="back" href="index.html">⬅️ Back to Home</a>
 </div>
@@ -95,17 +97,28 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-window.doAdminLogin = async ()=>{
+async function checkAdminPass(){
   const pass = document.getElementById("password").value;
-  const isibo = selectedIsibo;
-  if(!pass) return;
+  if(!pass) return false;
   const snap = await getDoc(doc(db, "settings", "passwords"));
   const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
   if(pass === adminPass){
     sessionStorage.setItem("abizera_admin_ok","1");
-    location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
+    return true;
   } else {
     document.getElementById("err").style.display="block";
+    return false;
+  }
+}
+window.doAdminLogin = async ()=>{
+  const isibo = selectedIsibo;
+  if(await checkAdminPass()){
+    location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1";
+  }
+};
+window.doPlaylistLogin = async ()=>{
+  if(await checkAdminPass()){
+    location.href = "admin_playlist.html";
   }
 };
 </script>

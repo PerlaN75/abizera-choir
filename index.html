@@ -75,11 +75,13 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
 <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
 <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
+<div class="carousel-slide s5"><h2>🎵 Playlist</h2><p>Urasangamo urutonde rw'indirimbo zirakoreshwa (Amateraniro, Ingenzo z'Ivugabutumwa, Ibiterano cg ibindi birori)</p></div>
 <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
 <div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>
 <div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
 <div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
 <div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
+<div class="carousel-slide s5"><h2>🎵 Playlist</h2><p>Urasangamo urutonde rw'indirimbo zirakoreshwa (Amateraniro, Ingenzo z'Ivugabutumwa, Ibiterano cg ibindi birori)</p></div>
 <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
 </div></div></div>
 <div class="footer">ADEPR Shara (Hindurwa)</div>
@@ -129,7 +131,7 @@ document.addEventListener('selectstart',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
 let idx=0;const track=document.getElementById('track');
-function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.transform=`translateX(-${idx*100}%)`;if(idx===5){setTimeout(()=>{track.style.transition='none';track.style.transform='translateX(0%)';idx=0;},650);}}
+function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.transform=`translateX(-${idx*100}%)`;if(idx===6){setTimeout(()=>{track.style.transition='none';track.style.transform='translateX(0%)';idx=0;},650);}}
 setInterval(goLeft,8000);
 </script>
 </body>

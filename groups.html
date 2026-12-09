@@ -23,12 +23,14 @@
   .top-banner p{color:#fff;font-weight:800;margin-top:6px;font-size:clamp(13px,4vw,16px);padding:0 8px}
   .count{text-align:center;color:#7A3A00;font-weight:800;margin:18px 0 10px;font-size:clamp(14px,4vw,16px)}
   .group-list{margin:0 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
-  .group-item{width:40%;background:#FF6A00;border-radius:14px;padding:clamp(14px,4.5vw,18px) 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;justify-content:center;align-items:center;text-align:center}
+  .group-item{width:40%;background:#FF6A00;border:none;border-radius:14px;padding:clamp(14px,4.5vw,18px) 14px;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;display:flex;justify-content:center;align-items:center;text-align:center;-webkit-appearance:none;appearance:none}
+  .group-item *{pointer-events:none}
   .group-item b{font-family:'Poppins',sans-serif;font-size:clamp(19px,5.5vw,22px);font-weight:800;color:#fff}
   .detail{display:none;margin:18px 16px;background:#fff;border-radius:20px;padding:20px 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
   .detail h2{font-size:clamp(18px,5vw,20px);color:#0A2A7A;margin-bottom:14px;text-align:center}
   .two-cards{display:flex;gap:14px;justify-content:center}
-  .square-card{flex:1;aspect-ratio:1/1;max-width:160px;min-width:0;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:10px}
+  .square-card{flex:1;aspect-ratio:1/1;max-width:160px;min-width:0;border:2px solid #FFE0B3;border-radius:16px;background:#FFFBF0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:10px;-webkit-appearance:none;appearance:none}
+  .square-card *{pointer-events:none}
   .square-card .emoji{font-size:clamp(32px,10vw,40px)}
   .square-card b{font-size:clamp(15px,4.5vw,17px);color:#E67E00}
   .back-btn{background:#E67E00;color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);margin-bottom:14px;cursor:pointer}
@@ -47,14 +49,14 @@
     <button class="back-btn" onclick="goBack()">⬅️ Back</button>
     <h2 id="detailTitle"></h2>
     <div class="two-cards">
-      <div class="square-card" onclick="goToPage('login.html')">
-        <div class="emoji">🔐</div>
+      <button type="button" class="square-card" onclick="goToPage('login.html')">
+        <span class="emoji">🔐</span>
         <b>Login</b>
-      </div>
-      <div class="square-card" onclick="goToPage('abaririmbyi.html')">
-        <div class="emoji">🎤</div>
+      </button>
+      <button type="button" class="square-card" onclick="goToPage('abaririmbyi.html')">
+        <span class="emoji">🎤</span>
         <b>Abaririmbyi</b>
-      </div>
+      </button>
     </div>
   </div>
 <script type="module">
@@ -75,9 +77,9 @@ const GROUP_NAMES = ["Isibo 1","Isibo 2","Isibo 3","Isibo 4","Isibo 5","Isibo 6"
 let current = null;
 function renderList(){
   document.getElementById('groupList').innerHTML = GROUP_NAMES.map(n=>`
-    <div class="group-item" onclick="openGroup('${n}')">
+    <button type="button" class="group-item" onclick="openGroup('${n}')">
       <b>${n}</b>
-    </div>`).join('');
+    </button>`).join('');
 }
 window.openGroup = function(name){
   current = name;

@@ -1,16 +1,21 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('abizera-v13').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg','./orange.jpg'])));
+  e.waitUntil(caches.open('abizera-v14').then(c => c.addAll(['./index.html','./manifest.json','./icon.jpg','./orange.jpg'])));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== 'abizera-v13').map(k => caches.delete(k))
+    keys.filter(k => k !== 'abizera-v14').map(k => caches.delete(k))
   )));
   self.clients.claim();
 });
 
 self.addEventListener('fetch', e => {
+  // Warm Up is deleted for good - never serve it, even from old cache
+  if (e.request.url.includes('warmup.html')) {
+    e.respondWith(new Response('Gone', { status: 410 }));
+    return;
+  }
   // Always get fresh songs.json from Hosting, never from cache
   if (e.request.url.includes('songs.json')) {
     e.respondWith(fetch(e.request, { cache: 'no-store' }));

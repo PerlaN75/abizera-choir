@@ -123,7 +123,7 @@ lockBg();
 window.addEventListener('resize',lockBg);
 window.addEventListener('orientationchange',function(){ setTimeout(lockBg,50); });
 if(window.visualViewport){ window.visualViewport.addEventListener('resize',lockBg); window.visualViewport.addEventListener('scroll',function(){window.scrollTo(0,0);}); }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=15');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=16');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());

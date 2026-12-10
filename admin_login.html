@@ -1,113 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Admin Login - Abizera Choir</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Abizera Choir - ADEPR Shara</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="AC.jpg">
+<link rel="apple-touch-icon" href="AC.jpg">
+<link rel="preload" as="image" href="orange.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
-html,body{width:100%;overflow-x:hidden}
-body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-.home-btn{display:block;width:fit-content;margin:18px auto 0;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:10px 18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;text-align:center;font-size:clamp(14px,4vw,16px)}
-.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:430px;width:100%;margin:30px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center;overflow:hidden}
-h2{color:#0A2A7A;margin-bottom:6px;font-size:clamp(18px,5.5vw,22px)}
-p{color:#888;font-size:clamp(13px,3.8vw,14px);margin-bottom:16px}
-input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:clamp(15px,4.2vw,16px);margin-bottom:12px;outline:none}
-.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);cursor:pointer}
-.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);cursor:pointer;margin-top:10px}
-.btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px;font-size:clamp(14px,4vw,16px)}
-.back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
-.err{color:#E53935;font-weight:800;display:none;margin-top:10px}
-.status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
-.custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
-.select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:clamp(15px,4.2vw,16px);font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:2px solid #FFE0B3;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:10}
-.select-list.show{display:block}
-.select-option{padding:14px 16px;font-size:clamp(15px,4.2vw,16px);font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
-.select-option.selected{background:#FFFBF0;color:#0A2A7A}
-.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
-.select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
-.play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
-.row{display:flex;gap:6px;margin-bottom:8px;width:100%}
-.row input{margin-bottom:0;min-width:0;padding:11px 8px;font-size:14px}
-.row .num{width:58px;flex-shrink:0}.row .key{width:62px;flex-shrink:0}.row .title{flex:1;min-width:0}
-.row .del{width:36px;flex-shrink:0;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
-.saved{margin-top:18px;text-align:left}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6;gap:8px}
-.item b{color:#0A2A7A;cursor:pointer;flex:1;min-width:0;word-break:break-word}
-.item .actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
-.item button.edit-btn{background:#E3ECFF;color:#0A2A7A;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
-.item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
-.section-title{font-weight:900;color:#0A2A7A;text-align:left;margin:18px 0 6px;font-size:clamp(15px,4.2vw,16px)}
-@media(max-width:360px){body{padding:12px}.box{padding:18px 12px;margin-top:20px}.row .num{width:48px}.row .key{width:52px}.row .del{width:32px}}
+html{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important;outline:none!important;-webkit-focus-ring-color:transparent!important}
+*:focus,*:active,*:hover,*:focus-visible{outline:none!important;outline-width:0!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important;box-shadow:none!important}
+*::selection{background:transparent!important;color:inherit}
+a,button,.link{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Fredoka','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent!important;outline:none!important;-webkit-touch-callout:none!important}
+*::selection{background:transparent!important;color:inherit}
+:root{--vh:1vh}
+html,body{height:calc(var(--vh,1vh) * 100);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html{position:fixed;inset:0;width:100%;background:#ff6a00}
+body{position:fixed;inset:0;width:100%;background:#ff6a00;overflow:hidden}
+.bg{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:430px;bottom:0;top:auto;height:calc(var(--vh,1vh) * 100);background:#ff6a00 url('orange.jpg') bottom center / cover no-repeat;z-index:0;pointer-events:none}
+button,a,.link{-webkit-tap-highlight-color:transparent!important;outline:none!important;background:transparent!important;border:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:none!important;background:transparent!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.verse-bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;min-height:48px;padding:10px 10px 9px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:0 2px 8px rgba(0,0,0,.35);text-align:center;z-index:30}
+.verse{font-family:'Great Vibes',cursive!important;font-weight:400;font-size:clamp(22px,6.5vw,32px);letter-spacing:1px;color:#0A2A7A;line-height:1}
+.carousel-wrap{position:fixed;top:calc(61px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:90%;max-width:387px;z-index:30}
+.carousel{overflow:hidden;border-radius:20px;box-shadow:none}
+.carousel-track{display:flex;transition:transform .6s ease;will-change:transform}
+.carousel-slide{min-width:100%;padding:clamp(12px,3.5vw,16px) clamp(14px,4.5vw,18px) 14px;color:#fff;text-align:center;pointer-events:none}
+.carousel-slide h2{font-size:clamp(15px,4.5vw,19px);font-weight:700;margin-bottom:6px}
+.carousel-slide p{font-size:clamp(12px,3.6vw,14px);line-height:1.45;font-weight:500}
+.violin{font-size:22px;line-height:1;margin-top:4px}
+.s1{background:linear-gradient(135deg,#FFC0CB,#FFE4E9);color:#0A2A7A}
+.s2{background:linear-gradient(135deg,#8B25FF,#C44DFF)}
+.s3{background:linear-gradient(135deg,#00A651,#00D68F)}
+.s4{background:linear-gradient(135deg,#0077B6,#00B4D8)}
+.s5{background:linear-gradient(135deg,#C2185B,#FF5A8A)}
+.s6{background:linear-gradient(135deg,#333,#666)}
+/* Footer + Title -63px, Divider -73px, Links -78px (up 5px) */
+.footer{position:fixed;left:50%;transform:translateX(-50%);top:calc(calc(var(--vh,1vh) * 31) - 63px);width:100%;max-width:430px;text-align:center;z-index:20;font-size:clamp(13px,4vw,17px);font-weight:700;color:#FFE600;text-shadow:0 2px 0 rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.6);pointer-events:none;padding:0 10px}
+.title{position:fixed;left:50%;transform:translateX(-50%);top:calc(calc(var(--vh,1vh) * 36) - 63px);width:100%;max-width:430px;text-align:center;z-index:20;white-space:nowrap;pointer-events:none}
+.title span{font-family:'Poppins',sans-serif!important;font-size:clamp(20px,7vw,30px);font-weight:800;letter-spacing:0;-webkit-text-stroke:0;text-shadow:1px 0 0 #FFE97A,-1px 0 0 #FFE97A,0 1px 0 #FFF,0 -1px 0 #FFF,1px 1px 0 #FFE97A,-1px -1px 0 #FFE97A,1px -1px 0 #FFE97A,-1px 1px 0 #FFE97A,0 2px 0 #FFE97A,0 3px 4px rgba(0,0,0,.25);display:inline-block;transform:scaleY(1.6);transform-origin:center;line-height:1;color:#0A2A7A}
+.divider{position:fixed;left:50%;transform:translateX(-50%);top:calc(calc(var(--vh,1vh) * 46) - 73px);width:88%;max-width:380px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:20;pointer-events:none}
+.links{position:fixed;left:50%;transform:translateX(-50%);top:calc(calc(var(--vh,1vh) * 51) - 78px);width:88%;max-width:380px;display:flex;flex-direction:column;gap:clamp(10px,2.2vh,16px);z-index:20}
+.link{background:none;border:none;height:clamp(30px,4.5vh,34px);min-height:30px;line-height:clamp(30px,4.5vh,34px);font-size:clamp(19px,6vw,26px);font-weight:600;color:#fff;text-align:left;cursor:pointer;text-shadow:none;padding:0;overflow:hidden;white-space:nowrap}
+.wishes-wrap{position:fixed;left:50%;transform:translateX(-50%);right:auto;top:auto;bottom:0;width:100%;max-width:430px;height:auto;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:none;padding:10px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none}
+.wishes-tree{font-size:clamp(28px,9vw,42px);line-height:1;position:relative;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.tiny-star{position:absolute;color:#C49000;text-shadow:0 0 3px #fff,0 0 5px #FFD700;animation:blink 1s steps(1) infinite;line-height:1;pointer-events:none}
+.tiny-star.w{color:#fff;text-shadow:0 0 3px #fff,0 0 6px #FFD700,0 0 8px #fff}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.t1{top:0;left:14px;font-size:6px}.t2{top:10px;left:0;font-size:5px;animation-delay:.2s}.t3{top:16px;right:2px;font-size:7px;animation-delay:.4s}.t4{top:28px;left:4px;font-size:5px;animation-delay:.6s}.t5{bottom:0;right:6px;font-size:6px;animation-delay:.8s}.t6{bottom:0;left:10px;font-size:5px;animation-delay:.1s}.t7{top:0;left:0;font-size:5px;animation-delay:.3s}.t8{top:4px;right:0;font-size:6px;animation-delay:.5s}.t9{bottom:0;left:30%;font-size:5px;animation-delay:.7s}.t10{bottom:0;right:10%;font-size:5px;animation-delay:.9s}
+.t11{top:2px;left:22%;font-size:6px;animation-delay:.15s}.t12{top:0;left:38%;font-size:5px;animation-delay:.35s}.t13{top:6px;left:55%;font-size:7px;animation-delay:.55s}.t14{top:1px;left:70%;font-size:5px;animation-delay:.75s}.t15{top:4px;left:85%;font-size:6px;animation-delay:.05s}.t16{top:10px;left:12%;font-size:5px;animation-delay:.25s}.t17{top:14px;left:48%;font-size:5px;animation-delay:.45s}.t18{top:12px;left:62%;font-size:6px;animation-delay:.65s}.t19{top:16px;left:78%;font-size:6px;animation-delay:.85s}.t20{top:18px;left:92%;font-size:6px;animation-delay:.12s}
+.t21{bottom:2px;left:18%;font-size:6px;animation-delay:.32s}.t22{bottom:0;left:44%;font-size:5px;animation-delay:.52s}.t23{bottom:3px;left:60%;font-size:7px;animation-delay:.72s}.t24{bottom:1px;left:76%;font-size:5px;animation-delay:.92s}.t25{bottom:4px;left:90%;font-size:6px;animation-delay:.22s}.t26{bottom:6px;left:28%;font-size:5px;animation-delay:.42s}.t27{bottom:2px;left:8%;font-size:5px;animation-delay:.62s}.t28{top:22px;left:34%;font-size:5px;animation-delay:.82s}.t29{top:24px;left:66%;font-size:6px;animation-delay:.08s}.t30{top:8px;left:96%;font-size:5px;animation-delay:.28s}
+.wishes-text{position:relative;text-align:center;line-height:1.45;transform:translateY(-2px)}
+.merry,.merry span{font-family:'Fredoka',system-ui,sans-serif!important;font-weight:500!important;font-size:clamp(12px,3.6vw,14px)!important;line-height:1.45;white-space:nowrap}
+.merry .r{color:#C62828}.merry .g{color:#9A6B00}
+.newyear,.newyear span{font-family:'Fredoka',system-ui,sans-serif!important;font-weight:500!important;font-size:clamp(12px,3.6vw,14px)!important;line-height:1.45;white-space:nowrap;margin-top:0}
+.newyear .gr{color:#0A7A42}.newyear .g2{color:#9A6B00}
+@media(max-width:340px){.carousel-wrap{width:92%}.links{width:92%;gap:10px}.link{font-size:19px}.wishes-tree{font-size:28px}.title span{font-size:20px}}
+@media(max-height:600px){.footer{top:calc(calc(var(--vh,1vh) * 30) - 63px)}.title{top:calc(calc(var(--vh,1vh) * 34) - 63px)}.divider{top:calc(calc(var(--vh,1vh) * 44) - 73px)}.links{top:calc(calc(var(--vh,1vh) * 49) - 78px);gap:8px}.link{font-size:clamp(17px,5.5vw,21px);height:28px;line-height:28px}.wishes-tree{font-size:28px}.carousel-slide{padding:10px 12px 10px}}
+@media(min-height:800px){.links{gap:16px}.footer{top:calc(calc(var(--vh,1vh) * 32) - 63px)}.title{top:calc(calc(var(--vh,1vh) * 37) - 63px)}}
 </style>
 </head>
 <body>
-<div class="box" id="loginBox">
-<h2>🔐 Admin Login ONLY</h2>
-<p>Admin Only - Choose Isibo to Control</p>
-<div class="custom-select" id="customSelect">
-  <button type="button" class="select-btn" id="selectBtn" onclick="toggleSelect(event)"><span id="selectLabel">Isibo 1</span><span class="select-arrow">▼</span></button>
-  <div class="select-list" id="selectList">
-    <div class="select-option selected" onclick="pickIsibo('Isibo 1',this)"><span>Isibo 1</span><span class="select-check">✓</span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 2',this)"><span>Isibo 2</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 3',this)"><span>Isibo 3</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 4',this)"><span>Isibo 4</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 5',this)"><span>Isibo 5</span><span class="select-check"></span></div>
-    <div class="select-option" onclick="pickIsibo('Isibo 6',this)"><span>Isibo 6</span><span class="select-check"></span></div>
-  </div>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<div class="verse-bar"><div class="verse">1 Timoteyo 4:12</div></div>
+<div class="carousel-wrap"><div class="carousel" id="carousel"><div class="carousel-track" id="track">
+<div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>
+<div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
+<div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
+<div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
+<div class="carousel-slide s5"><h2>🎵 Playlist</h2><p>Urasangamo urutonde rw'indirimbo zirakoreshwa (Amateraniro, Ingenzo z'Ivugabutumwa, Ibiterano cg ibindi birori)</p></div>
+<div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
+<div class="carousel-slide s1"><h2>🎤 Abizera Choir</h2><p>Urakaza neza kuri Abizera Choir Web App.</p><div class="violin">🎻</div></div>
+<div class="carousel-slide s2"><h2>📚 Amasibo</h2><p>Fungura Isibo yawe ahanditse Abaririmbyi urebe ko wahawe <b>umubyizi</b> cg wandikiwe <b>igikorwa</b> wakoze</p></div>
+<div class="carousel-slide s3"><h2>🎶 Songs (Indirimbo)</h2><p>Fungura indirimbo aho uri hose wiyibutse, igihe icyo ari cyo cyose</p></div>
+<div class="carousel-slide s4"><h2>🎬 Channel</h2><p>Fungura <b>YouTube Channel</b> ya Abizera Choir, kurikira indirimbo, ibyigisho (Ijambo ry'Imana)</p></div>
+<div class="carousel-slide s5"><h2>🎵 Playlist</h2><p>Urasangamo urutonde rw'indirimbo zirakoreshwa (Amateraniro, Ingenzo z'Ivugabutumwa, Ibiterano cg ibindi birori)</p></div>
+<div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
+</div></div></div>
+<div class="footer">ADEPR Shara (Hindurwa)</div>
+<div class="title"><span>Abizera Choir</span></div>
+<div class="divider"></div>
+<div class="links">
+<button class="link" onclick="goAdmin()">♻️ Admin</button>
+<button class="link" onclick="goGroups()">📚 Amasibo</button>
+<button class="link" onclick="goSongs()">🎤 Songs</button>
+<button class="link" onclick="goChannel()">🎬 Channel</button>
+<button class="link" onclick="goPlaylist()">🎵 Playlist</button>
 </div>
-<input type="password" id="password" placeholder="Admin password...">
-<button class="btn" onclick="doAdminLogin()">Enter as Admin</button>
-<button class="btn-playlist" onclick="doPlaylistLogin()">🎵 Manage Playlist</button>
-<div class="err" id="err">Wrong Admin password.</div>
-</div>
-<div class="box" id="playlistBox" style="display:none">
-<h2>🎵 Admin Playlist</h2>
-<p>Admin Only - Add Sunday Songs</p>
-<label class="play-label">Itariki - Ku wa</label>
-<input type="date" id="date">
-<label class="play-label">Title</label>
-<input type="text" id="playlistTitle" placeholder="Title">
-<div class="section-title">Indirimbo</div>
-<div id="rows"></div>
-<button class="btn2" type="button" onclick="addRow()">+ Add Song</button>
-<div class="section-title">Chorus</div>
-<div id="chorusRows"></div>
-<button class="btn2" type="button" onclick="addChorusRow()">+ Add Chorus Song</button>
-<button class="btn" type="button" onclick="savePlaylist()" style="margin-top:14px">Save Playlist</button>
-<div class="status" id="status"></div>
-<div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
-<a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
-</div>
-<a class="home-btn" href="index.html">🏠 Home</a>
-<script>
-let selectedIsibo = "Isibo 1";
-function toggleSelect(e){ e.stopPropagation(); document.getElementById("selectList").classList.toggle("show"); document.getElementById("selectBtn").classList.toggle("open"); }
-function pickIsibo(val, el){ selectedIsibo = val; document.getElementById("selectLabel").textContent = val; document.querySelectorAll(".select-option").forEach(o=>{ o.classList.remove("selected"); o.querySelector(".select-check").textContent = ""; }); el.classList.add("selected"); el.querySelector(".select-check").textContent = "✓"; document.getElementById("selectList").classList.remove("show"); document.getElementById("selectBtn").classList.remove("open"); }
-document.addEventListener("click", (e)=>{ const cs=document.getElementById("customSelect"); if(cs && !cs.contains(e.target)){ document.getElementById("selectList").classList.remove("show"); document.getElementById("selectBtn").classList.remove("open"); } });
-function backToLogin(){ document.getElementById("playlistBox").style.display="none"; document.getElementById("loginBox").style.display="block"; window.scrollTo(0,0); }
-function makeRow(num='',title='',key=''){ const d=document.createElement('div');d.className='row'; d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`; return d; }
-function addRow(num='',title='',key=''){ document.getElementById('rows').appendChild(makeRow(num,title,key)); }
-function addChorusRow(num='',title='',key=''){ document.getElementById('chorusRows').appendChild(makeRow(num,title,key)); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=19'); }
-</script>
+<div class="wishes-wrap">
+<div class="wishes-tree">🎄<span class="tiny-star t1">✦</span><span class="tiny-star w t2">✦</span><span class="tiny-star t3">✦</span><span class="tiny-star w t4">✦</span><span class="tiny-star t5">✦</span><span class="tiny-star w t6">✦</span></div>
+<div class="wishes-text"><span class="tiny-star t7">✦</span><span class="tiny-star w t8">✦</span><span class="tiny-star t9">✦</span><span class="tiny-star w t10">✦</span>
+<span class="tiny-star w t11">✦</span><span class="tiny-star t12">✦</span><span class="tiny-star w t13">✦</span><span class="tiny-star t14">✦</span><span class="tiny-star w t15">✦</span><span class="tiny-star t16">✦</span><span class="tiny-star w t17">✦</span><span class="tiny-star t18">✦</span><span class="tiny-star w t19">✦</span><span class="tiny-star t20">✦</span>
+<span class="tiny-star w t21">✦</span><span class="tiny-star t22">✦</span><span class="tiny-star w t23">✦</span><span class="tiny-star t24">✦</span><span class="tiny-star w t25">✦</span><span class="tiny-star t26">✦</span><span class="tiny-star w t27">✦</span><span class="tiny-star t28">✦</span><span class="tiny-star t29">✦</span><span class="tiny-star t30">✦</span>
+<div class="merry"><span class="r">Merry</span> <span class="g">Christmas</span></div>
+<div class="newyear"><span class="gr">Happy New Year</span> <span class="g2">2027</span></div>
+</div></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, doc, getDoc, collection, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = { apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ", authDomain: "abizera-choir.firebaseapp.com", projectId: "abizera-choir", storageBucket: "abizera-choir.firebasestorage.app", messagingSenderId: "688496691738", appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3" };
-const app = initializeApp(firebaseConfig); const db = getFirestore(app); let cachedPlaylists = [];
-async function checkAdminPass(){ const pass = document.getElementById("password").value; const err = document.getElementById("err"); if(!pass){ err.textContent="Type Admin password first!"; err.style.display="block"; return false; } const snap = await getDoc(doc(db, "settings", "passwords")); const adminPass = snap.data()["Admin"] || snap.data()["admin"] || ""; if(pass === adminPass){ sessionStorage.setItem("abizera_admin_ok","1"); err.style.display="none"; return true; } else { err.textContent="Wrong Admin password."; err.style.display="block"; return false; } }
-window.doAdminLogin = async ()=>{ const isibo = selectedIsibo; if(await checkAdminPass()){ location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1"; } };
-window.doPlaylistLogin = async ()=>{ if(await checkAdminPass()){ document.getElementById("loginBox").style.display="none"; document.getElementById("playlistBox").style.display="block"; window.scrollTo(0,0); if(!document.getElementById("rows").children.length){ addRow('1','','G#'); addRow('2','','E'); addRow('3','','C#'); addRow('4','','D#'); } if(!document.getElementById("chorusRows").children.length){ addChorusRow('a','','D#'); addChorusRow('b','','D'); } loadSaved(); } };
-window.toggleActions = (id)=>{ const box = document.getElementById('actions-'+id); if(!box) return; const wasVisible = box.style.display !== 'none'; document.querySelectorAll('.actions').forEach(b=>b.style.display='none'); if(!wasVisible) box.style.display='flex'; };
-window.toggleDelete = window.toggleActions;
-window.editPlaylist = (id)=>{ const p = cachedPlaylists.find(x=>x.id===id); if(!p) return; document.getElementById('date').value = p.date || id; document.getElementById('playlistTitle').value = p.title || ''; const rowsEl=document.getElementById('rows'); rowsEl.innerHTML=''; (p.songs||[]).forEach(s=>addRow(s.num||'',s.title||'',s.key||'')); if(!rowsEl.children.length) addRow('1','',''); const cEl=document.getElementById('chorusRows'); cEl.innerHTML=''; (p.chorusSongs||[]).forEach(s=>addChorusRow(s.num||'',s.title||'',s.key||'')); if(!cEl.children.length) addChorusRow('a','',''); document.getElementById('status').textContent='Editing Ku wa '+(p.dateLabel||p.id)+' - change then Save'; document.querySelectorAll('.actions').forEach(b=>b.style.display='none'); window.scrollTo(0,0); };
-async function loadSaved(){ try{ const snap=await getDocs(collection(db,"playlists")); const el=document.getElementById('savedList');el.innerHTML=''; if(snap.empty){cachedPlaylists=[];el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;} let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()})); list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id)); cachedPlaylists=list; list.forEach(p=>{ const total=(p.songs||[]).length+(p.chorusSongs||[]).length; const t=p.title?` - ${p.title}`:''; el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}',this)">Delete</button></div></div>`; }); }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;} }
-window.savePlaylist=async()=>{ const statusEl=document.getElementById('status'); const date=document.getElementById('date').value; if(!date){statusEl.textContent='Hitamo itariki mbere!';return;} const title=document.getElementById('playlistTitle').value.trim(); const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title); const chorusSongs=[...document.querySelectorAll('#chorusRows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title); if(!songs.length && !chorusSongs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;} statusEl.textContent='Saving...'; try{ const d=new Date(date+'T00:00:00'); const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); await setDoc(doc(db,"playlists",date),{date,dateLabel,title,songs,chorusSongs}); statusEl.textContent='Saved! ✅'; loadSaved(); }catch(e){statusEl.textContent='Error: '+e.message;} };
-let pendingDeleteId = null; let pendingDeleteTimer = null;
-window.delPlaylist = async(id, btn)=>{ if(pendingDeleteId !== id){ pendingDeleteId = id; if(btn){ btn.textContent = 'Sure?'; btn.style.background = '#C62828'; btn.style.color = '#fff'; } document.getElementById('status').textContent = 'Tap Delete again to confirm'; clearTimeout(pendingDeleteTimer); pendingDeleteTimer = setTimeout(()=>{ pendingDeleteId = null; if(btn){ btn.textContent = 'Delete'; btn.style.background = '#FFE0E0'; btn.style.color = '#C62828'; } document.getElementById('status').textContent = ''; }, 3000); return; } clearTimeout(pendingDeleteTimer); pendingDeleteId = null; await deleteDoc(doc(db,"playlists",id)); document.getElementById('status').textContent = 'Deleted! ✅'; loadSaved(); };
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",authDomain:"abizera-choir.firebaseapp.com",projectId:"abizera-choir",storageBucket:"abizera-choir.firebasestorage.app",messagingSenderId:"688496691738",appId:"1:688496691738:web:59c7e0ce944c019b8a9fa3",measurementId:"G-E5C5RR89RV"};
+const app=initializeApp(firebaseConfig);const db=getFirestore(app);
+window.db=db;window.getDocs=getDocs;window.collection=collection;
+window.goAdmin=()=>{window.location.href="admin_login.html"};
+window.goGroups=()=>{window.location.href="groups.html"};
+window.goSongs=()=>{window.location.href="songs.html?v=3"};
+window.goChannel=()=>{window.location.href="channel.html"};
+window.goPlaylist=()=>{window.location.href="playlist.html"};
+</script>
+<script>
+var LOCKED_H = window.innerHeight;
+document.documentElement.style.setProperty('--vh',(LOCKED_H*0.01)+'px');
+var bgEl=document.getElementById('bg');
+function lockBg(){ bgEl.style.height=LOCKED_H+'px'; window.scrollTo(0,0); }
+lockBg();
+window.addEventListener('resize',lockBg);
+window.addEventListener('orientationchange',function(){ setTimeout(lockBg,50); });
+if(window.visualViewport){ window.visualViewport.addEventListener('resize',lockBg); window.visualViewport.addEventListener('scroll',function(){window.scrollTo(0,0);}); }
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=19');}
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
+window.scrollTo(0,0);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
+let idx=0;const track=document.getElementById('track');
+function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.transform=`translateX(-${idx*100}%)`;if(idx===6){setTimeout(()=>{track.style.transition='none';track.style.transform='translateX(0%)';idx=0;},650);}}
+setInterval(goLeft,8000);
 </script>
 </body>
 </html>

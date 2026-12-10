@@ -1,5 +1,5 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('abizera-v15').then(c => c.addAll([
+  e.waitUntil(caches.open('abizera-v16').then(c => c.addAll([
     './',
     './index.html',
     './manifest.json',
@@ -10,7 +10,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k !== 'abizera-v15').map(k => caches.delete(k))
+    keys.filter(k => k !== 'abizera-v16').map(k => caches.delete(k))
   )).then(() => self.clients.claim()));
 });
 
@@ -23,17 +23,33 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // For index.html / home / songs.json - try network first, fall back to cache when offline
-  if (e.request.url.includes('index.html') || e.request.url.endsWith('/') || e.request.url.includes('songs.json') || e.request.url.includes('songs.html')) {
+  // For index.html / home - STALE-WHILE-REVALIDATE: show last saved version instantly, update cache in background for next offline open
+  if (e.request.url.includes('index.html') || e.request.url.endsWith('/') || e.request.url.endsWith('.web.app') || e.request.url.endsWith('abizera-choir.firebaseapp.com')) {
     e.respondWith(
-      fetch(e.request, { cache: 'no-store' })
-        .then(res => {
-          // Save a copy for offline, if it is a good response
-          const copy = res.clone();
-          caches.open('abizera-v15').then(c => c.put(e.request, copy));
+      caches.match('./index.html').then(cached => {
+        var network = fetch('./index.html', { cache: 'no-store' }).then(res => {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            caches.open('abizera-v16').then(c => { c.put('./index.html', copy); c.put('./', copy.clone()); });
+          }
           return res;
-        })
-        .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+        }).catch(() => cached);
+        return cached || network;
+      })
+    );
+    return;
+  }
+
+  // For songs.json / songs.html - network first, fall back to cache when offline
+  if (e.request.url.includes('songs.json') || e.request.url.includes('songs.html')) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).then(res => {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open('abizera-v16').then(c => c.put(e.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
     );
     return;
   }
@@ -42,7 +58,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request).then(r => r || fetch(e.request).then(res => {
       const copy = res.clone();
-      caches.open('abizera-v15').then(c => c.put(e.request, copy));
+      caches.open('abizera-v16').then(c => c.put(e.request, copy));
       return res;
     }).catch(() => caches.match('./index.html')))
   );

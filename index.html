@@ -45,6 +45,14 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .footer{position:fixed;left:0;right:0;top:198px;text-align:center;z-index:20;font-size:clamp(14px,4.5vw,17px);font-weight:700;color:#FFE600;text-shadow:0 2px 0 rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.6);pointer-events:none;padding:0 10px}
 .title{position:fixed;left:50%;transform:translateX(-50%);top:248px;width:100%;text-align:center;z-index:20;white-space:nowrap;pointer-events:none}
 .title span{font-family:'Poppins',sans-serif!important;font-size:clamp(26px,9vw,36px);font-weight:800;letter-spacing:0;-webkit-text-stroke:0;text-shadow:0 1px 0 #FFF,0 2px 0 #FFE97A,0 3px 4px rgba(0,0,0,.25);display:inline-block;transform:scaleY(1.25);transform-origin:center;line-height:1;color:#0A2A7A}
+.title.glow span{text-shadow:0 0 8px #FFE97A,0 0 16px #FFD700,0 1px 0 #FFF,0 2px 0 #FFE97A}
+.title.bounce span{animation:titleBounce .6s ease}
+@keyframes titleBounce{0%{transform:scaleY(1.25) translateY(0)}30%{transform:scaleY(1.35) translateY(-6px)}60%{transform:scaleY(1.25) translateY(0)}100%{transform:scaleY(1.25) translateY(0)}}
+.fx{position:absolute;left:0;right:0;top:-22px;bottom:-18px;pointer-events:none;overflow:visible;z-index:21}
+.fx i{position:absolute;bottom:0;font-style:normal;line-height:1;opacity:0;animation:fxUp 3s ease-out forwards}
+@keyframes fxUp{0%{opacity:0;transform:translateY(18px) scale(.6) rotate(0deg)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-58px) scale(1.15) rotate(18deg)}}
+.fx i.fall{animation:fxFall 3s ease-in forwards}
+@keyframes fxFall{0%{opacity:0;transform:translateY(-18px) scale(.6)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(52px) scale(1.1) rotate(-18deg)}}
 .divider{position:fixed;left:6%;right:6%;top:300px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:20;pointer-events:none}
 .links{position:fixed;left:6%;top:330px;display:flex;flex-direction:column;gap:16px;z-index:20}
 .link{background:none;border:none;height:34px;min-height:34px;max-height:34px;line-height:34px;font-size:clamp(21px,7vw,26px);font-weight:600;color:#fff;text-align:left;cursor:pointer;text-shadow:none;padding:0;overflow:hidden;white-space:nowrap}
@@ -85,7 +93,7 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
 </div></div></div>
 <div class="footer">ADEPR Shara (Hindurwa)</div>
-<div class="title"><span>Abizera Choir</span></div>
+<div class="title" id="title"><span>Abizera Choir</span><div class="fx" id="fx"></div></div>
 <div class="divider"></div>
 <div class="links">
 <button class="link" onclick="goAdmin()">♻️ Admin</button>
@@ -133,6 +141,34 @@ document.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
 let idx=0;const track=document.getElementById('track');
 function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.transform=`translateX(-${idx*100}%)`;if(idx===6){setTimeout(()=>{track.style.transition='none';track.style.transform='translateX(0%)';idx=0;},650);}}
 setInterval(goLeft,8000);
+// --- Abizera Choir Effects - 10s calm, 3s effect, rotate forever - Title alone ---
+var titleEl=document.getElementById('title');
+var fxEl=document.getElementById('fx');
+var effects=[
+  {emojis:['✨','⭐','💫','🌟','✦'],mode:'up',cls:'glow'},
+  {emojis:['🎶','🎵','🎤','🎻','🎼'],mode:'up',cls:'bounce'},
+  {emojis:['❤️','💛','💖','💙','🤍'],mode:'up',cls:'glow'},
+  {emojis:['❄️','🎄','🎅','🔔','🎁'],mode:'fall',cls:'bounce'},
+  {emojis:['🎉','🎊','✨','💛','❤️'],mode:'fall',cls:'glow'}
+];
+var fxIndex=0;
+function playFx(){
+  var eff=effects[fxIndex % effects.length]; fxIndex++;
+  titleEl.classList.remove('glow','bounce'); void titleEl.offsetWidth; titleEl.classList.add(eff.cls);
+  fxEl.innerHTML='';
+  for(var i=0;i<14;i++){
+    var s=document.createElement('i');
+    s.textContent=eff.emojis[i % eff.emojis.length];
+    s.style.left=(4 + Math.random()*92)+'%';
+    s.style.fontSize=(14 + Math.random()*12)+'px';
+    s.style.animationDelay=(Math.random()*0.9)+'s';
+    if(eff.mode==='fall') s.classList.add('fall');
+    fxEl.appendChild(s);
+  }
+  setTimeout(function(){ fxEl.innerHTML=''; titleEl.classList.remove('glow','bounce'); },3000);
+}
+// First effect after 10s, then every 13s (10s calm + 3s effect)
+setTimeout(function(){ playFx(); setInterval(playFx,13000); },10000);
 </script>
 </body>
 </html>

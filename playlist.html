@@ -28,6 +28,7 @@ body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding
 .key{font-weight:900;color:#0A2A7A;min-width:28px;text-align:right}
 .chorus-label{font-weight:900;color:#0A2A7A;margin:16px 0 4px;font-size:16px}
 .empty{text-align:center;color:#7A3A00;font-weight:800;padding:30px 10px}
+.offline-note{text-align:center;color:#7A3A00;font-weight:800;font-size:13px;background:#FFF3B0;border-radius:12px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -43,33 +44,65 @@ const wrap=document.getElementById('wrap');
 function songRow(s,isSub){
   return `<div class="song ${isSub?'sub':''}"><span class="num">${s.num}.</span><span class="title">${s.title}</span><span class="key">${s.key||''}</span></div>`;
 }
+function renderList(list, isOffline){
+  if(!list || !list.length){ wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.<br>Admin ntarayishyiraho.</div>'; return; }
+  list.sort((a,b)=>(b.date||b.id||'').localeCompare(a.date||a.id||''));
+  wrap.innerHTML='';
+  if(isOffline){ wrap.innerHTML='<div class="offline-note">📴 Offline — Iri ni Playlist rya nyuma ryabitswe</div>'; }
+  list.forEach(p=>{
+    let main=(p.songs||[]).filter(s=>!/^[a-d]$/i.test((s.num||'').trim()));
+    let chorus=(p.chorusSongs||[]);
+    if(!chorus.length){ chorus=(p.songs||[]).filter(s=>/^[a-d]$/i.test((s.num||'').trim())); }
+    let html=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div>`;
+    if(p.title){ html+=`<div class="ptitle">${p.title}</div>`; }
+    html+=main.map(s=>songRow(s,false)).join('');
+    if(chorus.length){
+      html+=`<div class="chorus-label">Chorus:</div>`;
+      html+=chorus.map(s=>songRow(s,true)).join('');
+    }
+    html+=`</div>`;
+    wrap.innerHTML+=html;
+  });
+}
+function loadFromCache(){
+  try{
+    var saved=localStorage.getItem('abizera_playlist_cache');
+    if(!saved) return false;
+    var list=JSON.parse(saved);
+    renderList(list, true);
+    return true;
+  }catch(e){ return false; }
+}
 async function load(){
+  // If offline, show saved immediately, don't wait for Firestore
+  if(!navigator.onLine){
+    if(!loadFromCache()){
+      wrap.innerHTML='<div class="empty">Nta internet.<br>Nta Playlist ryabitswe kuri iyi telefoni.<br>Fungura Playlist rimwe ufite internet.</div>';
+    }
+    return;
+  }
   try{
     const snap=await getDocs(collection(db,"playlists"));
-    if(snap.empty){wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.<br>Admin ntarayishyiraho.</div>';return;}
+    if(snap.empty){
+      if(!loadFromCache()){
+        wrap.innerHTML='<div class="empty">Nta Playlist irashyirwaho.<br>Admin ntarayishyiraho.</div>';
+      }
+      return;
+    }
     let list=[];
     snap.forEach(d=>{list.push({id:d.id,...d.data()})});
-    list.sort((a,b)=>(b.date||b.id||'').localeCompare(a.date||a.id||''));
-    wrap.innerHTML='';
-    list.forEach(p=>{
-      let main=(p.songs||[]).filter(s=>!/^[a-d]$/i.test((s.num||'').trim()));
-      let chorus=(p.chorusSongs||[]);
-      if(!chorus.length){ chorus=(p.songs||[]).filter(s=>/^[a-d]$/i.test((s.num||'').trim())); }
-      let html=`<div class="card"><div class="date">Ku wa ${p.dateLabel||p.id}</div>`;
-      if(p.title){ html+=`<div class="ptitle">${p.title}</div>`; }
-      html+=main.map(s=>songRow(s,false)).join('');
-      if(chorus.length){
-        html+=`<div class="chorus-label">Chorus:</div>`;
-        html+=chorus.map(s=>songRow(s,true)).join('');
-      }
-      html+=`</div>`;
-      wrap.innerHTML+=html;
-    });
+    // Save last Playlist to phone for offline
+    try{ localStorage.setItem('abizera_playlist_cache', JSON.stringify(list)); localStorage.setItem('abizera_playlist_time', new Date().toISOString()); }catch(e){}
+    renderList(list, false);
   }catch(e){
-    wrap.innerHTML='<div class="empty">Ntibyakunze gufungura Playlist.<br>Reba internet, ongera ugerageze.<br><br><small>'+e.message+'</small></div>';
+    // Firestore failed (offline / no internet) -> show last saved
+    if(!loadFromCache()){
+      wrap.innerHTML='<div class="empty">Ntibyakunze gufungura Playlist.<br>Reba internet, ongera ugerageze.<br><br><small>'+e.message+'</small></div>';
+    }
   }
 }
 load();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=17'); }
 </script>
 </body>
 </html>

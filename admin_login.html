@@ -6,11 +6,6 @@
 <title>Admin Login - Abizera Choir</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-html{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
-*,*::before,*::after{-webkit-tap-highlight-color:rgba(0,0,0,0)!important;-webkit-touch-callout:none!important;outline:none!important;-webkit-focus-ring-color:transparent!important}
-*:focus,*:active,*:hover,*:focus-visible{outline:none!important;outline-width:0!important;-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
-*::selection{background:transparent!important;color:inherit}
-a,button,.link{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
 body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px}
 .home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
@@ -19,23 +14,18 @@ h2{color:#0A2A7A;margin-bottom:6px}
 p{color:#888;font-size:14px;margin-bottom:16px}
 input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
 .btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
-.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
 .btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px}
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
 .status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
 .custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
 .select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.select-btn.open{border-color:#0A2A7A}
-.select-arrow{font-size:12px;color:#888;transition:transform .2s}
-.select-btn.open .select-arrow{transform:rotate(180deg)}
 .select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:2px solid #FFE0B3;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:10}
 .select-list.show{display:block}
 .select-option{padding:14px 16px;font-size:16px;font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
-.select-option:last-child{border-bottom:none}
-.select-option:active{background:#FFFBF0}
 .select-option.selected{background:#FFFBF0;color:#0A2A7A}
-.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
+.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
 .select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
 .play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
 .row{display:flex;gap:8px;margin-bottom:8px}
@@ -71,7 +61,6 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <button class="btn-playlist" onclick="doPlaylistLogin()">🎵 Manage Playlist</button>
 <div class="err" id="err">Wrong Admin password.</div>
 </div>
-
 <div class="box" id="playlistBox" style="display:none">
 <h2>🎵 Admin Playlist</h2>
 <p>Admin Only - Add Sunday Songs</p>
@@ -90,171 +79,32 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
 <a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
 </div>
-
 <script>
 let selectedIsibo = "Isibo 1";
-function toggleSelect(e){
-  e.stopPropagation();
-  document.getElementById("selectList").classList.toggle("show");
-  document.getElementById("selectBtn").classList.toggle("open");
-}
-function pickIsibo(val, el){
-  selectedIsibo = val;
-  document.getElementById("selectLabel").textContent = val;
-  document.querySelectorAll(".select-option").forEach(o=>{
-    o.classList.remove("selected");
-    o.querySelector(".select-check").textContent = "";
-  });
-  el.classList.add("selected");
-  el.querySelector(".select-check").textContent = "✓";
-  document.getElementById("selectList").classList.remove("show");
-  document.getElementById("selectBtn").classList.remove("open");
-}
-document.addEventListener("click", (e)=>{
-  const cs=document.getElementById("customSelect");
-  if(cs && !cs.contains(e.target)){
-    document.getElementById("selectList").classList.remove("show");
-    document.getElementById("selectBtn").classList.remove("open");
-  }
-});
-function backToLogin(){
-  document.getElementById("playlistBox").style.display="none";
-  document.getElementById("loginBox").style.display="block";
-  window.scrollTo(0,0);
-}
-function makeRow(num='',title='',key=''){
-  const d=document.createElement('div');d.className='row';
-  d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`;
-  return d;
-}
+function toggleSelect(e){ e.stopPropagation(); document.getElementById("selectList").classList.toggle("show"); document.getElementById("selectBtn").classList.toggle("open"); }
+function pickIsibo(val, el){ selectedIsibo = val; document.getElementById("selectLabel").textContent = val; document.querySelectorAll(".select-option").forEach(o=>{ o.classList.remove("selected"); o.querySelector(".select-check").textContent = ""; }); el.classList.add("selected"); el.querySelector(".select-check").textContent = "✓"; document.getElementById("selectList").classList.remove("show"); document.getElementById("selectBtn").classList.remove("open"); }
+document.addEventListener("click", (e)=>{ const cs=document.getElementById("customSelect"); if(cs && !cs.contains(e.target)){ document.getElementById("selectList").classList.remove("show"); document.getElementById("selectBtn").classList.remove("open"); } });
+function backToLogin(){ document.getElementById("playlistBox").style.display="none"; document.getElementById("loginBox").style.display="block"; window.scrollTo(0,0); }
+function makeRow(num='',title='',key=''){ const d=document.createElement('div');d.className='row'; d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`; return d; }
 function addRow(num='',title='',key=''){ document.getElementById('rows').appendChild(makeRow(num,title,key)); }
 function addChorusRow(num='',title='',key=''){ document.getElementById('chorusRows').appendChild(makeRow(num,title,key)); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=18'); }
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, doc, getDoc, collection, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
-  authDomain: "abizera-choir.firebaseapp.com",
-  projectId: "abizera-choir",
-  storageBucket: "abizera-choir.firebasestorage.app",
-  messagingSenderId: "688496691738",
-  appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3"
-};
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-let cachedPlaylists = [];
-async function checkAdminPass(){
-  const pass = document.getElementById("password").value;
-  const err = document.getElementById("err");
-  if(!pass){ err.textContent="Type Admin password first!"; err.style.display="block"; return false; }
-  const snap = await getDoc(doc(db, "settings", "passwords"));
-  const adminPass = snap.data()["Admin"] || snap.data()["admin"] || "";
-  if(pass === adminPass){ sessionStorage.setItem("abizera_admin_ok","1"); err.style.display="none"; return true; }
-  else { err.textContent="Wrong Admin password."; err.style.display="block"; return false; }
-}
-window.doAdminLogin = async ()=>{
-  const isibo = selectedIsibo;
-  if(await checkAdminPass()){ location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1"; }
-};
-window.doPlaylistLogin = async ()=>{
-  if(await checkAdminPass()){
-    document.getElementById("loginBox").style.display="none";
-    document.getElementById("playlistBox").style.display="block";
-    window.scrollTo(0,0);
-    if(!document.getElementById("rows").children.length){
-      addRow('1','','G#'); addRow('2','','E'); addRow('3','','C#'); addRow('4','','D#');
-    }
-    if(!document.getElementById("chorusRows").children.length){
-      addChorusRow('a','','D#'); addChorusRow('b','','D');
-    }
-    loadSaved();
-  }
-};
-window.toggleActions = (id)=>{
-  const box = document.getElementById('actions-'+id);
-  if(!box) return;
-  const wasVisible = box.style.display !== 'none';
-  document.querySelectorAll('.actions').forEach(b=>b.style.display='none');
-  if(!wasVisible) box.style.display='flex';
-};
+const firebaseConfig = { apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ", authDomain: "abizera-choir.firebaseapp.com", projectId: "abizera-choir", storageBucket: "abizera-choir.firebasestorage.app", messagingSenderId: "688496691738", appId: "1:688496691738:web:59c7e0ce944c019b8a9fa3" };
+const app = initializeApp(firebaseConfig); const db = getFirestore(app); let cachedPlaylists = [];
+async function checkAdminPass(){ const pass = document.getElementById("password").value; const err = document.getElementById("err"); if(!pass){ err.textContent="Type Admin password first!"; err.style.display="block"; return false; } const snap = await getDoc(doc(db, "settings", "passwords")); const adminPass = snap.data()["Admin"] || snap.data()["admin"] || ""; if(pass === adminPass){ sessionStorage.setItem("abizera_admin_ok","1"); err.style.display="none"; return true; } else { err.textContent="Wrong Admin password."; err.style.display="block"; return false; } }
+window.doAdminLogin = async ()=>{ const isibo = selectedIsibo; if(await checkAdminPass()){ location.href = "login.html?isibo=" + encodeURIComponent(isibo) + "&admin=1"; } };
+window.doPlaylistLogin = async ()=>{ if(await checkAdminPass()){ document.getElementById("loginBox").style.display="none"; document.getElementById("playlistBox").style.display="block"; window.scrollTo(0,0); if(!document.getElementById("rows").children.length){ addRow('1','','G#'); addRow('2','','E'); addRow('3','','C#'); addRow('4','','D#'); } if(!document.getElementById("chorusRows").children.length){ addChorusRow('a','','D#'); addChorusRow('b','','D'); } loadSaved(); } };
+window.toggleActions = (id)=>{ const box = document.getElementById('actions-'+id); if(!box) return; const wasVisible = box.style.display !== 'none'; document.querySelectorAll('.actions').forEach(b=>b.style.display='none'); if(!wasVisible) box.style.display='flex'; };
 window.toggleDelete = window.toggleActions;
-window.editPlaylist = (id)=>{
-  const p = cachedPlaylists.find(x=>x.id===id);
-  if(!p) return;
-  document.getElementById('date').value = p.date || id;
-  document.getElementById('playlistTitle').value = p.title || '';
-  const rowsEl=document.getElementById('rows'); rowsEl.innerHTML='';
-  (p.songs||[]).forEach(s=>addRow(s.num||'',s.title||'',s.key||''));
-  if(!rowsEl.children.length) addRow('1','','');
-  const cEl=document.getElementById('chorusRows'); cEl.innerHTML='';
-  (p.chorusSongs||[]).forEach(s=>addChorusRow(s.num||'',s.title||'',s.key||''));
-  if(!cEl.children.length) addChorusRow('a','','');
-  document.getElementById('status').textContent='Editing Ku wa '+(p.dateLabel||p.id)+' - change then Save';
-  document.querySelectorAll('.actions').forEach(b=>b.style.display='none');
-  window.scrollTo(0,0);
-};
-async function loadSaved(){
-  try{
-    const snap=await getDocs(collection(db,"playlists"));
-    const el=document.getElementById('savedList');el.innerHTML='';
-    if(snap.empty){cachedPlaylists=[];el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;}
-    let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()}));
-    list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id));
-    cachedPlaylists=list;
-    list.forEach(p=>{
-      const total=(p.songs||[]).length+(p.chorusSongs||[]).length;
-      const t=p.title?` - ${p.title}`:'';
-      el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}',this)">Delete</button></div></div>`;
-    });
-  }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;}
-}
-window.savePlaylist=async()=>{
-  const statusEl=document.getElementById('status');
-  const date=document.getElementById('date').value;
-  if(!date){statusEl.textContent='Hitamo itariki mbere!';return;}
-  const title=document.getElementById('playlistTitle').value.trim();
-  const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
-  const chorusSongs=[...document.querySelectorAll('#chorusRows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title);
-  if(!songs.length && !chorusSongs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;}
-  statusEl.textContent='Saving...';
-  try{
-    const d=new Date(date+'T00:00:00');
-    const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
-    await setDoc(doc(db,"playlists",date),{date,dateLabel,title,songs,chorusSongs});
-    statusEl.textContent='Saved! ✅';
-    loadSaved();
-  }catch(e){statusEl.textContent='Error: '+e.message;}
-};
-let pendingDeleteId = null;
-let pendingDeleteTimer = null;
-window.delPlaylist = async(id, btn)=>{
-  if(pendingDeleteId !== id){
-    pendingDeleteId = id;
-    if(btn){
-      btn.textContent = 'Sure?';
-      btn.style.background = '#C62828';
-      btn.style.color = '#fff';
-    }
-    document.getElementById('status').textContent = 'Tap Delete again to confirm';
-    clearTimeout(pendingDeleteTimer);
-    pendingDeleteTimer = setTimeout(()=>{
-      pendingDeleteId = null;
-      if(btn){
-        btn.textContent = 'Delete';
-        btn.style.background = '#FFE0E0';
-        btn.style.color = '#C62828';
-      }
-      document.getElementById('status').textContent = '';
-    }, 3000);
-    return;
-  }
-  clearTimeout(pendingDeleteTimer);
-  pendingDeleteId = null;
-  await deleteDoc(doc(db,"playlists",id));
-  document.getElementById('status').textContent = 'Deleted! ✅';
-  loadSaved();
-};
+window.editPlaylist = (id)=>{ const p = cachedPlaylists.find(x=>x.id===id); if(!p) return; document.getElementById('date').value = p.date || id; document.getElementById('playlistTitle').value = p.title || ''; const rowsEl=document.getElementById('rows'); rowsEl.innerHTML=''; (p.songs||[]).forEach(s=>addRow(s.num||'',s.title||'',s.key||'')); if(!rowsEl.children.length) addRow('1','',''); const cEl=document.getElementById('chorusRows'); cEl.innerHTML=''; (p.chorusSongs||[]).forEach(s=>addChorusRow(s.num||'',s.title||'',s.key||'')); if(!cEl.children.length) addChorusRow('a','',''); document.getElementById('status').textContent='Editing Ku wa '+(p.dateLabel||p.id)+' - change then Save'; document.querySelectorAll('.actions').forEach(b=>b.style.display='none'); window.scrollTo(0,0); };
+async function loadSaved(){ try{ const snap=await getDocs(collection(db,"playlists")); const el=document.getElementById('savedList');el.innerHTML=''; if(snap.empty){cachedPlaylists=[];el.innerHTML='<div style="padding:10px;color:#888">Nta Playlist irabitswe.</div>';return;} let list=[];snap.forEach(d=>list.push({id:d.id,...d.data()})); list.sort((a,b)=>(b.date||b.id).localeCompare(a.date||a.id)); cachedPlaylists=list; list.forEach(p=>{ const total=(p.songs||[]).length+(p.chorusSongs||[]).length; const t=p.title?` - ${p.title}`:''; el.innerHTML+=`<div class="item"><b onclick="toggleActions('${p.id}')">Ku wa ${p.dateLabel}${t} - ${total} songs</b><div class="actions" id="actions-${p.id}" style="display:none"><button class="edit-btn" type="button" onclick="editPlaylist('${p.id}')">Edit</button><button class="del-btn" type="button" onclick="delPlaylist('${p.id}',this)">Delete</button></div></div>`; }); }catch(e){document.getElementById('savedList').innerHTML='Error: '+e.message;} }
+window.savePlaylist=async()=>{ const statusEl=document.getElementById('status'); const date=document.getElementById('date').value; if(!date){statusEl.textContent='Hitamo itariki mbere!';return;} const title=document.getElementById('playlistTitle').value.trim(); const songs=[...document.querySelectorAll('#rows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title); const chorusSongs=[...document.querySelectorAll('#chorusRows .row')].map(r=>({num:r.querySelector('.num').value.trim(),title:r.querySelector('.title').value.trim(),key:r.querySelector('.key').value.trim()})).filter(s=>s.title); if(!songs.length && !chorusSongs.length){statusEl.textContent='Andika nibura indirimbo 1!';return;} statusEl.textContent='Saving...'; try{ const d=new Date(date+'T00:00:00'); const dateLabel=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(); await setDoc(doc(db,"playlists",date),{date,dateLabel,title,songs,chorusSongs}); statusEl.textContent='Saved! ✅'; loadSaved(); }catch(e){statusEl.textContent='Error: '+e.message;} };
+let pendingDeleteId = null; let pendingDeleteTimer = null;
+window.delPlaylist = async(id, btn)=>{ if(pendingDeleteId !== id){ pendingDeleteId = id; if(btn){ btn.textContent = 'Sure?'; btn.style.background = '#C62828'; btn.style.color = '#fff'; } document.getElementById('status').textContent = 'Tap Delete again to confirm'; clearTimeout(pendingDeleteTimer); pendingDeleteTimer = setTimeout(()=>{ pendingDeleteId = null; if(btn){ btn.textContent = 'Delete'; btn.style.background = '#FFE0E0'; btn.style.color = '#C62828'; } document.getElementById('status').textContent = ''; }, 3000); return; } clearTimeout(pendingDeleteTimer); pendingDeleteId = null; await deleteDoc(doc(db,"playlists",id)); document.getElementById('status').textContent = 'Deleted! ✅'; loadSaved(); };
 </script>
 </body>
 </html>

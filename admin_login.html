@@ -8,8 +8,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
 body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px}
-.home-btn{position:absolute;top:12px;left:12px;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:8px 14px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;z-index:10}
-.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
+.home-btn{display:block;width:fit-content;margin:18px auto 0;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:10px 18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;text-align:center}
+.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
 h2{color:#0A2A7A;margin-bottom:6px}
 p{color:#888;font-size:14px;margin-bottom:16px}
 input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
@@ -41,7 +41,6 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 </style>
 </head>
 <body>
-<a class="home-btn" href="index.html">🏠 Home</a>
 <div class="box" id="loginBox">
 <h2>🔐 Admin Login ONLY</h2>
 <p>Admin Only - Choose Isibo to Control</p>
@@ -79,6 +78,7 @@ input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-s
 <div class="saved"><label class="play-label">Playlists zabitswe</label><div id="savedList">Loading...</div></div>
 <a class="back" href="#" onclick="backToLogin();return false;">⬅️ Back to Admin Login</a><br>
 </div>
+<a class="home-btn" href="index.html">🏠 Home</a>
 <script>
 let selectedIsibo = "Isibo 1";
 function toggleSelect(e){ e.stopPropagation(); document.getElementById("selectList").classList.toggle("show"); document.getElementById("selectBtn").classList.toggle("open"); }

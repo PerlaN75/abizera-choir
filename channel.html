@@ -2,25 +2,26 @@
 <html lang="rw">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Channel - Abizera Choir</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+  html,body{width:100%;overflow-x:hidden}
   body{
     background:linear-gradient(180deg, #FFE0B3 0%, #FFD194 45%, #FFC78A 100%);
     min-height:100vh;
-    padding-bottom:30px;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
   }
   .home-btn{
     position:absolute;
-    top:12px;left:12px;
+    top:calc(12px + env(safe-area-inset-top,0px));left:12px;
     background:#FFFFFF;
     color:#E67E00;
     border:none;
     border-radius:20px;
     padding:8px 14px;
-    font-size:18px;
+    font-size:clamp(15px,4.5vw,18px);
     font-weight:900;
     cursor:pointer;
     box-shadow:0 3px 8px rgba(0,0,0,.25);
@@ -29,18 +30,19 @@
   }
   .top-banner{
     background:linear-gradient(90deg, #FFB75E, #FF9A3D);
-    padding:58px 16px 18px;
+    padding:calc(58px + env(safe-area-inset-top,0px)) 16px 18px;
     text-align:center;
     border-radius:0 0 28px 28px;
     box-shadow:0 6px 18px rgba(0,0,0,.2);
+    max-width:430px;margin:0 auto;width:100%;
   }
   .top-banner .emoji{
-    font-size:56px;
+    font-size:clamp(44px,13vw,56px);
     display:block;
     margin-bottom:4px;
   }
   .top-banner h1{
-    font-size:30px;
+    font-size:clamp(24px,7.5vw,30px);
     font-weight:900;
     color:#fff;
     line-height:1.1;
@@ -50,21 +52,22 @@
     color:#fff;
     font-weight:800;
     margin-top:6px;
-    font-size:16px;
+    font-size:clamp(13px,4vw,16px);
     text-shadow:0 1px 4px rgba(0,0,0,.3);
   }
   .channel-card{
-    margin:18px 16px;
+    margin:18px auto;
+    max-width:430px;width:calc(100% - 32px);
     background:#FFFFFF;
     border-radius:20px;
     padding:22px 18px;
     box-shadow:0 10px 24px rgba(0,0,0,.25);
   }
-  .channel-card h2{ font-size:24px; color:#0A2A7A; margin-bottom:10px; }
-  .channel-card p{ font-size:18px; line-height:1.55; color:#222; margin-bottom:10px; }
+  .channel-card h2{ font-size:clamp(20px,6vw,24px); color:#0A2A7A; margin-bottom:10px; }
+  .channel-card p{ font-size:clamp(15px,4.5vw,18px); line-height:1.55; color:#222; margin-bottom:10px; word-break:break-word; }
   .channel-card ul{ list-style:none; margin:8px 0 14px; }
   .channel-card li{
-    font-size:18px;
+    font-size:clamp(15px,4.5vw,18px);
     line-height:1.6;
     color:#222;
     background:#FFF3B0;
@@ -78,7 +81,7 @@
     background:#FF0000;
     color:#fff;
     text-decoration:none;
-    font-size:19px;
+    font-size:clamp(16px,4.8vw,19px);
     font-weight:900;
     padding:15px;
     border-radius:14px;
@@ -89,12 +92,15 @@
     text-align:center;
     color:#7A3A00;
     font-weight:800;
-    font-size:16px;
+    font-size:clamp(14px,4.2vw,16px);
     line-height:1.6;
     padding:6px 20px 20px;
     text-shadow:0 1px 2px rgba(255,255,255,.6);
+    max-width:430px;margin:0 auto;
   }
   .share-note b{ color:#E67E00; }
+  @media(max-width:340px){.channel-card{width:calc(100% - 24px);padding:18px 14px}}
+  @media(min-width:431px){.home-btn{left:calc(50% - 215px + 12px)}}
 </style>
 </head>
 <body>
@@ -130,7 +136,6 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDgrejQGeuCw2j5kEfcUIf517Wi0DgmcWQ",
   authDomain: "abizera-choir.firebaseapp.com",
@@ -142,7 +147,6 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 onSnapshot(doc(db, "settings", "channel"), (snap)=>{
   if(!snap.exists()) return;
   const data = snap.data();
@@ -151,6 +155,7 @@ onSnapshot(doc(db, "settings", "channel"), (snap)=>{
     document.getElementById("ytText").textContent = data.url.replace("https://www.", "").replace("https://", "");
   }
 });
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=20'); }
 </script>
 
 </body>

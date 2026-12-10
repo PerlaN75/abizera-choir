@@ -1,5 +1,5 @@
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('abizera-v22').then(c => c.addAll([
+  e.waitUntil(caches.open('abizera-v24').then(c => c.addAll([
     './',
     './index.html',
     './manifest.json',

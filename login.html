@@ -552,7 +552,7 @@ function renderActs(){
   setTimeout(()=>{ document.querySelectorAll(".act-input").forEach(el=>{ el.style.height="auto"; el.style.height=(el.scrollHeight)+"px"; }); },50);
 }
 function renderAll(){ data.members.sort((a,b)=>(a.name||"").localeCompare(b.name||"", 'rw')); renderMembers(); renderCall(); renderActs(); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=21'); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=30'); }
 </script>
 </body>
 </html>

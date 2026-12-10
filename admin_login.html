@@ -2,42 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Admin Login - Abizera Choir</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif}
-body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px}
-.home-btn{display:block;width:fit-content;margin:18px auto 0;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:10px 18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;text-align:center}
-.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:400px;margin:30px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
-h2{color:#0A2A7A;margin-bottom:6px}
-p{color:#888;font-size:14px;margin-bottom:16px}
-input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;margin-bottom:12px;outline:none}
-.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer}
-.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
-.btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px}
+html,body{width:100%;overflow-x:hidden}
+body{background:linear-gradient(180deg,#FFE0B3,#FFC78A);min-height:100vh;padding:20px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.home-btn{display:block;width:fit-content;margin:18px auto 0;background:#fff;color:#E67E00;border:none;border-radius:20px;padding:10px 18px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25);text-decoration:none;text-align:center;font-size:clamp(14px,4vw,16px)}
+.box{background:#fff;border-radius:20px;padding:22px 18px;max-width:430px;width:100%;margin:30px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center;overflow:hidden}
+h2{color:#0A2A7A;margin-bottom:6px;font-size:clamp(18px,5.5vw,22px)}
+p{color:#888;font-size:clamp(13px,3.8vw,14px);margin-bottom:16px}
+input{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:clamp(15px,4.2vw,16px);margin-bottom:12px;outline:none}
+.btn{width:100%;background:#0A2A7A;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);cursor:pointer}
+.btn-playlist{width:100%;background:#FF6A00;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:clamp(15px,4.5vw,17px);cursor:pointer;margin-top:10px}
+.btn2{width:100%;background:#fff;color:#0A2A7A;border:2px solid #0A2A7A;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px;font-size:clamp(14px,4vw,16px)}
 .back{display:inline-block;margin-top:14px;color:#E67E00;font-weight:900;text-decoration:none}
 .err{color:#E53935;font-weight:800;display:none;margin-top:10px}
 .status{text-align:center;font-weight:800;color:#0A7A42;margin-top:10px;min-height:20px}
 .custom-select{position:relative;width:100%;margin-bottom:12px;text-align:left}
-.select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:16px;font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.select-btn{width:100%;padding:13px;border:2px solid #FFE0B3;border-radius:12px;font-size:clamp(15px,4.2vw,16px);font-weight:800;background:#fff;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .select-list{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:2px solid #FFE0B3;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.2);overflow:hidden;display:none;z-index:10}
 .select-list.show{display:block}
-.select-option{padding:14px 16px;font-size:16px;font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
+.select-option{padding:14px 16px;font-size:clamp(15px,4.2vw,16px);font-weight:800;color:#333;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #FFF0D6}
 .select-option.selected{background:#FFFBF0;color:#0A2A7A}
-.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.select-check{width:22px;height:22px;border-radius:50%;border:2px solid #CCC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0}
 .select-option.selected .select-check{background:#2E9E5B;border-color:#2E9E5B}
 .play-label{font-weight:900;color:#333;font-size:14px;display:block;margin:12px 0 6px;text-align:left}
-.row{display:flex;gap:8px;margin-bottom:8px}
-.row .num{width:70px}.row .key{width:80px}.row .title{flex:1}
-.row .del{width:40px;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.row{display:flex;gap:6px;margin-bottom:8px;width:100%}
+.row input{margin-bottom:0;min-width:0;padding:11px 8px;font-size:14px}
+.row .num{width:58px;flex-shrink:0}.row .key{width:62px;flex-shrink:0}.row .title{flex:1;min-width:0}
+.row .del{width:36px;flex-shrink:0;background:#FFE0E0;color:#C62828;border:none;border-radius:12px;font-weight:900;cursor:pointer}
 .saved{margin-top:18px;text-align:left}
 .item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #FFF0D6;gap:8px}
-.item b{color:#0A2A7A;cursor:pointer;flex:1}
-.item .actions{display:flex;gap:6px}
+.item b{color:#0A2A7A;cursor:pointer;flex:1;min-width:0;word-break:break-word}
+.item .actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
 .item button.edit-btn{background:#E3ECFF;color:#0A2A7A;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
 .item button.del-btn{background:#FFE0E0;color:#C62828;border:none;padding:8px 12px;border-radius:10px;font-weight:900;cursor:pointer}
-.section-title{font-weight:900;color:#0A2A7A;text-align:left;margin:18px 0 6px;font-size:16px}
+.section-title{font-weight:900;color:#0A2A7A;text-align:left;margin:18px 0 6px;font-size:clamp(15px,4.2vw,16px)}
+@media(max-width:360px){body{padding:12px}.box{padding:18px 12px;margin-top:20px}.row .num{width:48px}.row .key{width:52px}.row .del{width:32px}}
 </style>
 </head>
 <body>
@@ -88,7 +91,7 @@ function backToLogin(){ document.getElementById("playlistBox").style.display="no
 function makeRow(num='',title='',key=''){ const d=document.createElement('div');d.className='row'; d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`; return d; }
 function addRow(num='',title='',key=''){ document.getElementById('rows').appendChild(makeRow(num,title,key)); }
 function addChorusRow(num='',title='',key=''){ document.getElementById('chorusRows').appendChild(makeRow(num,title,key)); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=18'); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=19'); }
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";

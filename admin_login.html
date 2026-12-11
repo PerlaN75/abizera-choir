@@ -91,7 +91,7 @@ function backToLogin(){ document.getElementById("playlistBox").style.display="no
 function makeRow(num='',title='',key=''){ const d=document.createElement('div');d.className='row'; d.innerHTML=`<input class="num" placeholder="1 / a" value="${num}"><input class="title" placeholder="Izina ry'indirimbo" value="${title}"><input class="key" placeholder="Key E" value="${key}"><button class="del" type="button" onclick="this.parentElement.remove()">✕</button>`; return d; }
 function addRow(num='',title='',key=''){ document.getElementById('rows').appendChild(makeRow(num,title,key)); }
 function addChorusRow(num='',title='',key=''){ document.getElementById('chorusRows').appendChild(makeRow(num,title,key)); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=31'); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=32'); }
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";

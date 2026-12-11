@@ -48,6 +48,8 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .divider{position:fixed;left:50%;transform:translateX(-50%);top:calc(278px + env(safe-area-inset-top,0px));width:88%;max-width:380px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:40;pointer-events:none}
 .links{position:fixed;left:50%;transform:translateX(-50%);top:calc(298px + env(safe-area-inset-top,0px));width:88%;max-width:380px;display:flex;flex-direction:column;gap:10px;z-index:40}
 .link{background:none;border:none;height:32px;min-height:32px;line-height:32px;font-size:22px;font-weight:600;color:#fff;text-align:left;cursor:pointer;text-shadow:none;padding:0;overflow:hidden;white-space:nowrap}
+.angel-circle{position:fixed;left:50%;transform:translateX(18px);top:calc(495px + env(safe-area-inset-top,0px));width:170px;height:170px;background:#fff;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:35;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.angel-circle img{width:100%;height:100%;object-fit:cover;display:block}
 .wishes-wrap{position:fixed;left:50%;transform:translateX(-50%);right:auto;top:auto;bottom:0;width:100%;max-width:430px;height:auto;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#FFF3B0,#FFF8D6,#FFE97A);box-shadow:none;padding:10px 12px calc(8px + env(safe-area-inset-bottom,0px));z-index:25;pointer-events:none}
 .wishes-tree{font-size:clamp(28px,9vw,42px);line-height:1;position:relative;flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .tiny-star{position:absolute;color:#C49000;text-shadow:0 0 3px #fff,0 0 5px #FFD700;animation:blink 1s steps(1) infinite;line-height:1;pointer-events:none}
@@ -93,8 +95,9 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 <button class="link" onclick="goChannel()">🎬 Channel</button>
 <button class="link" onclick="goPlaylist()">🎵 Playlist</button>
 </div>
+<div class="angel-circle"><img src="angel.jpg" alt=""></div>
 <div class="wishes-wrap">
-<div class="wishes-tree">🎄<span class="tiny-star t1">✦</span><span class="tiny-star w t2">✦</span><span class="tiny-star w t3">✦</span><span class="tiny-star w t4">✦</span><span class="tiny-star t5">✦</span><span class="tiny-star w t6">✦</span></div>
+<div class="wishes-tree">🎄<span class="tiny-star t1">✦</span><span class="tiny-star w t2">✦</span><span class="tiny-star t3">✦</span><span class="tiny-star w t4">✦</span><span class="tiny-star t5">✦</span><span class="tiny-star w t6">✦</span></div>
 <div class="wishes-text"><span class="tiny-star t7">✦</span><span class="tiny-star w t8">✦</span><span class="tiny-star t9">✦</span><span class="tiny-star w t10">✦</span>
 <span class="tiny-star w t11">✦</span><span class="tiny-star t12">✦</span><span class="tiny-star w t13">✦</span><span class="tiny-star t14">✦</span><span class="tiny-star w t15">✦</span><span class="tiny-star t16">✦</span><span class="tiny-star w t17">✦</span><span class="tiny-star t18">✦</span><span class="tiny-star w t19">✦</span><span class="tiny-star t20">✦</span>
 <span class="tiny-star w t21">✦</span><span class="tiny-star t22">✦</span><span class="tiny-star w t23">✦</span><span class="tiny-star t24">✦</span><span class="tiny-star w t25">✦</span><span class="tiny-star t26">✦</span><span class="tiny-star w t27">✦</span><span class="tiny-star t28">✦</span><span class="tiny-star t29">✦</span><span class="tiny-star t30">✦</span>
@@ -122,7 +125,7 @@ lockBg();
 window.addEventListener('resize',lockBg);
 window.addEventListener('orientationchange',function(){ setTimeout(lockBg,50); });
 if(window.visualViewport){ window.visualViewport.addEventListener('resize',lockBg); window.visualViewport.addEventListener('scroll',function(){window.scrollTo(0,0);}); }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=31');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=32');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());

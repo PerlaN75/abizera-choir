@@ -46,13 +46,15 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .title{position:fixed;left:50%;transform:translateX(-50%);top:calc(227px + env(safe-area-inset-top,0px));width:100%;max-width:430px;text-align:center;z-index:40;white-space:nowrap;pointer-events:none}
 .title span{font-family:'Poppins',sans-serif!important;font-size:clamp(20px,7vw,28px);font-weight:800;letter-spacing:0;-webkit-text-stroke:0;text-shadow:1px 0 0 #FFE97A,-1px 0 0 #FFE97A,0 1px 0 #FFF,0 -1px 0 #FFF,1px 1px 0 #FFE97A,-1px -1px 0 #FFE97A,1px -1px 0 #FFE97A,-1px 1px 0 #FFE97A,0 2px 0 #FFE97A,0 3px 4px rgba(0,0,0,.25);display:inline-block;transform:scaleY(1.6);transform-origin:center;line-height:1;color:#0A2A7A}
 .divider{position:fixed;left:50%;transform:translateX(-50%);top:calc(278px + env(safe-area-inset-top,0px));width:88%;max-width:380px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:40;pointer-events:none}
-.dove{position:fixed;left:50%;top:calc(270px + env(safe-area-inset-top,0px));transform:translateX(190px);font-size:28px;line-height:1;z-index:38;pointer-events:none;opacity:0;animation:doveFly 65s linear infinite}
+.dove{position:fixed;left:50%;top:calc(270px + env(safe-area-inset-top,0px));transform:translateX(190px);font-size:44px;line-height:1;z-index:38;pointer-events:none;opacity:0;animation:doveFly 40s linear infinite}
+.dove-bird{display:inline-block;animation:doveFlap .45s ease-in-out infinite alternate}
+@keyframes doveFlap{from{transform:scaleY(1) rotate(-6deg)}to{transform:scaleY(.72) rotate(6deg)}}
 @keyframes doveFly{
-0%,91%{opacity:0;transform:translateX(190px) rotate(0deg);top:calc(270px + env(safe-area-inset-top,0px))}
-92%{opacity:1;transform:translateX(190px) rotate(-8deg);top:calc(270px + env(safe-area-inset-top,0px))}
-96%{opacity:1;transform:translateX(0px) rotate(-4deg);top:calc(430px + env(safe-area-inset-top,0px))}
-98%{opacity:1;transform:translateX(-200px) rotate(0deg);top:calc(585px + env(safe-area-inset-top,0px))}
-99%,100%{opacity:0;transform:translateX(-200px) rotate(0deg);top:calc(585px + env(safe-area-inset-top,0px))}
+0%{opacity:1;transform:translateX(190px);top:calc(270px + env(safe-area-inset-top,0px))}
+20%{opacity:1;transform:translateX(0px);top:calc(430px + env(safe-area-inset-top,0px))}
+25%{opacity:1;transform:translateX(-200px);top:calc(585px + env(safe-area-inset-top,0px))}
+26%,99%{opacity:0;transform:translateX(-200px);top:calc(585px + env(safe-area-inset-top,0px))}
+100%{opacity:0;transform:translateX(190px);top:calc(270px + env(safe-area-inset-top,0px))}
 }
 .links{position:fixed;left:50%;transform:translateX(-50%);top:calc(298px + env(safe-area-inset-top,0px));width:88%;max-width:380px;display:flex;flex-direction:column;gap:10px;z-index:40}
 .link{background:none;border:none;height:32px;min-height:32px;line-height:32px;font-size:22px;font-weight:600;color:#fff;text-align:left;cursor:pointer;text-shadow:none;padding:0;overflow:hidden;white-space:nowrap}
@@ -97,7 +99,7 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 <div class="footer">ADEPR Shara (Hindurwa)</div>
 <div class="title"><span>Abizera Choir</span></div>
 <div class="divider"></div>
-<div class="dove">🕊️</div>
+<div class="dove"><span class="dove-bird">🕊️</span></div>
 <div class="links">
 <button class="link" onclick="goAdmin()">♻️ Admin</button>
 <button class="link" onclick="goGroups()">📚 Amasibo</button>

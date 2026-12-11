@@ -46,20 +46,6 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 .title{position:fixed;left:50%;transform:translateX(-50%);top:calc(227px + env(safe-area-inset-top,0px));width:100%;max-width:430px;text-align:center;z-index:40;white-space:nowrap;pointer-events:none}
 .title span{font-family:'Poppins',sans-serif!important;font-size:clamp(20px,7vw,28px);font-weight:800;letter-spacing:0;-webkit-text-stroke:0;text-shadow:1px 0 0 #FFE97A,-1px 0 0 #FFE97A,0 1px 0 #FFF,0 -1px 0 #FFF,1px 1px 0 #FFE97A,-1px -1px 0 #FFE97A,1px -1px 0 #FFE97A,-1px 1px 0 #FFE97A,0 2px 0 #FFE97A,0 3px 4px rgba(0,0,0,.25);display:inline-block;transform:scaleY(1.6);transform-origin:center;line-height:1;color:#0A2A7A}
 .divider{position:fixed;left:50%;transform:translateX(-50%);top:calc(278px + env(safe-area-inset-top,0px));width:88%;max-width:380px;height:3px;background:linear-gradient(90deg,transparent,#FFE97A 20%,#FFF 50%,#FFE97A 80%,transparent);border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.35);z-index:40;pointer-events:none}
-.dove{position:fixed;left:50%;top:calc(265px + env(safe-area-inset-top,0px));transform:translateX(190px);width:70px;height:48px;z-index:38;pointer-events:none;opacity:0;animation:doveFly 40s linear infinite}
-.dove-flip{width:100%;height:100%;transform:scaleX(-1)}
-.dove svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));animation:doveBob .45s ease-in-out infinite alternate}
-@keyframes doveBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-.dove-wing{transform-origin:42px 34px;animation:doveFlap .45s ease-in-out infinite alternate}
-.dove-wing-back{transform-origin:42px 34px;animation:doveFlap .45s ease-in-out infinite alternate;animation-delay:.08s}
-@keyframes doveFlap{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
-@keyframes doveFly{
-0%{opacity:1;transform:translateX(190px);top:calc(265px + env(safe-area-inset-top,0px))}
-20%{opacity:1;transform:translateX(0px);top:calc(430px + env(safe-area-inset-top,0px))}
-25%{opacity:1;transform:translateX(-200px);top:calc(585px + env(safe-area-inset-top,0px))}
-26%,99%{opacity:0;transform:translateX(-200px);top:calc(585px + env(safe-area-inset-top,0px))}
-100%{opacity:0;transform:translateX(190px);top:calc(265px + env(safe-area-inset-top,0px))}
-}
 .links{position:fixed;left:50%;transform:translateX(-50%);top:calc(298px + env(safe-area-inset-top,0px));width:88%;max-width:380px;display:flex;flex-direction:column;gap:10px;z-index:40}
 .link{background:none;border:none;height:32px;min-height:32px;line-height:32px;font-size:22px;font-weight:600;color:#fff;text-align:left;cursor:pointer;text-shadow:none;padding:0;overflow:hidden;white-space:nowrap}
 .angel-circle{position:fixed;left:50%;transform:translateX(-2px);top:calc(485px + env(safe-area-inset-top,0px));width:170px;height:170px;background:#fff;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;z-index:35;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -101,19 +87,8 @@ button:focus,button:active,a:focus,a:active,.link:focus,.link:active{outline:non
 <div class="carousel-slide s6"><h2>🔔 Notice</h2><p>Iyi <b>Web App</b> igenewe gusa Abaririmbyi bemewe muri Abizera Choir</p></div>
 </div></div></div>
 <div class="footer">ADEPR Shara (Hindurwa)</div>
-<div class="title"><span>Abizera Choir</span></div>
+<div class="title"><span>Abizera Choir 🕊️</span></div>
 <div class="divider"></div>
-<div class="dove"><div class="dove-flip">
-<svg viewBox="0 0 100 60" fill="none">
-<g class="dove-wing-back"><path d="M42 34 Q58 8 78 20 Q66 32 42 34 Z" fill="#EDEDED"/></g>
-<path d="M8 38 L28 32 L28 42 Z" fill="#fff"/>
-<ellipse cx="50" cy="36" rx="24" ry="11" fill="#fff"/>
-<circle cx="72" cy="28" r="8" fill="#fff"/>
-<path d="M79 27 L88 30 L79 33 Z" fill="#FF9D00"/>
-<circle cx="74" cy="26" r="1.6" fill="#000"/>
-<g class="dove-wing"><path d="M42 34 Q58 6 80 18 Q66 30 42 34 Z" fill="#fff" stroke="#E8E8E8" stroke-width="1"/></g>
-</svg>
-</div></div>
 <div class="links">
 <button class="link" onclick="goAdmin()">♻️ Admin</button>
 <button class="link" onclick="goGroups()">📚 Amasibo</button>

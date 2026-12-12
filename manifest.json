@@ -3,7 +3,7 @@
   "short_name": "Abizera",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#FFD6E8",
+  "background_color": "#FF6A00",
   "theme_color": "#0A2A7A",
   "icons": [
     {

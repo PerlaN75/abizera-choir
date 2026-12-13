@@ -1,4 +1,4 @@
-/* DESKTOP SITE - FOR INDEX + WHOLE APP */
+/* DESKTOP SITE - FOR INDEX + WHOLE APP - MOVABLE CARD */
 @media (min-width: 768px){
   html, body{
     overflow: auto !important;
@@ -9,14 +9,24 @@
     position: relative !important;
     background: #ffffff !important;
     background-image: none !important;
+    /* PAGE BIGGER THAN SCREEN = CARD CAN MOVE */
+    width: 150vw !important;
+    min-width: 150vw !important;
+    height: 150vh !important;
+    min-height: 150vh !important;
+    display: flex !important;
     align-items: center !important;
-    min-height: 100dvh !important;
-    padding: 12px !important;
+    justify-content: center !important;
+    padding: 25vh 25vw !important;
+    margin: 0 !important;
   }
   .app{
+    /* FIXED SIZE - NOT 96vw, SO IT CAN MOVE */
+    width: 1080px !important;
     max-width: 1080px !important;
-    width: min(1080px, 96vw) !important;
-    height: min(640px, 92vh) !important;
+    min-width: 1080px !important;
+    height: 640px !important;
+    min-height: 640px !important;
     margin: auto !important;
     border-radius: 24px !important;
     overflow: hidden !important;

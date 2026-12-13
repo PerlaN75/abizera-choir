@@ -1,4 +1,4 @@
-const CACHE = 'abizera-v37';
+const CACHE = 'abizera-v39';
 const FILES = [
   './',
   './index.html',

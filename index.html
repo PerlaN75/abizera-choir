@@ -158,7 +158,7 @@ setVH();
 window.addEventListener('resize',setVH);
 window.addEventListener('orientationchange',function(){setTimeout(setVH,100);});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',setVH);}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=34');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=35');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());

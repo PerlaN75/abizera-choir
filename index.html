@@ -125,7 +125,7 @@ setVH();
 window.addEventListener('resize',setVH);
 window.addEventListener('orientationchange',function(){setTimeout(setVH,100);});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',setVH);}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=37');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=38');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -135,6 +135,48 @@ document.addEventListener('touchmove',e=>{ if(window.innerWidth>=768) return; if
 let idx=0;const track=document.getElementById('track');
 function goLeft(){idx++;track.style.transition='transform .6s ease';track.style.transform=`translateX(-${idx*100}%)`;if(idx===6){setTimeout(()=>{track.style.transition='none';track.style.transform='translateX(0%)';idx=0;},650);}}
 setInterval(goLeft,8000);
+</script>
+<script>
+// DESKTOP: DRAG CARD TO MOVE IN ALL DIRECTIONS (before zoom)
+(function(){
+  if(window.innerWidth < 768) return;
+  var app = document.querySelector('.app');
+  if(!app) return;
+  var startX=0, startY=0, curX=0, curY=0, dragging=false, moved=false;
+  app.addEventListener('pointerdown', function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    dragging=true; moved=false;
+    startX=e.clientX - curX;
+    startY=e.clientY - curY;
+    app.classList.add('dragging');
+    try{ app.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  app.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    var nx = e.clientX - startX;
+    var ny = e.clientY - startY;
+    nx = Math.max(-600, Math.min(600, nx));
+    ny = Math.max(-400, Math.min(400, ny));
+    if(Math.abs(nx-curX)>3 || Math.abs(ny-curY)>3) moved=true;
+    curX=nx; curY=ny;
+    app.style.transform = 'translate('+curX+'px,'+curY+'px)';
+  });
+  function end(e){
+    if(!dragging) return;
+    dragging=false;
+    app.classList.remove('dragging');
+    if(moved){
+      // Block the click that follows a drag, so buttons don't open by accident
+      app.addEventListener('click', function block(ev){
+        ev.stopPropagation(); ev.preventDefault();
+        app.removeEventListener('click', block, true);
+      }, true);
+      setTimeout(function(){ moved=false; }, 100);
+    }
+  }
+  app.addEventListener('pointerup', end);
+  app.addEventListener('pointercancel', end);
+})();
 </script>
 </body>
 </html>

@@ -1,7 +1,8 @@
-const CACHE = 'abizera-v34';
+const CACHE = 'abizera-v35';
 const FILES = [
   './',
   './index.html',
+  './desktop.css',
   './manifest.json',
   './AC.jpg',
   './orange.jpg',
@@ -58,9 +59,17 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // songs.json: network first, offline fallback
-  if (e.request.url.includes('songs.json')) {
-    e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
+  // songs.json + desktop.css: network first, offline fallback
+  if (e.request.url.includes('songs.json') || e.request.url.includes('desktop.css')) {
+    e.respondWith(
+      fetch(e.request, { cache: 'no-store' }).then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
     return;
   }
 

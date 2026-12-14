@@ -1,10 +1,11 @@
-const CACHE = 'abizera-v39';
+const CACHE = 'abizera-v41';
 const FILES = [
   './',
   './index.html',
   './desktop.css',
   './manifest.json',
   './AC.jpg',
+  './AC.jpg?v=41',
   './orange.jpg',
   './angel.jpg',
   './playlist.html',

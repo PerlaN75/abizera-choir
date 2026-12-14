@@ -6,8 +6,8 @@
 <title>Abizera Choir - ADEPR Shara</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="AC.jpg">
-<link rel="apple-touch-icon" href="AC.jpg">
+<link rel="icon" href="AC.jpg?v=41">
+<link rel="apple-touch-icon" href="AC.jpg?v=41">
 <link rel="preload" as="image" href="orange.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,7 +166,7 @@ setVH();
 window.addEventListener('resize',setVH);
 window.addEventListener('orientationchange',function(){setTimeout(setVH,100);});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',setVH);}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=40');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js?v=41');}
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.scrollTo(0,0);
 document.addEventListener('contextmenu',e=>e.preventDefault());
